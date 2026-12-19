@@ -7,14 +7,20 @@
       "hash": "e07729052f83f8fb62e6e3ee840f8d8090b6156183d4e4a58c4173e4ed60089c",
       "phase": "requirements",
       "by": "User approved requirements and requested design in chat. Separate private GitHub repository for converted text and photographs, PDFs outside GitHub, 20 linked files plus the introduction and seven front-matter images without duplication, personal reading with all other rights reserved."
+    },
+    "design": {
+      "at": "2026-12-19T21:48:52.094Z",
+      "hash": "63edef97d9db8095246abb009f8f9d8999d8ba2e0fe8701b4174c830feb6b41c",
+      "phase": "design",
+      "by": "User approved the design conditional on simplifying the Begin reading arrow. The long arrow was replaced with a small chevron and verified on desktop and mobile. Stop after design approval."
     }
   },
   "planReviews": {
     "design": {
-      "at": "2026-12-19T21:41:42.975Z",
-      "hash": "ab5af5117cdfb2d0a674d6916400f71c5426279a8714b57a0d96bd4a86224415",
+      "at": "2026-12-19T21:48:52.037Z",
+      "hash": "63edef97d9db8095246abb009f8f9d8999d8ba2e0fe8701b4174c830feb6b41c",
       "phase": "design",
-      "by": "Tess and Iris independently passed design 06c4571f after a second review. Resolved missing per-browser evidence, live orientation and long-caption checks, private backup restore, deployment trigger checks and publication safeguards. Design only. Previewed title and chapter at 10 sizes with scripting disabled."
+      "by": "Tess passed the revised design at 1c64fd4c. The desktop and phone studies show a small decorative chevron following Begin reading. No other design changes."
     }
   },
   "done": [],
@@ -52,6 +58,25 @@
       "at": "2026-12-19T21:42:24.309Z",
       "command": "note",
       "note": "Review passed for design 06c4571f. Next decision is user design approval. GitHub reports an active AWS push hook. The last HTTP 400 does not prove pushes are inert. Confirm deployment behaviour before first public push, default branch transition or merge. No remote settings changed."
+    },
+    {
+      "at": "2026-12-19T21:48:52.037Z",
+      "command": "plan-review",
+      "hash": "63edef97d9db8095246abb009f8f9d8999d8ba2e0fe8701b4174c830feb6b41c",
+      "phase": "design",
+      "by": "Tess passed the revised design at 1c64fd4c. The desktop and phone studies show a small decorative chevron following Begin reading. No other design changes."
+    },
+    {
+      "at": "2026-12-19T21:48:52.094Z",
+      "command": "approve",
+      "hash": "63edef97d9db8095246abb009f8f9d8999d8ba2e0fe8701b4174c830feb6b41c",
+      "phase": "design",
+      "by": "User approved the design conditional on simplifying the Begin reading arrow. The long arrow was replaced with a small chevron and verified on desktop and mobile. Stop after design approval."
+    },
+    {
+      "at": "2026-12-19T21:48:52.158Z",
+      "command": "note",
+      "note": "Stopped after design approval at the user's request. No task planning, implementation or remote changes."
     }
   ],
   "lessons": [],

@@ -4,7 +4,7 @@
 
 ## How the book opens
 
-On a wide screen an open book rests on green cloth. Warm ivory pages meet at a shallow crease. A small river engraving sits above the title, with *of the* in italic and Peter Conridge's name in spaced capitals. A fine brass rule separates the title from two choices. **Begin reading** opens Peter's introduction. **Contents** goes straight to the section list. The facing page holds the full river photograph in a thin frame with a rust-coloured ribbon at the top. The ribbon and engraving are decorations.
+On a wide screen an open book rests on green cloth. Warm ivory pages meet at a shallow crease. A small river engraving sits above the title, with *of the* in italic and Peter Conridge's name in spaced capitals. A fine brass rule separates the title from two choices. **Begin reading** opens Peter's introduction. A small, decorative right chevron follows the label. **Contents** goes straight to the section list. The facing page holds the full river photograph in a thin frame with a rust-coloured ribbon at the top. The ribbon and engraving are decorations.
 
 On a phone, the title, river photograph and links share a single page. Switch layouts when the spread would crowd its type or controls. Allow vertical scrolling for a short viewport, zoom or larger system fonts. Keep DOM, reading and keyboard order consistent. Use cream paper (#fbf5e8), dark green headings (#173e35), charcoal text (#302f26) and warm brown details. Put the worn edges outside the type area. Use locally served Cormorant Garamond for titles, EB Garamond for the byline and epigraphs and Literata for long passages, with their OFL notices, Latin subsets, font swapping and serif fallbacks.
 

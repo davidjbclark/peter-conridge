@@ -98,7 +98,7 @@
     "decision": "See design.md. Build responsive static HTML, keep originals outside GitHub, integrate the two repositories only in a trusted build and protect main with a required Actions gate.",
     "failure": "Fail closed on a source mismatch, missing evidence or failed checks. Never substitute sample content, alter AWS or publish an unchecked build. Leave the prior edition available.",
     "document": "design.md",
-    "documentDigest": "3a0efbd484a5fbf1d540b2388d7fdcc3ec966f10a1821c8aef18fac16f4d849e"
+    "documentDigest": "3cfa09831cfffdfe7b3caba5a8730c2f3bbf6bd13424cce53d3ab4a91f6e17dd"
   },
   "tasks": []
 }
