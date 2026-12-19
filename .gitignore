@@ -6,12 +6,17 @@
 # testing
 /coverage
 
-# next.js
+# Astro and legacy build caches
+/.astro/
 /.next/
 /out/
 
-# production
-/build
+# Generated samples and local reports
+/build/
+/.vitest/
+/test-results/
+/playwright-report/
+/blob-report/
 
 # misc
 .DS_Store

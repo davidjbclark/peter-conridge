@@ -1,6 +1,6 @@
 {
   "id": "river-exe",
-  "stage": "release",
+  "stage": "planning",
   "approvals": {
     "requirements": {
       "at": "2026-12-19T21:34:41.688Z",
@@ -35,7 +35,96 @@
       "by": "Tess (tess-river-exe-plan-95f21a66-02) and Iris (second review, /root/iris) independently passed the task plan at 95f21a66. All 10 criteria map to 17 named checks and 21 planned test files. Rechecked first-push history inspection for deleted private files and Contents navigation from a real 404. No implementation or live verification."
     }
   },
-  "done": [],
+  "done": [
+    {
+      "task": "T1",
+      "baseline": "e4a784866170933f7501b93a456f5f5d9f53f70af4acadc7b31f8f3873854795",
+      "beforeRed": "e4a784866170933f7501b93a456f5f5d9f53f70af4acadc7b31f8f3873854795",
+      "checks": "2dd6c86849f11569b98551c9777cb99c2cbfc251a4531f291f677230e5f7ded9",
+      "revision": "77d39ce88f9ef83f14ee786062bb05d5cd300495",
+      "batch": false,
+      "preflight": "T1 only. Node 26.13.0 and npm 11.20.0. Verified the 20 ordered PDF links, introduction and seven images at 93a0303 are still present. Doctor and private-sources passed. Reject a sample that retains either PDF viewer dependency in the root lock entry. Assert that before loading installed tools. A fresh labelled static sample and nonempty Vitest selection are required for green.",
+      "lessons": [],
+      "reviews": {
+        "tess": {
+          "fingerprint": "b1ca08b0746a50aaa6f0f04966a9351337815f3119ff7d707212f5f8783a48df",
+          "reviewer": "tess",
+          "session": "/root/tess_t1",
+          "verdict": "PASS",
+          "observation": "T1 passed. I independently verified the frozen tree, unchanged red tests, static output and reading journey. Alex supplied the clean install and bootstrap result. I did not rebuild shared output. The smoke test alone cannot detect CSS-hidden prose, so I checked visibility in all three browsers.",
+          "evidence": {
+            "AC1": "Node 26.13.0 and npm 11.20.0 matched the pins. Vitest passed the named smoke test with zero skips and refused the absent selection with exit 1. Chromium, Firefox and WebKit displayed the sample label, title, author and final paragraph before and after reload at 320×568 with JavaScript off and 1440×900 with it on. All 12 loads returned 200 without horizontal overflow.",
+            "AC4": "Confirmed 20 ordered links, the introduction and seven images remain at 93a0303. Root PDF viewer dependencies fell from two to zero. No PDF, DOCX or book-private paths appeared among tracked and non-ignored files. The ignored preview contained only index.html with invented prose. Browser requests stayed on loopback with no AWS or PDF access. Private custody and publication remain outside T1."
+          }
+        },
+        "iris": {
+          "fingerprint": "b1ca08b0746a50aaa6f0f04966a9351337815f3119ff7d707212f5f8783a48df",
+          "reviewer": "iris",
+          "session": "/root/iris_t1",
+          "verdict": "PASS",
+          "observation": "T1 boundaries hold. The frozen tests match red. I inspected the existing preview and green receipt without reinstalling or rebuilding. Later route compatibility, full browser coverage and release controls remain unverified.",
+          "evidence": {
+            "AC1": "PASS. All seven direct versions match the lock and installation on Node 26.13.0. Vitest ran one named smoke test with no skips and refused an absent selection with exit 1. Missing T2 and T3 files blocked. In-memory reports exercised both named checks and distinguished passing, assertion, skipped, empty and setup outcomes.",
+            "AC4": "PASS. Confirmed 20 ordered links, introduction and seven images at 93a0303. No PDF or DOCX in Git inputs or viewer in the lock. The ignored preview contains only index.html. Offline Chrome with JavaScript disabled showed the sample label, author and passage after reload at 320, 390 and 1440 px with no other requests. No external services contacted."
+          }
+        }
+      },
+      "red": {
+        "id": "sample-build",
+        "argv": [
+          "node",
+          "tests/bootstrap.mjs"
+        ],
+        "exit": 1,
+        "match": "ASSERT sample-build",
+        "outputDigest": "60adb85359181953e3e6773a2558856533959eaa450270051291398f2ffaba8b",
+        "fingerprint": "7d58f1bebb261ef898337e1eaf7a9fcf32468519869f94acd2d22e592c82ebb0",
+        "expected": "T1 sample-build. At tests/bootstrap.mjs:24 node tests/bootstrap.mjs expects 0 root lock PDF viewer dependencies, observed 2 (@react-pdf-viewer/core and @react-pdf-viewer/default-layout). One Node assertion failed before loading installed tools. No install, build or Vitest run.",
+        "tests": "94c53272674003b3b33665f22a5e5b0bb0bad7b81debcfdeb14eed746ce41b68"
+      },
+      "green": {
+        "id": "sample-build",
+        "argv": [
+          "node",
+          "tests/bootstrap.mjs"
+        ],
+        "exit": 0,
+        "match": "PASS sample-build",
+        "outputDigest": "1730b3d5eaa025e58d46dbb6d9915a5c6a3fa6eb4ff064491c5e7fa66af946f7",
+        "fingerprint": "b1ca08b0746a50aaa6f0f04966a9351337815f3119ff7d707212f5f8783a48df"
+      },
+      "verified": {
+        "fingerprint": "b1ca08b0746a50aaa6f0f04966a9351337815f3119ff7d707212f5f8783a48df",
+        "results": [
+          {
+            "id": "private-sources",
+            "argv": [
+              "node",
+              "--input-type=module",
+              "-e",
+              "import { git } from './.lemmings/engine/files.mjs'; const paths = git('ls-files', '--cached', '--others', '--exclude-standard', '-z').split('\\0'); if (paths.some(p => /\\.(pdf|docx)$|^book-private\\//i.test(p))) { console.error('Private book source in Git'); process.exit(1) } console.log('Book source check passed')"
+            ],
+            "exit": 0,
+            "match": "Book source check passed",
+            "outputDigest": "421daef1160b0ddee94b47ef31a40a5131cf80477c2803afb021e0efebe3d994",
+            "fingerprint": "b1ca08b0746a50aaa6f0f04966a9351337815f3119ff7d707212f5f8783a48df"
+          },
+          {
+            "id": "sample-verification",
+            "argv": [
+              "node",
+              "scripts/check.mjs",
+              "all"
+            ],
+            "exit": 0,
+            "match": "PASS sample-verification",
+            "outputDigest": "93d0281efa7c8fa17e54cfd199594b3802dcf221d7b55b415a2cceb1bbca6d61",
+            "fingerprint": "b1ca08b0746a50aaa6f0f04966a9351337815f3119ff7d707212f5f8783a48df"
+          }
+        ]
+      }
+    }
+  ],
   "history": [
     {
       "at": "2026-12-19T21:18:11.317Z",
@@ -138,34 +227,82 @@
       "at": "2026-12-19T22:20:54.348Z",
       "command": "note",
       "note": "T1 paused for human review at the failing Node assertion, 2 PDF viewer dependencies vs 0. If accepted, record release for T1, then preserve both test files. Verify a clean locked install, type check, fresh labelled build/preview HTML, the named Vitest case and refusal of an empty selection. Enable later focused checks via scripts/check.mjs. No product or remote changes so far."
+    },
+    {
+      "at": "2026-12-19T22:28:15.110Z",
+      "command": "release",
+      "task": "T1",
+      "decision": "After reviewing T1 failure, the user said to proceed until all specified tasks are complete. Continue T1 and enrol the remaining 16 once T1 finishes. End a session at a task boundary if context reaches 70 percent."
+    },
+    {
+      "at": "2026-12-19T22:33:56.561Z",
+      "command": "note",
+      "note": "User authorised continued work through T17, with handoff after completing the current task when context approaches 70 percent. Configure Actions for checks only. User confirmed AWS still deploys and elected to pause the AWS push hook and keep the live site until their approval of a verified release. Paused the sole AWS push hook via authenticated gh and read back inactive. Homepage and legacy reader both HTTP 200 with book title, no sample. Before any push, recheck history and deployments including other integrations. No approval to publish or re-enable the hook."
+    },
+    {
+      "at": "2026-12-19T22:35:18.086Z",
+      "command": "green",
+      "task": "T1",
+      "green": {
+        "id": "sample-build",
+        "argv": [
+          "node",
+          "tests/bootstrap.mjs"
+        ],
+        "exit": 0,
+        "match": "PASS sample-build",
+        "outputDigest": "1730b3d5eaa025e58d46dbb6d9915a5c6a3fa6eb4ff064491c5e7fa66af946f7",
+        "fingerprint": "b1ca08b0746a50aaa6f0f04966a9351337815f3119ff7d707212f5f8783a48df"
+      }
+    },
+    {
+      "at": "2026-12-19T22:38:35.442Z",
+      "command": "review",
+      "task": "T1",
+      "report": {
+        "fingerprint": "b1ca08b0746a50aaa6f0f04966a9351337815f3119ff7d707212f5f8783a48df",
+        "reviewer": "tess",
+        "session": "/root/tess_t1",
+        "verdict": "PASS",
+        "observation": "T1 passed. I independently verified the frozen tree, unchanged red tests, static output and reading journey. Alex supplied the clean install and bootstrap result. I did not rebuild shared output. The smoke test alone cannot detect CSS-hidden prose, so I checked visibility in all three browsers.",
+        "evidence": {
+          "AC1": "Node 26.13.0 and npm 11.20.0 matched the pins. Vitest passed the named smoke test with zero skips and refused the absent selection with exit 1. Chromium, Firefox and WebKit displayed the sample label, title, author and final paragraph before and after reload at 320×568 with JavaScript off and 1440×900 with it on. All 12 loads returned 200 without horizontal overflow.",
+          "AC4": "Confirmed 20 ordered links, the introduction and seven images remain at 93a0303. Root PDF viewer dependencies fell from two to zero. No PDF, DOCX or book-private paths appeared among tracked and non-ignored files. The ignored preview contained only index.html with invented prose. Browser requests stayed on loopback with no AWS or PDF access. Private custody and publication remain outside T1."
+        }
+      }
+    },
+    {
+      "at": "2026-12-19T22:38:36.197Z",
+      "command": "review",
+      "task": "T1",
+      "report": {
+        "fingerprint": "b1ca08b0746a50aaa6f0f04966a9351337815f3119ff7d707212f5f8783a48df",
+        "reviewer": "iris",
+        "session": "/root/iris_t1",
+        "verdict": "PASS",
+        "observation": "T1 boundaries hold. The frozen tests match red. I inspected the existing preview and green receipt without reinstalling or rebuilding. Later route compatibility, full browser coverage and release controls remain unverified.",
+        "evidence": {
+          "AC1": "PASS. All seven direct versions match the lock and installation on Node 26.13.0. Vitest ran one named smoke test with no skips and refused an absent selection with exit 1. Missing T2 and T3 files blocked. In-memory reports exercised both named checks and distinguished passing, assertion, skipped, empty and setup outcomes.",
+          "AC4": "PASS. Confirmed 20 ordered links, introduction and seven images at 93a0303. No PDF or DOCX in Git inputs or viewer in the lock. The ignored preview contains only index.html. Offline Chrome with JavaScript disabled showed the sample label, author and passage after reload at 320, 390 and 1440 px with no other requests. No external services contacted."
+        }
+      }
+    },
+    {
+      "at": "2026-12-19T22:38:42.610Z",
+      "command": "finish",
+      "task": "T1",
+      "fingerprint": "b1ca08b0746a50aaa6f0f04966a9351337815f3119ff7d707212f5f8783a48df"
+    },
+    {
+      "at": "2026-12-19T22:38:51.295Z",
+      "command": "batch",
+      "limit": 16,
+      "authorisation": "User in chat explicitly requested proceeding until all specified tasks are complete. T2 through T17 are the remaining 16 approved tasks. Recheck context between tasks and continue in a new session at 70 percent. Publication still awaits separate owner approval."
     }
   ],
   "lessons": [],
-  "budget": 0,
+  "budget": 16,
   "rounds": {},
   "contract": "1f9b30af058be02606cf846a80c6f6730743ef467dfb4be645db018a5930ee0e",
-  "active": {
-    "task": "T1",
-    "baseline": "e4a784866170933f7501b93a456f5f5d9f53f70af4acadc7b31f8f3873854795",
-    "beforeRed": "e4a784866170933f7501b93a456f5f5d9f53f70af4acadc7b31f8f3873854795",
-    "checks": "2dd6c86849f11569b98551c9777cb99c2cbfc251a4531f291f677230e5f7ded9",
-    "revision": "77d39ce88f9ef83f14ee786062bb05d5cd300495",
-    "batch": false,
-    "preflight": "T1 only. Node 26.13.0 and npm 11.20.0. Verified the 20 ordered PDF links, introduction and seven images at 93a0303 are still present. Doctor and private-sources passed. Reject a sample that retains either PDF viewer dependency in the root lock entry. Assert that before loading installed tools. A fresh labelled static sample and nonempty Vitest selection are required for green.",
-    "lessons": [],
-    "reviews": {},
-    "red": {
-      "id": "sample-build",
-      "argv": [
-        "node",
-        "tests/bootstrap.mjs"
-      ],
-      "exit": 1,
-      "match": "ASSERT sample-build",
-      "outputDigest": "60adb85359181953e3e6773a2558856533959eaa450270051291398f2ffaba8b",
-      "fingerprint": "7d58f1bebb261ef898337e1eaf7a9fcf32468519869f94acd2d22e592c82ebb0",
-      "expected": "T1 sample-build. At tests/bootstrap.mjs:24 node tests/bootstrap.mjs expects 0 root lock PDF viewer dependencies, observed 2 (@react-pdf-viewer/core and @react-pdf-viewer/default-layout). One Node assertion failed before loading installed tools. No install, build or Vitest run.",
-      "tests": "94c53272674003b3b33665f22a5e5b0bb0bad7b81debcfdeb14eed746ce41b68"
-    }
-  }
+  "active": null
 }
