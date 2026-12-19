@@ -498,6 +498,100 @@
           }
         ]
       }
+    },
+    {
+      "task": "T6",
+      "baseline": "b6ae951edf5fef36bfeaedd70b764c28d499e32d60f22d84b969b487f2b403bb",
+      "beforeRed": "b6ae951edf5fef36bfeaedd70b764c28d499e32d60f22d84b969b487f2b403bb",
+      "checks": "2dd6c86849f11569b98551c9777cb99c2cbfc251a4531f291f677230e5f7ded9",
+      "revision": "51a6dd187e40f9a62b860d40bd49093c05be6d69",
+      "batch": true,
+      "preflight": "T5 cumulative 64 passed. No verification workflow exists. Missing Firefox or stale reports must block the current revision even when all present jobs look green. Check the configured workflow and run a complete local simulation of its reports.",
+      "lessons": [],
+      "reviews": {
+        "tess": {
+          "fingerprint": "7c1862afe1f48a5fb730148905509f0839579ffb0deef9cef607ee946d3ebc2e",
+          "reviewer": "tess",
+          "session": "/root/tess_t6",
+          "verdict": "PASS",
+          "observation": "I inspected the workflow and exercised the real gate with synthetic reports. Alex supplied passing actionlint and three unskipped tests. Live GitHub enforcement remains unverified under T7–T8.",
+          "evidence": {
+            "AC1": "Three jobs use locked dependencies and rebuild the sample. The gate accepted all 67 cases and rejected every individual omission.",
+            "AC2": "PR and push triggers cover both branch names without path filters. Missing Firefox, skipped tests, duplicate results, cancellation and failed jobs all blocked.",
+            "AC3": "Wrong checkout, stale SHA, previous run and mixed attempts each returned exit 1. No deployment step exists.",
+            "AC4": "Read-only workflow uses synthetic inputs without private checkout, persisted credentials, cache or artifact uploads."
+          }
+        },
+        "iris": {
+          "fingerprint": "7c1862afe1f48a5fb730148905509f0839579ffb0deef9cef607ee946d3ebc2e",
+          "reviewer": "iris",
+          "session": "/root/iris_t6",
+          "verdict": "PASS",
+          "observation": "Independent jobs report actual cases. The gate checks the checkout, run and attempt against an explicit registry. A partial retry requires rerunning all jobs.",
+          "evidence": {
+            "AC1": "Node and YAML pins match the lock and runtime. The gate accepted all 67 synthetic results twice, including 57 browser cases.",
+            "AC2": "PR and push triggers cover master and main without path filters. The gate rejected missing build output and omitted Firefox. Live protection remains unverified.",
+            "AC3": "The gate rejected mixed attempts and a mismatched checkout. Live auto-merge remains unverified.",
+            "AC4": "Read-only sample jobs disable credential persistence and package caching. No private inputs, artifact uploads or deployment steps appear."
+          }
+        }
+      },
+      "red": {
+        "id": "book-checks",
+        "argv": [
+          "node",
+          "scripts/check.mjs",
+          "book-checks"
+        ],
+        "exit": 1,
+        "match": "ASSERT book-checks",
+        "outputDigest": "24db74bb30bc4bce2c89a17ce5c736b5a1b53140fbdad6c7c62817f10d4ed1a7",
+        "fingerprint": "8e83322e234c2ffa45f4e75a6a895c10d97070e7d0ba5ce68888e327972ec2dc",
+        "expected": "No Actions workflow covers pull requests and pushes with a required Book checks job. Test expects exactly one and found zero.",
+        "tests": "137a09838cf9e053935ccad843ab93ac585fd841ae40f17bf7e534270a32271e"
+      },
+      "green": {
+        "id": "book-checks",
+        "argv": [
+          "node",
+          "scripts/check.mjs",
+          "book-checks"
+        ],
+        "exit": 0,
+        "match": "PASS book-checks",
+        "outputDigest": "697743c2275a4e348a97a8ce72b871e7a7a4450a73b1c9905dc13d8672d9e53e",
+        "fingerprint": "7c1862afe1f48a5fb730148905509f0839579ffb0deef9cef607ee946d3ebc2e"
+      },
+      "verified": {
+        "fingerprint": "7c1862afe1f48a5fb730148905509f0839579ffb0deef9cef607ee946d3ebc2e",
+        "results": [
+          {
+            "id": "private-sources",
+            "argv": [
+              "node",
+              "--input-type=module",
+              "-e",
+              "import { git } from './.lemmings/engine/files.mjs'; const paths = git('ls-files', '--cached', '--others', '--exclude-standard', '-z').split('\\0'); if (paths.some(p => /\\.(pdf|docx)$|^book-private\\//i.test(p))) { console.error('Private book source in Git'); process.exit(1) } console.log('Book source check passed')"
+            ],
+            "exit": 0,
+            "match": "Book source check passed",
+            "outputDigest": "421daef1160b0ddee94b47ef31a40a5131cf80477c2803afb021e0efebe3d994",
+            "fingerprint": "7c1862afe1f48a5fb730148905509f0839579ffb0deef9cef607ee946d3ebc2e"
+          },
+          {
+            "id": "sample-verification",
+            "argv": [
+              "node",
+              "scripts/check.mjs",
+              "all"
+            ],
+            "exit": 0,
+            "match": "PASS sample-verification",
+            "outputDigest": "80a9bd3f6ca0b0954624c1b2b3d1b59972ceb6e31f5df1ba7db55bfd01a0efa8",
+            "fingerprint": "7c1862afe1f48a5fb730148905509f0839579ffb0deef9cef607ee946d3ebc2e"
+          }
+        ]
+      }
     }
   ],
   "history": [
@@ -1137,10 +1231,95 @@
       "command": "finish",
       "task": "T5",
       "fingerprint": "b6ae951edf5fef36bfeaedd70b764c28d499e32d60f22d84b969b487f2b403bb"
+    },
+    {
+      "at": "2026-12-19T23:33:50.847Z",
+      "command": "start",
+      "task": "T6",
+      "batch": true,
+      "lessons": []
+    },
+    {
+      "at": "2026-12-19T23:35:20.995Z",
+      "command": "red",
+      "task": "T6",
+      "red": {
+        "id": "book-checks",
+        "argv": [
+          "node",
+          "scripts/check.mjs",
+          "book-checks"
+        ],
+        "exit": 1,
+        "match": "ASSERT book-checks",
+        "outputDigest": "24db74bb30bc4bce2c89a17ce5c736b5a1b53140fbdad6c7c62817f10d4ed1a7",
+        "fingerprint": "8e83322e234c2ffa45f4e75a6a895c10d97070e7d0ba5ce68888e327972ec2dc",
+        "expected": "No Actions workflow covers pull requests and pushes with a required Book checks job. Test expects exactly one and found zero.",
+        "tests": "137a09838cf9e053935ccad843ab93ac585fd841ae40f17bf7e534270a32271e"
+      }
+    },
+    {
+      "at": "2026-12-19T23:37:33.788Z",
+      "command": "green",
+      "task": "T6",
+      "green": {
+        "id": "book-checks",
+        "argv": [
+          "node",
+          "scripts/check.mjs",
+          "book-checks"
+        ],
+        "exit": 0,
+        "match": "PASS book-checks",
+        "outputDigest": "697743c2275a4e348a97a8ce72b871e7a7a4450a73b1c9905dc13d8672d9e53e",
+        "fingerprint": "7c1862afe1f48a5fb730148905509f0839579ffb0deef9cef607ee946d3ebc2e"
+      }
+    },
+    {
+      "at": "2026-12-19T23:38:50.386Z",
+      "command": "review",
+      "task": "T6",
+      "report": {
+        "fingerprint": "7c1862afe1f48a5fb730148905509f0839579ffb0deef9cef607ee946d3ebc2e",
+        "reviewer": "tess",
+        "session": "/root/tess_t6",
+        "verdict": "PASS",
+        "observation": "I inspected the workflow and exercised the real gate with synthetic reports. Alex supplied passing actionlint and three unskipped tests. Live GitHub enforcement remains unverified under T7–T8.",
+        "evidence": {
+          "AC1": "Three jobs use locked dependencies and rebuild the sample. The gate accepted all 67 cases and rejected every individual omission.",
+          "AC2": "PR and push triggers cover both branch names without path filters. Missing Firefox, skipped tests, duplicate results, cancellation and failed jobs all blocked.",
+          "AC3": "Wrong checkout, stale SHA, previous run and mixed attempts each returned exit 1. No deployment step exists.",
+          "AC4": "Read-only workflow uses synthetic inputs without private checkout, persisted credentials, cache or artifact uploads."
+        }
+      }
+    },
+    {
+      "at": "2026-12-19T23:38:50.585Z",
+      "command": "review",
+      "task": "T6",
+      "report": {
+        "fingerprint": "7c1862afe1f48a5fb730148905509f0839579ffb0deef9cef607ee946d3ebc2e",
+        "reviewer": "iris",
+        "session": "/root/iris_t6",
+        "verdict": "PASS",
+        "observation": "Independent jobs report actual cases. The gate checks the checkout, run and attempt against an explicit registry. A partial retry requires rerunning all jobs.",
+        "evidence": {
+          "AC1": "Node and YAML pins match the lock and runtime. The gate accepted all 67 synthetic results twice, including 57 browser cases.",
+          "AC2": "PR and push triggers cover master and main without path filters. The gate rejected missing build output and omitted Firefox. Live protection remains unverified.",
+          "AC3": "The gate rejected mixed attempts and a mismatched checkout. Live auto-merge remains unverified.",
+          "AC4": "Read-only sample jobs disable credential persistence and package caching. No private inputs, artifact uploads or deployment steps appear."
+        }
+      }
+    },
+    {
+      "at": "2026-12-19T23:38:50.791Z",
+      "command": "finish",
+      "task": "T6",
+      "fingerprint": "7c1862afe1f48a5fb730148905509f0839579ffb0deef9cef607ee946d3ebc2e"
     }
   ],
   "lessons": [],
-  "budget": 12,
+  "budget": 11,
   "rounds": {
     "T4": 1
   },

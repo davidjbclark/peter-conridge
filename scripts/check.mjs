@@ -1,55 +1,9 @@
 import { spawnSync } from 'node:child_process'
-import { existsSync, readFileSync } from 'node:fs'
+import { appendFileSync, existsSync, readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { stripVTControlCharacters } from 'node:util'
+import { currentRun, required, requiredJobs, verifyCases } from './book-checks.mjs'
 
-// The bootstrap checks its own named smoke case. Register subsequent cases here
-// on green, independently of the files available for a focused red run.
-const browserProjects = ['chromium', 'firefox', 'webkit']
-const journeys = [
-  'opens every section directly and from the ordered contents',
-  'reads without scripts through history and end matter back to the cover',
-  'resolves both slash variants of all legacy bookmarks',
-  'returns a real 404 with a working path back to contents',
-]
-const accessibility = [
-  'skips running navigation and follows the reading order by keyboard',
-  'keeps the Chapter 12 heading in view after skipping at 320px with 100% type',
-  'keeps the Chapter 12 heading in view after skipping at 320px with 200% type',
-  'exposes named landmarks, readable contrast and selectable prose',
-  'keeps controls and text unclipped from 320px through desktop and enlarged type',
-  'rotates the same chapter without reload and wraps its long caption',
-  'reflows the book at 200% zoom',
-]
-const coldViews = ['/', '/chapter/12/'].flatMap((path) =>
-  ['390x844', '1440x900'].flatMap((size) =>
-    ['on', 'off'].map((mode) => `measures ${path} at ${size} with scripts ${mode}`)))
-const required = {
-  'section-data': {
-    'tests/section-data.test.ts': [
-      'renders 21 ordered sections with stable blocks and rejects invalid book data',
-    ],
-  },
-  'book-links': {
-    'tests/book-links.spec.ts': browserProjects.flatMap((project) =>
-      journeys.map((title) => `${project} / ${title}`)),
-    'tests/link-check.test.ts': ['ships a static error page and refuses a broken reading link'],
-  },
-  'accessible-reading': {
-    'tests/accessible-reading.spec.ts': browserProjects.flatMap((project) =>
-      accessibility.map((title) => `${project} / ${title}`)),
-  },
-  'transfer-budget': {
-    'tests/transfer-budget.test.ts': [
-      'refuses speculative downloads of other pages and their photographs',
-      'rejects an unrelated photograph or chapter fetched without a preload hint',
-      'counts response headers and every transfer up to exactly 1000000 bytes',
-      'counts compressed script bodies up to exactly 50000 bytes',
-    ],
-    'tests/transfer-budget.spec.ts': browserProjects.flatMap((project) =>
-      coldViews.map((title) => `${project} / ${title}`)),
-  },
-}
 const requested = process.argv[2]
 const label = requested === 'all' ? 'sample-verification' : requested
 
@@ -107,7 +61,7 @@ function browserCases(report, file) {
   }))
 }
 
-function checkFile(file, expected = []) {
+function checkFile(file, expected = [], observed) {
   const browser = file.endsWith('.spec.ts')
   const args = browser ? ['node_modules/@playwright/test/cli.js', 'test'] : ['--run', 'test', '--']
   const { status, stdout, stderr } = run([...args, file, '--reporter=json'])
@@ -129,11 +83,41 @@ function checkFile(file, expected = []) {
     failures.push(detail)
   }
   if (status !== (failures.length ? 1 : 0)) throw new Error(`Inconsistent result for ${file}`)
+  for (const { title, status } of cases) observed?.push({ file, title, status })
   console.log(`${file}: ${cases.length} run, ${failures.length} failed, 0 skipped`)
   return failures
 }
 
+function buildSample() {
+  const build = run(['--run', 'build'])
+  if (build.status !== 0) throw new Error(build.stdout + build.stderr)
+}
+
+function runJob(job) {
+  if (!Object.hasOwn(requiredJobs, job) || !process.env.GITHUB_OUTPUT) {
+    throw new Error('Expected an Actions job and output file')
+  }
+  const identity = currentRun()
+  if (job === 'build') {
+    const failures = bootstrap()
+    if (failures.length) return failures
+  } else {
+    buildSample()
+  }
+  // Collect actual JSON results, including a fresh smoke result after the
+  // bootstrap's dependency, type, build and empty-selection checks.
+  const cases = []
+  const failures = Object.entries(requiredJobs[job]).flatMap(([file, titles]) => checkFile(file, titles, cases))
+  if (failures.length) return failures
+  verifyCases(job, cases)
+  if (currentRun().sha !== identity.sha) throw new Error('Revision changed during verification')
+  const report = JSON.stringify({ ...identity, job, cases })
+  appendFileSync(process.env.GITHUB_OUTPUT, `report=${report}\n`)
+  return []
+}
+
 function check(name) {
+  if (name === 'ci') return runJob(process.argv[3])
   if (name === 'sample-build') return bootstrap()
   if (requested === 'all') {
     return Object.entries(required[name]).flatMap(([file, titles]) => checkFile(file, titles))
@@ -146,8 +130,7 @@ function check(name) {
       throw new Error(`Missing or invalid test path: ${file}`)
     }
   }
-  const build = run(['--run', 'build'])
-  if (build.status !== 0) throw new Error(build.stdout + build.stderr)
+  buildSample()
   return files.flatMap((file) => checkFile(file, required[name]?.[file]))
 }
 

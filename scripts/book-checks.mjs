@@ -1,0 +1,112 @@
+import { execFileSync } from 'node:child_process'
+
+// Register expected cases independently of test discovery and result files.
+// Local verification and the Actions gate both use the same list.
+const browserProjects = ['chromium', 'firefox', 'webkit']
+const journeys = [
+  'opens every section directly and from the ordered contents',
+  'reads without scripts through history and end matter back to the cover',
+  'resolves both slash variants of all legacy bookmarks',
+  'returns a real 404 with a working path back to contents',
+]
+const accessibility = [
+  'skips running navigation and follows the reading order by keyboard',
+  'keeps the Chapter 12 heading in view after skipping at 320px with 100% type',
+  'keeps the Chapter 12 heading in view after skipping at 320px with 200% type',
+  'exposes named landmarks, readable contrast and selectable prose',
+  'keeps controls and text unclipped from 320px through desktop and enlarged type',
+  'rotates the same chapter without reload and wraps its long caption',
+  'reflows the book at 200% zoom',
+]
+const coldViews = ['/', '/chapter/12/'].flatMap((path) =>
+  ['390x844', '1440x900'].flatMap((size) =>
+    ['on', 'off'].map((mode) => `measures ${path} at ${size} with scripts ${mode}`)))
+export const required = {
+  'section-data': {
+    'tests/section-data.test.ts': [
+      'renders 21 ordered sections with stable blocks and rejects invalid book data',
+    ],
+  },
+  'book-links': {
+    'tests/book-links.spec.ts': browserProjects.flatMap((project) =>
+      journeys.map((title) => `${project} / ${title}`)),
+    'tests/link-check.test.ts': ['ships a static error page and refuses a broken reading link'],
+  },
+  'accessible-reading': {
+    'tests/accessible-reading.spec.ts': browserProjects.flatMap((project) =>
+      accessibility.map((title) => `${project} / ${title}`)),
+  },
+  'transfer-budget': {
+    'tests/transfer-budget.test.ts': [
+      'refuses speculative downloads of other pages and their photographs',
+      'rejects an unrelated photograph or chapter fetched without a preload hint',
+      'counts response headers and every transfer up to exactly 1000000 bytes',
+      'counts compressed script bodies up to exactly 50000 bytes',
+    ],
+    'tests/transfer-budget.spec.ts': browserProjects.flatMap((project) =>
+      coldViews.map((title) => `${project} / ${title}`)),
+  },
+  'book-checks': {
+    'tests/book-checks.test.ts': [
+      'runs read-only sample jobs on every default-branch PR and push and always gates them',
+      'requires all suites, all three engines and every reading, mobile, accessibility and budget case',
+      'rejects missing, cancelled, skipped, failed, duplicated, malformed or stale job evidence',
+    ],
+  },
+}
+
+const suites = Object.values(required).flatMap(Object.entries)
+export const requiredJobs = {
+  build: { 'tests/sample.test.ts': ['renders a readable static sample without PDFs or AWS'] },
+  content: Object.fromEntries(suites.filter(([file]) => file.endsWith('.test.ts'))),
+  browsers: Object.fromEntries(suites.filter(([file]) => file.endsWith('.spec.ts'))),
+}
+
+export function currentRun() {
+  const { GITHUB_SHA: sha, GITHUB_RUN_ID: runId, GITHUB_RUN_ATTEMPT: attempt } = process.env
+  const checkout = execFileSync('git', ['rev-parse', 'HEAD'], { encoding: 'utf8' }).trim()
+  if (sha !== checkout || !/^[1-9]\d*$/.test(runId) || !/^[1-9]\d*$/.test(attempt)) {
+    throw new Error('Missing run identity or checkout differs from the tested revision')
+  }
+  return { sha, runId, attempt }
+}
+
+export function verifyCases(job, cases) {
+  const remaining = new Set()
+  for (const [file, titles] of Object.entries(requiredJobs[job])) {
+    if (!titles.length) throw new Error(`Missing required cases in ${file}`)
+    for (const title of titles) remaining.add(JSON.stringify([file, title]))
+  }
+  if (!remaining.size || !Array.isArray(cases)) throw new Error(`Missing cases for ${job}`)
+  for (const { file, title, status } of cases) {
+    if (status !== 'passed' || !remaining.delete(JSON.stringify([file, title]))) {
+      throw new Error(`Unsuccessful, unexpected or duplicate case in ${job}`)
+    }
+  }
+  if (remaining.size) throw new Error(`Missing ${remaining.size} required cases in ${job}`)
+}
+
+export function verifyJobs(needs, run) {
+  const jobs = Object.keys(requiredJobs)
+  if (Object.keys(needs).length !== jobs.length) throw new Error('Unexpected job list')
+  for (const job of jobs) {
+    if (needs[job]?.result !== 'success') throw new Error(`Unsuccessful job: ${job}`)
+    const report = JSON.parse(needs[job].outputs.report)
+    if (report.job !== job || report.sha !== run.sha ||
+        report.runId !== run.runId || report.attempt !== run.attempt) {
+      throw new Error(`Wrong job, revision or run for ${job}`)
+    }
+    verifyCases(job, report.cases)
+  }
+}
+
+// The gate runs in a fresh checkout without installing project dependencies.
+if (import.meta.main) {
+  try {
+    verifyJobs(JSON.parse(process.env.BOOK_JOBS), currentRun())
+    console.log('All required sample checks passed on the tested revision.')
+  } catch {
+    console.error('Book checks failed. Review all three job results and rerun the full workflow.')
+    process.exitCode = 1
+  }
+}
