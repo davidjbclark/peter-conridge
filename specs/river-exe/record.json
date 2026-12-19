@@ -1,6 +1,6 @@
 {
   "id": "river-exe",
-  "stage": "planning",
+  "stage": "release",
   "approvals": {
     "requirements": {
       "at": "2026-12-19T21:34:41.688Z",
@@ -108,9 +108,64 @@
       "hash": "1f9b30af058be02606cf846a80c6f6730743ef467dfb4be645db018a5930ee0e",
       "phase": "tasks",
       "by": "User approved the reviewed task plan at ca271c3 in chat and requested T1 only. The normal failing-test review applies."
+    },
+    {
+      "at": "2026-12-19T22:17:32.313Z",
+      "command": "start",
+      "task": "T1",
+      "batch": false,
+      "lessons": []
+    },
+    {
+      "at": "2026-12-19T22:20:33.066Z",
+      "command": "red",
+      "task": "T1",
+      "red": {
+        "id": "sample-build",
+        "argv": [
+          "node",
+          "tests/bootstrap.mjs"
+        ],
+        "exit": 1,
+        "match": "ASSERT sample-build",
+        "outputDigest": "60adb85359181953e3e6773a2558856533959eaa450270051291398f2ffaba8b",
+        "fingerprint": "7d58f1bebb261ef898337e1eaf7a9fcf32468519869f94acd2d22e592c82ebb0",
+        "expected": "T1 sample-build. At tests/bootstrap.mjs:24 node tests/bootstrap.mjs expects 0 root lock PDF viewer dependencies, observed 2 (@react-pdf-viewer/core and @react-pdf-viewer/default-layout). One Node assertion failed before loading installed tools. No install, build or Vitest run.",
+        "tests": "94c53272674003b3b33665f22a5e5b0bb0bad7b81debcfdeb14eed746ce41b68"
+      }
+    },
+    {
+      "at": "2026-12-19T22:20:54.348Z",
+      "command": "note",
+      "note": "T1 paused for human review at the failing Node assertion, 2 PDF viewer dependencies vs 0. If accepted, record release for T1, then preserve both test files. Verify a clean locked install, type check, fresh labelled build/preview HTML, the named Vitest case and refusal of an empty selection. Enable later focused checks via scripts/check.mjs. No product or remote changes so far."
     }
   ],
   "lessons": [],
   "budget": 0,
-  "rounds": {}
+  "rounds": {},
+  "contract": "1f9b30af058be02606cf846a80c6f6730743ef467dfb4be645db018a5930ee0e",
+  "active": {
+    "task": "T1",
+    "baseline": "e4a784866170933f7501b93a456f5f5d9f53f70af4acadc7b31f8f3873854795",
+    "beforeRed": "e4a784866170933f7501b93a456f5f5d9f53f70af4acadc7b31f8f3873854795",
+    "checks": "2dd6c86849f11569b98551c9777cb99c2cbfc251a4531f291f677230e5f7ded9",
+    "revision": "77d39ce88f9ef83f14ee786062bb05d5cd300495",
+    "batch": false,
+    "preflight": "T1 only. Node 26.13.0 and npm 11.20.0. Verified the 20 ordered PDF links, introduction and seven images at 93a0303 are still present. Doctor and private-sources passed. Reject a sample that retains either PDF viewer dependency in the root lock entry. Assert that before loading installed tools. A fresh labelled static sample and nonempty Vitest selection are required for green.",
+    "lessons": [],
+    "reviews": {},
+    "red": {
+      "id": "sample-build",
+      "argv": [
+        "node",
+        "tests/bootstrap.mjs"
+      ],
+      "exit": 1,
+      "match": "ASSERT sample-build",
+      "outputDigest": "60adb85359181953e3e6773a2558856533959eaa450270051291398f2ffaba8b",
+      "fingerprint": "7d58f1bebb261ef898337e1eaf7a9fcf32468519869f94acd2d22e592c82ebb0",
+      "expected": "T1 sample-build. At tests/bootstrap.mjs:24 node tests/bootstrap.mjs expects 0 root lock PDF viewer dependencies, observed 2 (@react-pdf-viewer/core and @react-pdf-viewer/default-layout). One Node assertion failed before loading installed tools. No install, build or Vitest run.",
+      "tests": "94c53272674003b3b33665f22a5e5b0bb0bad7b81debcfdeb14eed746ce41b68"
+    }
+  }
 }
