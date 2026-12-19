@@ -60,3 +60,59 @@ Add the expected cases to cumulative verification when the check passes.
 The previous introduction, seven website images and ordered reader links
 remain in Git at `93a0303`. See the [edition design](specs/river-exe/design.md)
 for the separate private conversion and release process.
+
+## Before a public push, rename or merge
+
+**Hold all three operations.** The last inspection found an inactive AWS hook
+and no GitHub deployment workflow or Pages site. External deployments through
+installed integrations including Netlify and Travis CI remain unverified.
+An HTTP error from a hook does not establish that deploying is disabled.
+
+Use fresh observations from the owner's authenticated `gh` account. Keep
+sanitised JSON evidence outside the repository. The following commands only
+check local inputs. They do not grant approval or change GitHub.
+
+1. Confirm admin access and the public repository `davidjbclark/peter-conridge`.
+   Check the fetch and push URLs for `origin` against
+   `https://github.com/davidjbclark/peter-conridge.git`. Fetch and prune tracking
+   refs. Compare them with the live default branch and topic tips. Stop if any
+   history, destination or access is uncertain.
+2. Before **every** push, use a clean, complete checkout. Review the current
+   files and each outgoing commit's message, paths and contents, including
+   merges, deletions and renames. Check for manuscript text, source files,
+   extracted images, private details and credentials. The automated check
+   catches known patterns and cannot recognise arbitrary prose. Run
+   `node scripts/outgoing-history.mjs BASE HEAD TOPIC` using full commit IDs for
+   the verified remote default tip and current local tip, followed by the
+   local topic branch name. Never proceed on suspect material or missing data.
+3. Inspect GitHub webhooks, Pages, Actions, deployments and all connected
+   services for wildcard, default, `master`, `main` and topic triggers.
+   Obtain explicit owner confirmation of inactivity for any service whose
+   settings cannot be inspected. A known risk still blocks the operation.
+   Run `node scripts/protected-main.mjs deployment FILE` with the target
+   operation (`push`, `rename` or `merge`), repository, topic, defaultBranch,
+   head, inspected scopes, hooks, Pages status, deployment workflows and the
+   complete integration list. Record each service as `inactive`,
+   `disconnected` or, only with that confirmation, `confirmed-inactive`.
+   For a push include `base` too. Use only the returned HTTPS remote and
+   commit-specific refspec for one authorised, non-forced topic push without
+   tags. Repeat the checks if the target, evidence or revision changes.
+4. Before an authorised GitHub branch rename, save the default tip, tracking
+   tip, repository visibility, admin access and every open PR including base,
+   head, draft and auto-merge state. Reconcile the original Dependabot PRs
+   against their live history, including independent closures and merges.
+   Leave their enrolment alone. After renaming, refresh tracking refs and
+   repeat the snapshot. Run `node scripts/protected-main.mjs rename FILE`
+   with `before` and `after` snapshots. Verify the same history and open PRs.
+5. Establish **Book checks** on the overhaul draft. Require its GitHub Actions
+   result on up-to-date PRs to `main`. Enforce the PR rule for admins with
+   zero required approvals and no bypass, direct pushes, force pushes or
+   deletion. Read back the default and protection settings. Run
+   `node scripts/protected-main.mjs protection FILE` with repository,
+   defaultBranch, branch and protection. Keep the PR in draft while any
+   control is missing. Use the owner's `gh` account for all PR writes.
+
+See [synthetic evidence shapes](tests/protected-main.test.ts) and run
+`node scripts/check.mjs protected-main` to exercise these checks locally.
+GitHub Actions verifies only the sample. Neither a merge nor a check result
+authorises publication.

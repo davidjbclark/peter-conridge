@@ -592,6 +592,98 @@
           }
         ]
       }
+    },
+    {
+      "task": "T7",
+      "baseline": "7c1862afe1f48a5fb730148905509f0839579ffb0deef9cef607ee946d3ebc2e",
+      "beforeRed": "7c1862afe1f48a5fb730148905509f0839579ffb0deef9cef607ee946d3ebc2e",
+      "checks": "2dd6c86849f11569b98551c9777cb99c2cbfc251a4531f291f677230e5f7ded9",
+      "revision": "e7b21a379a085d3f046749ce5e4e36b66106c176",
+      "batch": true,
+      "preflight": "T6 passed. Current source guard cannot see a PDF added then deleted. Check all outgoing commits including merges and private material, missing settings and history via local fixtures. Live preflight is held on external integrations.",
+      "lessons": [],
+      "reviews": {
+        "tess": {
+          "fingerprint": "6059970b24b5303720d4e5784c2f11ab2a1006ab64fabcdf89e9e1734fffde38",
+          "reviewer": "tess",
+          "session": "/root/tess_t7",
+          "verdict": "PASS",
+          "observation": "Reviewed the frozen changes and reread the green record. Alex reported six passes with no skips. This verdict covers T7's local checks and operator instructions. Live GitHub changes and external deployment safety remain unverified.",
+          "evidence": {
+            "AC2": "Independent probes accepted a preserved PR and strict protection, rejecting a missing PR, changed history and admin bypass. Both suites are registered in Actions.",
+            "AC3": "An unverified Netlify integration blocked an otherwise accepted merge. The guide holds all operations pending fresh evidence.",
+            "AC4": "The clone returned a commit-bound refspec for 16 outgoing commits. In-memory historical snapshots accepted synthetic text and rejected PDF bytes, private paths and conversion metadata. Manual content inspection remains necessary."
+          }
+        },
+        "iris": {
+          "fingerprint": "6059970b24b5303720d4e5784c2f11ab2a1006ab64fabcdf89e9e1734fffde38",
+          "reviewer": "iris",
+          "session": "/root/iris_t7",
+          "verdict": "PASS",
+          "observation": "T7 local checks and operator instructions agree. No remote changes made. Live rename, protection and deployment safety remain unverified.",
+          "evidence": {
+            "AC2": "Synthetic checks rejected changed history, missing PRs, changed auto-merge, optional status, absent PR enforcement and administrative or user bypass.",
+            "AC3": "Missing integration, hook, workflow, scope or completeness evidence blocked deployment preflight. Hold remains appropriate while Netlify and Travis CI are unverified.",
+            "AC4": "Read-only inspection covered all 16 outgoing commits in the clean clone and returned the expected commit-specific topic refspec. Frozen files passed content checks. Reviewed deleted-file and merge tests. Arbitrary prose still requires manual review."
+          }
+        }
+      },
+      "red": {
+        "id": "protected-main",
+        "argv": [
+          "node",
+          "scripts/check.mjs",
+          "protected-main"
+        ],
+        "exit": 1,
+        "match": "ASSERT protected-main",
+        "outputDigest": "5488461d9f5c52f45fae7a0b5ffa3e7ab6772b99fde30411ecd21e3985273294",
+        "fingerprint": "a025b8b6b267ddc21aac4a95ec42cd2d508a4c4288d7fa5f703797245657a1f0",
+        "expected": "Deleting a committed synthetic PDF leaves the registered source list passing. Expected outgoing inspection to refuse the history. Deployment and branch safeguards are absent.",
+        "tests": "08594a9feab0b419112991e2eb34b7624f57463dc41540b0fc14f4c46131c914"
+      },
+      "green": {
+        "id": "protected-main",
+        "argv": [
+          "node",
+          "scripts/check.mjs",
+          "protected-main"
+        ],
+        "exit": 0,
+        "match": "PASS protected-main",
+        "outputDigest": "179164bf58778f48953bb14c2c149dbe8d5bb935ed58917cc08ff537fb6cb234",
+        "fingerprint": "6059970b24b5303720d4e5784c2f11ab2a1006ab64fabcdf89e9e1734fffde38"
+      },
+      "verified": {
+        "fingerprint": "6059970b24b5303720d4e5784c2f11ab2a1006ab64fabcdf89e9e1734fffde38",
+        "results": [
+          {
+            "id": "private-sources",
+            "argv": [
+              "node",
+              "--input-type=module",
+              "-e",
+              "import { git } from './.lemmings/engine/files.mjs'; const paths = git('ls-files', '--cached', '--others', '--exclude-standard', '-z').split('\\0'); if (paths.some(p => /\\.(pdf|docx)$|^book-private\\//i.test(p))) { console.error('Private book source in Git'); process.exit(1) } console.log('Book source check passed')"
+            ],
+            "exit": 0,
+            "match": "Book source check passed",
+            "outputDigest": "421daef1160b0ddee94b47ef31a40a5131cf80477c2803afb021e0efebe3d994",
+            "fingerprint": "6059970b24b5303720d4e5784c2f11ab2a1006ab64fabcdf89e9e1734fffde38"
+          },
+          {
+            "id": "sample-verification",
+            "argv": [
+              "node",
+              "scripts/check.mjs",
+              "all"
+            ],
+            "exit": 0,
+            "match": "PASS sample-verification",
+            "outputDigest": "08e2f51ed374f33a282151b7b12c9d62996444291876a0c9cddad16d83ef7565",
+            "fingerprint": "6059970b24b5303720d4e5784c2f11ab2a1006ab64fabcdf89e9e1734fffde38"
+          }
+        ]
+      }
     }
   ],
   "history": [
@@ -1316,10 +1408,98 @@
       "command": "finish",
       "task": "T6",
       "fingerprint": "7c1862afe1f48a5fb730148905509f0839579ffb0deef9cef607ee946d3ebc2e"
+    },
+    {
+      "at": "2026-12-19T23:39:30.608Z",
+      "command": "note",
+      "note": "T6 actionlint passed. Local job simulation accepted 67 results and refused the same reports without Firefox. Authenticated owner has admin. GitHub master still at 163c1ca, no main. PRs 5 and 7 closed, 6 8 9 merged independently, 10 and 11 open. No Pages, active hook, deployment or deployment workflow found. Installed apps include Netlify and Travis CI alongside Amplify. Automatic approval review rejected initiating Netlify sign-in as unapproved external authentication. No changes to these apps. Hold public push, rename and merge until deployment safety is confirmed. Continue independent local tasks as requested. GitHub Actions execution and real protection remain unobserved."
+    },
+    {
+      "at": "2026-12-19T23:39:31.305Z",
+      "command": "start",
+      "task": "T7",
+      "batch": true,
+      "lessons": []
+    },
+    {
+      "at": "2026-12-19T23:41:58.205Z",
+      "command": "red",
+      "task": "T7",
+      "red": {
+        "id": "protected-main",
+        "argv": [
+          "node",
+          "scripts/check.mjs",
+          "protected-main"
+        ],
+        "exit": 1,
+        "match": "ASSERT protected-main",
+        "outputDigest": "5488461d9f5c52f45fae7a0b5ffa3e7ab6772b99fde30411ecd21e3985273294",
+        "fingerprint": "a025b8b6b267ddc21aac4a95ec42cd2d508a4c4288d7fa5f703797245657a1f0",
+        "expected": "Deleting a committed synthetic PDF leaves the registered source list passing. Expected outgoing inspection to refuse the history. Deployment and branch safeguards are absent.",
+        "tests": "08594a9feab0b419112991e2eb34b7624f57463dc41540b0fc14f4c46131c914"
+      }
+    },
+    {
+      "at": "2026-12-19T23:45:51.003Z",
+      "command": "green",
+      "task": "T7",
+      "green": {
+        "id": "protected-main",
+        "argv": [
+          "node",
+          "scripts/check.mjs",
+          "protected-main"
+        ],
+        "exit": 0,
+        "match": "PASS protected-main",
+        "outputDigest": "179164bf58778f48953bb14c2c149dbe8d5bb935ed58917cc08ff537fb6cb234",
+        "fingerprint": "6059970b24b5303720d4e5784c2f11ab2a1006ab64fabcdf89e9e1734fffde38"
+      }
+    },
+    {
+      "at": "2026-12-19T23:47:34.742Z",
+      "command": "review",
+      "task": "T7",
+      "report": {
+        "fingerprint": "6059970b24b5303720d4e5784c2f11ab2a1006ab64fabcdf89e9e1734fffde38",
+        "reviewer": "tess",
+        "session": "/root/tess_t7",
+        "verdict": "PASS",
+        "observation": "Reviewed the frozen changes and reread the green record. Alex reported six passes with no skips. This verdict covers T7's local checks and operator instructions. Live GitHub changes and external deployment safety remain unverified.",
+        "evidence": {
+          "AC2": "Independent probes accepted a preserved PR and strict protection, rejecting a missing PR, changed history and admin bypass. Both suites are registered in Actions.",
+          "AC3": "An unverified Netlify integration blocked an otherwise accepted merge. The guide holds all operations pending fresh evidence.",
+          "AC4": "The clone returned a commit-bound refspec for 16 outgoing commits. In-memory historical snapshots accepted synthetic text and rejected PDF bytes, private paths and conversion metadata. Manual content inspection remains necessary."
+        }
+      }
+    },
+    {
+      "at": "2026-12-19T23:47:34.940Z",
+      "command": "review",
+      "task": "T7",
+      "report": {
+        "fingerprint": "6059970b24b5303720d4e5784c2f11ab2a1006ab64fabcdf89e9e1734fffde38",
+        "reviewer": "iris",
+        "session": "/root/iris_t7",
+        "verdict": "PASS",
+        "observation": "T7 local checks and operator instructions agree. No remote changes made. Live rename, protection and deployment safety remain unverified.",
+        "evidence": {
+          "AC2": "Synthetic checks rejected changed history, missing PRs, changed auto-merge, optional status, absent PR enforcement and administrative or user bypass.",
+          "AC3": "Missing integration, hook, workflow, scope or completeness evidence blocked deployment preflight. Hold remains appropriate while Netlify and Travis CI are unverified.",
+          "AC4": "Read-only inspection covered all 16 outgoing commits in the clean clone and returned the expected commit-specific topic refspec. Frozen files passed content checks. Reviewed deleted-file and merge tests. Arbitrary prose still requires manual review."
+        }
+      }
+    },
+    {
+      "at": "2026-12-19T23:47:35.133Z",
+      "command": "finish",
+      "task": "T7",
+      "fingerprint": "6059970b24b5303720d4e5784c2f11ab2a1006ab64fabcdf89e9e1734fffde38"
     }
   ],
   "lessons": [],
-  "budget": 11,
+  "budget": 10,
   "rounds": {
     "T4": 1
   },

@@ -53,6 +53,18 @@ export const required = {
       'rejects missing, cancelled, skipped, failed, duplicated, malformed or stale job evidence',
     ],
   },
+  'protected-main': {
+    'tests/outgoing-history.test.ts': [
+      'refuses deleted originals and private output even when the current file list passes',
+      'inspects all merge parents, renamed files and disguised source bytes',
+      'binds a clean review to the exact outgoing commit, trusted base and public topic destination',
+    ],
+    'tests/protected-main.test.ts': [
+      'holds pushes, renames and merges until all deployment triggers are accounted for',
+      'preserves the default tip, admin access and every open PR through the rename',
+      'requires strict GitHub Actions Book checks on main with no direct or administrative bypass',
+    ],
+  },
 }
 
 const suites = Object.values(required).flatMap(Object.entries)
