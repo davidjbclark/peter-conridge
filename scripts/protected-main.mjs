@@ -2,11 +2,11 @@ import { readFileSync } from 'node:fs'
 import { isDeepStrictEqual } from 'node:util'
 import { inspectOutgoing, isTopic, repository } from './outgoing-history.mjs'
 
-function requireEvidence(condition, message) {
+export function requireEvidence(condition, message) {
   if (!condition) throw new Error(message)
 }
 
-function revision(value) {
+export function revision(value) {
   return typeof value === 'string' && /^[0-9a-f]{40}$/.test(value) && !/^0+$/.test(value)
 }
 

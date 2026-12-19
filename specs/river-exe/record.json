@@ -684,6 +684,95 @@
           }
         ]
       }
+    },
+    {
+      "task": "T8",
+      "batch": true,
+      "baseline": "97e19f5748c0191447109914c5e06edc01af5e45f070a91791fdfc765ae0f907",
+      "beforeRed": "661e8ffa2afe2652d625f783a1c796852a943b0bd1c46ab83c621050037584fb",
+      "revision": "e57c1476a3d75306c06aad7d88bd5a1a8b812e21",
+      "checks": "2dd6c86849f11569b98551c9777cb99c2cbfc251a4531f291f677230e5f7ded9",
+      "lessons": [],
+      "reviews": {
+        "tess": {
+          "fingerprint": "ae8b6250fbdb52f055a5cdff429ebbd5b415bc15df998d5fb6de742484895f7e",
+          "reviewer": "tess",
+          "session": "/root/tess_t8b",
+          "verdict": "PASS",
+          "observation": "I independently exercised the verifier with freshly parsed synthetic evidence. Alex reported five passing tests with no skips. Live GitHub configuration and merge remain unverified while deployment integrations are unresolved.",
+          "evidence": {
+            "AC2": "All five cases are required by the Actions content job. Removing administrator enforcement caused refusal.",
+            "AC3": "Reusing the failed tested commit as the merge and main tip now fails even with a matching timeline. Draft, manual merge, interrupted enrolment, changed attempt, premature success and changed host also failed. Valid pending and complete histories returned distinct results."
+          }
+        },
+        "iris": {
+          "fingerprint": "ae8b6250fbdb52f055a5cdff429ebbd5b415bc15df998d5fb6de742484895f7e",
+          "reviewer": "iris",
+          "session": "/root/iris_t8b",
+          "verdict": "PASS",
+          "observation": "Repeated in-memory calls returned consistent pending and complete outcomes without modifying inputs. Alex reported five passing tests with no skips. Live GitHub and host observations remain unverified.",
+          "evidence": {
+            "AC2": "All five cases enter the required content suite. Disabled administrator enforcement, incomplete deployment coverage and skipped checks each caused refusal.",
+            "AC3": "Reusing the failed tested commit for the final commit, main tip and timeline event now fails. Drafts, unrelated PRs, stale heads, changed attempts, failed checks, manual merges, interrupted enrolment and host changes also failed. Timeline completeness relies on operator observation."
+          }
+        }
+      },
+      "red": {
+        "id": "auto-merge",
+        "argv": [
+          "node",
+          "scripts/check.mjs",
+          "auto-merge"
+        ],
+        "exit": 1,
+        "match": "ASSERT auto-merge",
+        "outputDigest": "533d61c690fbcf9aff83acdb0ef355f2a2b1bb44ad69656468ff118257a9dfcf",
+        "fingerprint": "f6656d999dd3f10590d0dcac269c71b376fa4ed2d3aa75d0bb28eaa4c6438fd6",
+        "expected": "Verifier accepted the failed tested SHA reused as both merge and main tip and also accepted a manual merge. Both must be refused.",
+        "tests": "418c390592504f54524cc7866d6d3a5904d50b3e75fe36024701bf1eebde0445"
+      },
+      "green": {
+        "id": "auto-merge",
+        "argv": [
+          "node",
+          "scripts/check.mjs",
+          "auto-merge"
+        ],
+        "exit": 0,
+        "match": "PASS auto-merge",
+        "outputDigest": "158bc6e754b0364c7fbb0c6758b7be259b29603f48b7f125846fe092c5e2c757",
+        "fingerprint": "ae8b6250fbdb52f055a5cdff429ebbd5b415bc15df998d5fb6de742484895f7e"
+      },
+      "verified": {
+        "fingerprint": "ae8b6250fbdb52f055a5cdff429ebbd5b415bc15df998d5fb6de742484895f7e",
+        "results": [
+          {
+            "id": "private-sources",
+            "argv": [
+              "node",
+              "--input-type=module",
+              "-e",
+              "import { git } from './.lemmings/engine/files.mjs'; const paths = git('ls-files', '--cached', '--others', '--exclude-standard', '-z').split('\\0'); if (paths.some(p => /\\.(pdf|docx)$|^book-private\\//i.test(p))) { console.error('Private book source in Git'); process.exit(1) } console.log('Book source check passed')"
+            ],
+            "exit": 0,
+            "match": "Book source check passed",
+            "outputDigest": "421daef1160b0ddee94b47ef31a40a5131cf80477c2803afb021e0efebe3d994",
+            "fingerprint": "ae8b6250fbdb52f055a5cdff429ebbd5b415bc15df998d5fb6de742484895f7e"
+          },
+          {
+            "id": "sample-verification",
+            "argv": [
+              "node",
+              "scripts/check.mjs",
+              "all"
+            ],
+            "exit": 0,
+            "match": "PASS sample-verification",
+            "outputDigest": "3341c14d687941836a7e38b47560d982ce75c37e4255a12f4bb7842de89c39ff",
+            "fingerprint": "ae8b6250fbdb52f055a5cdff429ebbd5b415bc15df998d5fb6de742484895f7e"
+          }
+        ]
+      }
     }
   ],
   "history": [
@@ -1496,12 +1585,193 @@
       "command": "finish",
       "task": "T7",
       "fingerprint": "6059970b24b5303720d4e5784c2f11ab2a1006ab64fabcdf89e9e1734fffde38"
+    },
+    {
+      "at": "2026-12-19T23:48:25.401Z",
+      "command": "start",
+      "task": "T8",
+      "batch": true,
+      "lessons": []
+    },
+    {
+      "at": "2026-12-19T23:50:11.917Z",
+      "command": "red",
+      "task": "T8",
+      "red": {
+        "id": "auto-merge",
+        "argv": [
+          "node",
+          "scripts/check.mjs",
+          "auto-merge"
+        ],
+        "exit": 1,
+        "match": "ASSERT auto-merge",
+        "outputDigest": "24b0761ee2aab94354a9f667ca16201dd0feae562093d71c770f13eb799f05e8",
+        "fingerprint": "9b600a4695ccf347c134f56d6d3576aefbda02b2ec56dbf0012b5e45e68ef20e",
+        "expected": "A draft PR still passes deployment preflight. It must be refused for automatic merge, as must stale head evidence and incomplete proof of the resulting main commit.",
+        "tests": "8037279dc0360975d7de6e643f8789702b198ec6340bcc61032e56351ca80546"
+      }
+    },
+    {
+      "at": "2026-12-19T23:52:12.251Z",
+      "command": "green",
+      "task": "T8",
+      "green": {
+        "id": "auto-merge",
+        "argv": [
+          "node",
+          "scripts/check.mjs",
+          "auto-merge"
+        ],
+        "exit": 0,
+        "match": "PASS auto-merge",
+        "outputDigest": "47f2788af7e328a1118a5e38ae56efdfc6aec5ad487ee614c4b115ae18355790",
+        "fingerprint": "97e19f5748c0191447109914c5e06edc01af5e45f070a91791fdfc765ae0f907"
+      }
+    },
+    {
+      "at": "2026-12-19T23:53:34.614Z",
+      "command": "review",
+      "task": "T8",
+      "report": {
+        "fingerprint": "97e19f5748c0191447109914c5e06edc01af5e45f070a91791fdfc765ae0f907",
+        "reviewer": "tess",
+        "session": "/root/tess_t8",
+        "verdict": "FAIL",
+        "observation": "The verifier checks supplied snapshots without contacting GitHub. I reproduced contradictory merge evidence twice in memory. Alex reported three passing tests with no skips. Live GitHub remains unverified.",
+        "evidence": {
+          "AC2": "The new cases are registered in the required content suite. Disabling admin enforcement caused refusal.",
+          "AC3": "In tests/auto-merge.test.ts evidence(), set result.commit and result.mainTip both to history[0].tested. scripts/auto-merge.mjs lines 83–84 returned complete. Expected refusal because the failed revision and purported final merge now share one commit ID with different parents and trees. The existing test changes only mainTip, so misses this contradiction. A changed run attempt and previous head were rejected."
+        }
+      }
+    },
+    {
+      "at": "2026-12-19T23:53:34.879Z",
+      "command": "note",
+      "note": "Independent Iris session /root/iris_t8 also returned FAIL on the same green for the same AC3 contradiction. Both reports retained locally. Alex independently reproduced complete with both final IDs set to the failed tested commit."
+    },
+    {
+      "at": "2026-12-19T23:53:34.930Z",
+      "command": "retry",
+      "previous": {
+        "task": "T8",
+        "baseline": "6059970b24b5303720d4e5784c2f11ab2a1006ab64fabcdf89e9e1734fffde38",
+        "beforeRed": "6059970b24b5303720d4e5784c2f11ab2a1006ab64fabcdf89e9e1734fffde38",
+        "checks": "2dd6c86849f11569b98551c9777cb99c2cbfc251a4531f291f677230e5f7ded9",
+        "revision": "e57c1476a3d75306c06aad7d88bd5a1a8b812e21",
+        "batch": true,
+        "preflight": "T7 cumulative 73 passed. The merge deployment preflight alone cannot distinguish a draft or previous head from a ready PR with fresh checks. Exercise histories and fresh merge proof without remote mutations.",
+        "lessons": [],
+        "reviews": {},
+        "red": {
+          "id": "auto-merge",
+          "argv": [
+            "node",
+            "scripts/check.mjs",
+            "auto-merge"
+          ],
+          "exit": 1,
+          "match": "ASSERT auto-merge",
+          "outputDigest": "24b0761ee2aab94354a9f667ca16201dd0feae562093d71c770f13eb799f05e8",
+          "fingerprint": "9b600a4695ccf347c134f56d6d3576aefbda02b2ec56dbf0012b5e45e68ef20e",
+          "expected": "A draft PR still passes deployment preflight. It must be refused for automatic merge, as must stale head evidence and incomplete proof of the resulting main commit.",
+          "tests": "8037279dc0360975d7de6e643f8789702b198ec6340bcc61032e56351ca80546"
+        },
+        "green": {
+          "id": "auto-merge",
+          "argv": [
+            "node",
+            "scripts/check.mjs",
+            "auto-merge"
+          ],
+          "exit": 0,
+          "match": "PASS auto-merge",
+          "outputDigest": "47f2788af7e328a1118a5e38ae56efdfc6aec5ad487ee614c4b115ae18355790",
+          "fingerprint": "97e19f5748c0191447109914c5e06edc01af5e45f070a91791fdfc765ae0f907"
+        }
+      },
+      "reason": "T8 failed review. Reject contradictory evidence where a single tested commit has different parents or tree when reused as the alleged main merge."
+    },
+    {
+      "at": "2026-12-19T23:54:27.592Z",
+      "command": "red",
+      "task": "T8",
+      "red": {
+        "id": "auto-merge",
+        "argv": [
+          "node",
+          "scripts/check.mjs",
+          "auto-merge"
+        ],
+        "exit": 1,
+        "match": "ASSERT auto-merge",
+        "outputDigest": "533d61c690fbcf9aff83acdb0ef355f2a2b1bb44ad69656468ff118257a9dfcf",
+        "fingerprint": "f6656d999dd3f10590d0dcac269c71b376fa4ed2d3aa75d0bb28eaa4c6438fd6",
+        "expected": "Verifier accepted the failed tested SHA reused as both merge and main tip and also accepted a manual merge. Both must be refused.",
+        "tests": "418c390592504f54524cc7866d6d3a5904d50b3e75fe36024701bf1eebde0445"
+      }
+    },
+    {
+      "at": "2026-12-19T23:55:30.129Z",
+      "command": "green",
+      "task": "T8",
+      "green": {
+        "id": "auto-merge",
+        "argv": [
+          "node",
+          "scripts/check.mjs",
+          "auto-merge"
+        ],
+        "exit": 0,
+        "match": "PASS auto-merge",
+        "outputDigest": "158bc6e754b0364c7fbb0c6758b7be259b29603f48b7f125846fe092c5e2c757",
+        "fingerprint": "ae8b6250fbdb52f055a5cdff429ebbd5b415bc15df998d5fb6de742484895f7e"
+      }
+    },
+    {
+      "at": "2026-12-19T23:56:42.286Z",
+      "command": "review",
+      "task": "T8",
+      "report": {
+        "fingerprint": "ae8b6250fbdb52f055a5cdff429ebbd5b415bc15df998d5fb6de742484895f7e",
+        "reviewer": "tess",
+        "session": "/root/tess_t8b",
+        "verdict": "PASS",
+        "observation": "I independently exercised the verifier with freshly parsed synthetic evidence. Alex reported five passing tests with no skips. Live GitHub configuration and merge remain unverified while deployment integrations are unresolved.",
+        "evidence": {
+          "AC2": "All five cases are required by the Actions content job. Removing administrator enforcement caused refusal.",
+          "AC3": "Reusing the failed tested commit as the merge and main tip now fails even with a matching timeline. Draft, manual merge, interrupted enrolment, changed attempt, premature success and changed host also failed. Valid pending and complete histories returned distinct results."
+        }
+      }
+    },
+    {
+      "at": "2026-12-19T23:56:42.481Z",
+      "command": "review",
+      "task": "T8",
+      "report": {
+        "fingerprint": "ae8b6250fbdb52f055a5cdff429ebbd5b415bc15df998d5fb6de742484895f7e",
+        "reviewer": "iris",
+        "session": "/root/iris_t8b",
+        "verdict": "PASS",
+        "observation": "Repeated in-memory calls returned consistent pending and complete outcomes without modifying inputs. Alex reported five passing tests with no skips. Live GitHub and host observations remain unverified.",
+        "evidence": {
+          "AC2": "All five cases enter the required content suite. Disabled administrator enforcement, incomplete deployment coverage and skipped checks each caused refusal.",
+          "AC3": "Reusing the failed tested commit for the final commit, main tip and timeline event now fails. Drafts, unrelated PRs, stale heads, changed attempts, failed checks, manual merges, interrupted enrolment and host changes also failed. Timeline completeness relies on operator observation."
+        }
+      }
+    },
+    {
+      "at": "2026-12-19T23:56:42.671Z",
+      "command": "finish",
+      "task": "T8",
+      "fingerprint": "ae8b6250fbdb52f055a5cdff429ebbd5b415bc15df998d5fb6de742484895f7e"
     }
   ],
   "lessons": [],
-  "budget": 10,
+  "budget": 9,
   "rounds": {
-    "T4": 1
+    "T4": 1,
+    "T8": 1
   },
   "contract": "1f9b30af058be02606cf846a80c6f6730743ef467dfb4be645db018a5930ee0e",
   "active": null

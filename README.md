@@ -116,3 +116,51 @@ See [synthetic evidence shapes](tests/protected-main.test.ts) and run
 `node scripts/check.mjs protected-main` to exercise these checks locally.
 GitHub Actions verifies only the sample. Neither a merge nor a check result
 authorises publication.
+
+## Verify an authorised automatic merge
+
+The deployment hold above still applies. Use the following procedure only
+after resolving it and confirming the required branch protection.
+
+1. Check `gh auth status --active --hostname github.com` and
+   `gh api user --jq .login`. Stop unless the active account is
+   `davidjbclark`. Record the intended overhaul PR number, repository, topic,
+   main tip and exact reviewed head independently. Use `gh pr view NUMBER`
+   with `--repo davidjbclark/peter-conridge` to check them against GitHub.
+   Exclude unrelated, cross-repository and Dependabot PRs.
+2. Record a failed required **Book checks** run with its PR still open and
+   blocked. Review the correction and repeat the outgoing and deployment
+   checks. Verify the public host before enrolment. For a live edition save
+   the edition digest. For an intentionally offline host confirm the absence
+   of the web records independently of the HTTP probe. A timeout alone is
+   inconclusive.
+3. After the protection check passes, use
+   `gh pr ready NUMBER --repo davidjbclark/peter-conridge` for the authorised
+   draft. Recheck the owner, open ready state, base and reviewed head. While
+   the corrected run is pending and merge is blocked, use
+   `gh pr merge NUMBER --repo davidjbclark/peter-conridge --auto --merge --match-head-commit HEAD`.
+   Replace NUMBER and HEAD with the verified values. Never bypass protection.
+   Retain the ready snapshot and the owner's auto-merge enable event, including
+   the method and UTC time. Recheck if the head, base, run or attempt changes.
+4. Use the full PR timeline and Actions history. Match the PR, workflow, app,
+   run ID and attempt. Save the tested merge revision from the run's checkout,
+   its tree and its two parents. Record the latest qualifying failure, pending
+   correction and successful completion in order. Use the check's completion
+   timestamp for the success observation even when GitHub has already merged.
+   Reject superseded results. Read back the final PR head, merge commit and
+   `main` tip. Compare the actual merge parents and tree with the tested pair
+   and tree. Check the same public host again.
+5. Inspect every page of the PR activity timeline on GitHub, including
+   changes to auto-merge. Save the evidence privately. For the selected
+   enrolment, retain all enable, disable and merge events through completion
+   in chronological order. Record the actor's login and UTC timestamp for
+   each, and the commit ID on the merge event. Set `timelineComplete` only
+   after reviewing the full interval. Set `automatic` only when the GitHub
+   activity confirms an automatic merge. These are operator observations.
+   A merged PR and an earlier enable event alone are insufficient. Leave
+   the result unverified if the cause is unclear or auto-merge was disabled.
+   A new enrolment requires fresh evidence.
+6. Run `node scripts/auto-merge.mjs FILE` on the sanitised evidence kept
+   outside Git, following the [synthetic example](tests/auto-merge.test.ts).
+   Exit 2 means pending enrolment, 1 means invalid evidence and 0 requires
+   completed proof. Repeat for each intended overhaul PR.

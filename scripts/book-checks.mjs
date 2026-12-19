@@ -65,6 +65,15 @@ export const required = {
       'requires strict GitHub Actions Book checks on main with no direct or administrative bypass',
     ],
   },
+  'auto-merge': {
+    'tests/auto-merge.test.ts': [
+      'only accepts owner gh enrolment of the intended ready PR under strict protection',
+      'keeps pending enrolment distinct and requires a fresh successful check after the blocked revision',
+      'verifies the tested tree, final head and main merge parents without changing the live edition',
+      'refuses contradictory commit identities even if the main tip and timeline agree',
+      'requires uninterrupted owner auto-merge through the recorded merge event',
+    ],
+  },
 }
 
 const suites = Object.values(required).flatMap(Object.entries)
