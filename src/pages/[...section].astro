@@ -1,0 +1,54 @@
+---
+import Page from '../components/Page.astro'
+import { images, sections } from '../book'
+
+export function getStaticPaths() {
+  return sections.map(({ href }, index) => ({
+    params: { section: href.slice(1, -1) },
+    props: { index },
+  }))
+}
+
+const { index } = Astro.props
+const section = sections[index]
+const previous = sections[index - 1]
+const next = sections[index + 1]
+---
+<Page title={section.title}>
+  <article id={section.id}>
+    <h1>{section.title}</h1>
+    {section.blocks.map((block) => {
+      const { id } = block
+      switch (block.type) {
+        case 'heading':
+          return <h2 id={id}>{block.text}</h2>
+        case 'paragraph':
+          return <p id={id}>{block.runs.map((run) => typeof run === 'string' ? run : <em>{run.em}</em>)}</p>
+        case 'verse':
+          return <pre id={id}>{block.lines.join('\n')}</pre>
+        case 'quote':
+          return <blockquote id={id}>
+            <p>{block.text}</p>
+            <cite>{block.cite}</cite>
+          </blockquote>
+        case 'list':
+          return <ol id={id} start={block.start}>
+            {block.items.map((item) => <li>{item}</li>)}
+          </ol>
+        case 'figure': {
+          const image = images.get(block.image)!
+          return <figure id={id}>
+            <img src={image.src} alt={image.alt} width="720" height="360" loading="lazy" />
+            {block.caption && <figcaption>{block.caption}</figcaption>}
+          </figure>
+        }
+      }
+    })}
+  </article>
+  <nav class="neighbours" aria-label="Reading order">
+    {previous && <a rel="prev" href={previous.href}>Previous · {previous.title}</a>}
+    {next
+      ? <a rel="next" href={next.href}>Next · {next.title}</a>
+      : <><a href="/contents/">Contents</a><a href="/">Cover</a></>}
+  </nav>
+</Page>

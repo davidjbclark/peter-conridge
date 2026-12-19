@@ -1,0 +1,200 @@
+{
+  "images": [
+    { "id": "landing", "src": "/sample/landing.svg", "alt": "An empty timber landing runs out into a green bend of the river." },
+    { "id": "willow", "src": "/sample/willow.svg", "alt": "Long willow branches trail in the shallows beside a small white paper boat." },
+    { "id": "bridge", "src": "/sample/bridge.svg", "alt": "Two stone arches and their reflections make circles on the still water." },
+    { "id": "reeds", "src": "/sample/reeds.svg", "alt": "Dark reed heads lean across a pale channel between two banks." },
+    { "id": "cottage", "src": "/sample/cottage.svg", "alt": "A white cottage with a red roof stands above a flight of steps to the water." },
+    { "id": "ferry", "src": "/sample/ferry.svg", "alt": "A dark rowing boat crosses a copper path of sunlight on the river." }
+  ],
+  "sections": [
+    {
+      "id": "introduction", "title": "Introduction",
+      "blocks": [
+        { "id": "paper-boat", "type": "heading", "text": "The paper boat" },
+        { "id": "passenger", "type": "paragraph", "runs": ["A paper boat drifted beneath the willow. At each bend I expected it to turn broadside and fill. Instead it came through the shallows with a small white feather on board."] },
+        { "id": "jam-jar", "type": "paragraph", "runs": ["At the footbridge my daughter held out a jam jar. “For the passenger,” she said."] },
+        { "id": "boat-maker", "type": "paragraph", "runs": ["Nell had folded the boat from the back page of an exercise book. She had taken care to keep the blue lines level with the water. What neither of us had noticed was the writing underneath."] }
+      ]
+    },
+    {
+      "id": "chapter-1", "title": "Chapter 1",
+      "blocks": [
+        { "id": "first-landing", "type": "figure", "image": "landing", "caption": "The old landing at the turn of the river." },
+        { "id": "ledger", "type": "heading", "text": "The ferry ledger" },
+        { "id": "crossing", "type": "quote", "text": "Every crossing begins ashore.", "cite": "A ferryman’s notebook" },
+        { "id": "rescue", "type": "paragraph", "runs": ["We fished the boat out with a stick and spread it on the warm parapet of the bridge. Through the wet paper a column of figures showed as clearly as the ribs of a leaf. Between the figures were names. Nell could read them backwards almost as quickly as I could read them the right way round."] },
+        { "id": "discovery", "type": "paragraph", "runs": ["The exercise book had cost ten pence at the village hall. It came in a string bag with three pencils and a wooden ruler whose first inch had been worn away. I had taken it for a child’s old arithmetic book. Now, in the peculiar light that comes before a shower, I could see the ruling was done by hand."] },
+        { "id": "fare", "type": "paragraph", "runs": ["Against the name of one passenger somebody had drawn a little hen. Beside another there were five upright strokes and a sixth across them. We guessed the hen had paid for her passage in eggs. This pleased Nell so much that she wanted to make an entry for our feather."] },
+        { "id": "marks", "type": "paragraph", "runs": ["Two more signs stood in the margin. My copy of them reads <bend> & <pool>. The point of each bracket faced ", { "em": "upstream" }, ". We followed the arrows with a finger until our fingers met at the fold."] },
+        { "id": "pencil-lines", "type": "paragraph", "runs": ["Low down, where the paper had rested in the water, two lines of soft pencil were beginning to run. I read them aloud and Nell wrote them on her wrist before the rain could take them."] },
+        { "id": "refrain", "type": "verse", "lines": ["Reeds in the wind,", "a crease in the tide."] },
+        { "id": "opposite-bank", "type": "paragraph", "runs": ["On the far bank we could just make out the top of a post. A second post came into view as the leaves lifted. Between them lay a patch of grey timber, exactly the width of a small boat."] }
+      ]
+    },
+    {
+      "id": "chapter-2", "title": "Chapter 2",
+      "blocks": [
+        { "id": "short-inch", "type": "heading", "text": "The missing inch" },
+        { "id": "measuring", "type": "paragraph", "runs": ["At home we measured the page with the old ruler. It was an inch shorter than the book until Nell remembered to begin at one."] },
+        { "id": "mark", "type": "paragraph", "runs": ["We turned the ruler over. Burnt into the boxwood was a small W, with the right stroke carried on into a wave. The same mark stood at the foot of every page."] }
+      ]
+    },
+    {
+      "id": "chapter-3", "title": "Chapter 3",
+      "blocks": [
+        { "id": "bakery", "type": "heading", "text": "Morning bread" },
+        { "id": "baker", "type": "paragraph", "runs": ["The baker knew the mark. He drew it in flour on the counter and turned the board so that we stood on the other bank. From there the W became an M."] },
+        { "id": "twins", "type": "paragraph", "runs": ["“Will and May,” he said. “You could tell who was rowing by the tune they whistled.” A tray of rolls came out of the oven before we could ask him for a bar."] }
+      ]
+    },
+    {
+      "id": "chapter-4", "title": "Chapter 4",
+      "blocks": [
+        { "id": "path", "type": "heading", "text": "A path through nettles" },
+        { "id": "boots", "type": "paragraph", "runs": ["We put on our tallest boots and took the path behind the bakery. The nettles came to my waist and Nell held her arms above her head like a dancer."] },
+        { "id": "gate", "type": "paragraph", "runs": ["Within a yard of the river the ground changed to worn brick. There were two grooves where the gate had swung, a high arc and a low one."] }
+      ]
+    },
+    {
+      "id": "chapter-5", "title": "Chapter 5",
+      "blocks": [
+        { "id": "bell", "type": "heading", "text": "One pull for a passenger" },
+        { "id": "rope", "type": "paragraph", "runs": ["A length of plaited twine hung from the lintel. Nell gave it a cautious tug. Away in the wood something rang once, a thin clear sound like a teaspoon touching glass."] },
+        { "id": "answer", "type": "paragraph", "runs": ["We waited a decent interval for a boat. A blackbird answered twice."] }
+      ]
+    },
+    {
+      "id": "chapter-6", "title": "Chapter 6",
+      "blocks": [
+        { "id": "school", "type": "heading", "text": "The school run" },
+        { "id": "ink", "type": "paragraph", "runs": ["On Mondays the ledger changed from black ink to blue. A dozen short names crossed before nine and came back at four. In the middle of each list was a dog called Button."] },
+        { "id": "button", "type": "paragraph", "runs": ["Button paid half fare until March. After that his name appeared only under the heading “Crew”."] }
+      ]
+    },
+    {
+      "id": "chapter-7", "title": "Chapter 7",
+      "blocks": [
+        { "id": "arc", "type": "heading", "text": "The lower groove" },
+        { "id": "small-gate", "type": "paragraph", "runs": ["Next morning we brushed the moss off the bricks. The smaller arc began a hand’s breadth inside the larger one. A neat square of timber at the foot of the gate moved under my thumb."] },
+        { "id": "dog-door", "type": "paragraph", "runs": ["Nell put her face to the opening. “Good morning, Captain Button,” she said to the water."] }
+      ]
+    },
+    {
+      "id": "chapter-8", "title": "Chapter 8",
+      "blocks": [
+        { "id": "painter", "type": "heading", "text": "A woman with a paintbox" },
+        { "id": "easel", "type": "paragraph", "runs": ["Below the gate a woman was balancing a paintbox on her knees. She had painted the landing three times on the same sheet and was waiting for the river to rise another inch."] },
+        { "id": "invitation", "type": "paragraph", "runs": ["“I have a picture of that dog,” she said when we showed her the name. She invited us to the white cottage beyond the reeds."] }
+      ]
+    },
+    {
+      "id": "chapter-9", "title": "Chapter 9",
+      "blocks": [
+        { "id": "shoebox", "type": "heading", "text": "The blue shoebox" },
+        { "id": "portrait", "type": "paragraph", "runs": ["In the bottom of a blue shoebox we found a photograph of two pairs of boots. Between them sat a terrier with a patch over one eye. His paw rested on a coil of rope."] },
+        { "id": "signature", "type": "paragraph", "runs": ["The painter turned the print over. On the back, in blue ink, a small M trailed into a wave."] }
+      ]
+    },
+    {
+      "id": "chapter-10", "title": "Chapter 10",
+      "blocks": [
+        { "id": "song", "type": "heading", "text": "May’s tune" },
+        { "id": "learnt", "type": "paragraph", "runs": ["May was the painter’s aunt. She had taught her niece to whistle through a blade of grass, a skill which survived the loss of two front teeth and sixty summers."] },
+        { "id": "rhythm", "type": "paragraph", "runs": ["The tune went up three notes and came down two. On the long final note Nell held out her wrist. The faded pencil lines fitted the music exactly."] }
+      ]
+    },
+    {
+      "id": "chapter-11", "title": "Chapter 11",
+      "blocks": [
+        { "id": "fold", "type": "heading", "text": "A concertina of paper" },
+        { "id": "folded-sheet", "type": "paragraph", "runs": ["The painter sent us home with a long strip of drawing paper folded back on itself. Each fold made a page just wide enough for the view between the two gateposts."] },
+        { "id": "our-plan", "type": "paragraph", "runs": ["We put a pencil behind each ear and set the alarm for first light. We meant to draw the crossing from both sides."] }
+      ]
+    },
+    {
+      "id": "chapter-12", "title": "Chapter 12",
+      "blocks": [
+        { "id": "sketches", "type": "heading", "text": "Eight views of a crossing" },
+        { "id": "morning", "type": "figure", "image": "landing", "caption": "The first sketch, made before breakfast. The landing looks quite level from the lane, but from here you can see how the boards fall away on the left where the last post has settled into the mud." },
+        { "id": "willow-note", "type": "paragraph", "runs": ["Nell insisted on putting the paper boat back into the picture. She left a white triangle where the water ought to be."] },
+        { "id": "boat-sketch", "type": "figure", "image": "willow", "caption": "A sliver of paper under the willow." },
+        { "id": "outward", "type": "figure", "image": "bridge", "caption": "The bridge on our outward walk." },
+        { "id": "reed-note", "type": "paragraph", "runs": ["We made the next drawing lying on our stomachs. A reed head close to the nose is quite as big as a tree on the far bank."] },
+        { "id": "water-level", "type": "figure", "image": "reeds" },
+        { "id": "paintbox", "type": "figure", "image": "cottage", "caption": "The painter’s steps, counted from the water." },
+        { "id": "return-note", "type": "paragraph", "runs": ["On the way back we traced the arches through the thin paper. Held up to the sky, the two drawings fell into perfect agreement."] },
+        { "id": "return", "type": "figure", "image": "bridge", "caption": "The same drawing, traced on the return journey." },
+        { "id": "evening", "type": "figure", "image": "ferry", "caption": "An imagined crossing in the evening light." },
+        { "id": "closing-note", "type": "paragraph", "runs": ["We pasted a copy of our first sketch on the back of the folded sheet. The river could begin at either end."] },
+        { "id": "back-cover", "type": "figure", "image": "landing", "caption": "Our opening view again, on the back cover." }
+      ]
+    },
+    {
+      "id": "chapter-13", "title": "Chapter 13",
+      "blocks": [
+        { "id": "map", "type": "heading", "text": "The map on the table" },
+        { "id": "supper", "type": "paragraph", "runs": ["By supper time the strip of paper ran from the salt cellar to the butter dish. A drop of gravy marked the bakery with surprising accuracy."] },
+        { "id": "dispute", "type": "paragraph", "runs": ["We argued over the position of the bell until Nell fetched a piece of thread. The twine ran in a straight line from the gate to the cottage."] }
+      ]
+    },
+    {
+      "id": "chapter-14", "title": "Chapter 14",
+      "blocks": [
+        { "id": "wire", "type": "heading", "text": "Following the wire" },
+        { "id": "eyelets", "type": "paragraph", "runs": ["Every few yards along the path we found an iron eye screwed into a tree. A fine wire passed through each one, bright where it rubbed against the metal."] },
+        { "id": "bell-window", "type": "paragraph", "runs": ["At the cottage the wire climbed a drainpipe and disappeared through a hole in the kitchen window frame."] }
+      ]
+    },
+    {
+      "id": "chapter-15", "title": "Chapter 15",
+      "blocks": [
+        { "id": "china", "type": "heading", "text": "A cup without a handle" },
+        { "id": "bell-cup", "type": "paragraph", "runs": ["The bell was a china cup hanging upside down above the sink. Inside it swung a brass button on a length of cotton."] },
+        { "id": "bell-memory", "type": "paragraph", "runs": ["May had mended it so often that only the painted rim was left of the original blue pattern. The painter kept a spare cup on the shelf."] }
+      ]
+    },
+    {
+      "id": "chapter-16", "title": "Chapter 16",
+      "blocks": [
+        { "id": "rowing", "type": "heading", "text": "A pair of oars" },
+        { "id": "launch", "type": "paragraph", "runs": ["We helped the painter turn her little boat over on the grass. Two spiders and a family of woodlice went ashore. The oars smelt faintly of linseed oil."] },
+        { "id": "lesson", "type": "paragraph", "runs": ["I rowed us in a circle before I found the right pressure for my left hand. By the second crossing Nell was ready to take a turn."] }
+      ]
+    },
+    {
+      "id": "chapter-17", "title": "Chapter 17",
+      "blocks": [
+        { "id": "homeward", "type": "heading", "text": "The last fare" },
+        { "id": "coin", "type": "paragraph", "runs": ["In the pocket of my coat I found a ten pence piece. Nell weighed it in her hand, then gave it back. She had brought the jam jar."] },
+        { "id": "plume", "type": "paragraph", "runs": ["The feather had dried into a small bright curl. We slipped it between the last two pages of the ledger."] }
+      ]
+    },
+    {
+      "id": "chapter-18", "title": "Chapter 18",
+      "blocks": [
+        { "id": "entry", "type": "heading", "text": "In blue ink" },
+        { "id": "writing", "type": "paragraph", "runs": ["At the kitchen table we entered the date, the hour and the names of three passengers. Nell drew the feather in the column for fares and signed her name with a wave."] },
+        { "id": "last-sound", "type": "paragraph", "runs": ["We were halfway home when the china cup rang behind us. A boy stood on the landing with his bicycle. Across the water the painter was already putting down her brush."] }
+      ]
+    },
+    {
+      "id": "references", "title": "References",
+      "blocks": [
+        { "id": "sources-ledger", "type": "heading", "text": "Chapter 1" },
+        { "id": "sources-first", "type": "list", "start": 1, "items": ["The ferry ledger, entries for the first week in March.", "A ferryman’s notebook, inside cover."] },
+        { "id": "sources-views", "type": "heading", "text": "Chapter 12" },
+        { "id": "sources-second", "type": "list", "start": 3, "items": ["Nell’s folded sketchbook, outward walk.", "Nell’s folded sketchbook, return journey."] }
+      ]
+    },
+    {
+      "id": "illustrations", "title": "Illustrations",
+      "blocks": [
+        { "id": "pictures-ledger", "type": "heading", "text": "Chapter 1" },
+        { "id": "pictures-first", "type": "list", "start": 1, "items": ["The empty landing.", "The turn of the river beyond the landing."] },
+        { "id": "pictures-views", "type": "heading", "text": "Chapter 12" },
+        { "id": "pictures-second", "type": "list", "start": 3, "items": ["From the landing to the reed beds, four views.", "From the cottage to the crossing, four views."] }
+      ]
+    }
+  ]
+}

@@ -3,8 +3,15 @@ import { existsSync, readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { stripVTControlCharacters } from 'node:util'
 
-// Add each suite here on green. Its declared files can run in isolation before then.
-const required = ['sample-build']
+// The bootstrap checks its own named smoke case. Register subsequent cases here
+// on green, independently of the files available for a focused red run.
+const required = {
+  'section-data': {
+    'tests/section-data.test.ts': [
+      'renders 21 ordered sections with stable blocks and rejects invalid book data',
+    ],
+  },
+}
 const requested = process.argv[2]
 const label = requested === 'all' ? 'sample-verification' : requested
 
@@ -62,7 +69,7 @@ function browserCases(report, file) {
   }))
 }
 
-function checkFile(file) {
+function checkFile(file, expected = []) {
   const browser = file.endsWith('.spec.ts')
   const args = browser ? ['node_modules/@playwright/test/cli.js', 'test'] : ['--run', 'test', '--']
   const { status, stdout, stderr } = run([...args, file, '--reporter=json'])
@@ -70,6 +77,9 @@ function checkFile(file) {
   const report = JSON.parse(stdout)
   const cases = browser ? browserCases(report, file) : vitestCases(report, file)
   if (!cases.length) throw new Error(`No tests ran in ${file}`)
+  for (const title of expected) {
+    if (!cases.some((test) => test.title === title)) throw new Error(`Missing ${file} / ${title}`)
+  }
   const failures = []
   for (const test of cases) {
     if (test.status === 'passed') continue
@@ -87,6 +97,9 @@ function checkFile(file) {
 
 function check(name) {
   if (name === 'sample-build') return bootstrap()
+  if (requested === 'all') {
+    return Object.entries(required[name]).flatMap(([file, titles]) => checkFile(file, titles))
+  }
   const { tasks } = JSON.parse(readFileSync('specs/river-exe/spec.json', 'utf8'))
   const files = tasks.find((task) => task.check === name)?.tests
   if (!files?.length) throw new Error('Unknown or empty check')
@@ -95,15 +108,14 @@ function check(name) {
       throw new Error(`Missing or invalid test path: ${file}`)
     }
   }
-  if (requested !== 'all') {
-    const build = run(['--run', 'build'])
-    if (build.status !== 0) throw new Error(build.stdout + build.stderr)
-  }
-  return files.flatMap(checkFile)
+  const build = run(['--run', 'build'])
+  if (build.status !== 0) throw new Error(build.stdout + build.stderr)
+  return files.flatMap((file) => checkFile(file))
 }
 
 try {
-  const failures = (requested === 'all' ? required : [requested]).flatMap(check)
+  const checks = requested === 'all' ? ['sample-build', ...Object.keys(required)] : [requested]
+  const failures = checks.flatMap(check)
   if (failures.length) {
     console.error(failures.join('\n'))
     console.error(`ASSERT ${label}`)

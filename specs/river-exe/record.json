@@ -123,6 +123,102 @@
           }
         ]
       }
+    },
+    {
+      "task": "T2",
+      "baseline": "b1ca08b0746a50aaa6f0f04966a9351337815f3119ff7d707212f5f8783a48df",
+      "beforeRed": "b1ca08b0746a50aaa6f0f04966a9351337815f3119ff7d707212f5f8783a48df",
+      "checks": "2dd6c86849f11569b98551c9777cb99c2cbfc251a4531f291f677230e5f7ded9",
+      "revision": "420fe13f867d73a4dad98bb3102f3c2232af72e3",
+      "batch": true,
+      "preflight": "T2. Approved batch. Fresh T1 output contains the labelled cover only. Count real generated section routes before loading any new code, expect 21 and observe 0. Then test order, stable identities, escaped structure and local asset associations. Missing modules are not a red.",
+      "lessons": [],
+      "reviews": {
+        "iris": {
+          "fingerprint": "840f8833166e9ce66f19a6d1c0c0f7715ed847406e8a0fd66cb8253817c08ac6",
+          "reviewer": "iris",
+          "session": "/root/iris_t2",
+          "verdict": "PASS",
+          "observation": "T2 passed. I verified the frozen tree and unchanged red test, inspected existing output and exercised the validator independently. I did not rebuild. Offline Chrome used intercepted local files, so HTTP and redirect behavior remain for T3. Optional coverage could add markup rejection in prose and captions.",
+          "evidence": {
+            "AC1": "PASS. The focused green receipt matches the tree. In-memory cumulative checks accepted the named case, distinguished assertion failure and blocked missing, renamed, skipped, misselected, interrupted and error outcomes.",
+            "AC4": "PASS. All 23 sample pages were labelled and script-free. Validation rejected missing and nonlocal assets and executable markup in prose and captions. All 15 malformed input trials allowed unchanged valid retries.",
+            "AC5": "PASS. All 83 ordered blocks matched the fixture, including punctuation, emphasis, quotations, verse breaks and four lists. Chrome displayed literal angle notation. Validation rejected missing, extra, duplicate and reordered sections and incorrect list numbering.",
+            "AC6": "PASS. Nine distinct placements matched six local SVGs byte-for-byte, with correct alternatives and optional captions. Offline Chrome decoded all eight Chapter 12 images. Missing associations and cross-section ID collisions were rejected.",
+            "AC7": "PASS. All 21 contents entries, routes, article IDs, headings, titles and neighbours agreed. All 108 links targeted sample pages. Offline Chrome followed Contents to Chapter 12, reloaded and opened Chapter 1 with scripting disabled."
+          }
+        },
+        "tess": {
+          "fingerprint": "840f8833166e9ce66f19a6d1c0c0f7715ed847406e8a0fd66cb8253817c08ac6",
+          "reviewer": "tess",
+          "session": "/root/tess_t2",
+          "verdict": "PASS",
+          "observation": "T2 passed. I independently checked the frozen tree and existing preview. The runner supplied the fresh build result. Firefox passed outside the sandbox after closing during sandboxed startup. Private edition fidelity and later tasks remain unverified.",
+          "evidence": {
+            "AC1": "The test digest matched red. The named Vitest case passed with zero skips. All 18 invalid data probes were rejected without mutating the inputs.",
+            "AC4": "No PDF, DOCX or book-private paths appeared among Git inputs. Browser requests stayed on loopback. The validator rejected external and escaping paths, missing files and markup in prose, captions and emphasis.",
+            "AC5": "All 83 rendered blocks matched the sample in order, including escaped prose, emphasis, verse, quotation and numbered lists. Missing, duplicate, extra and reordered sections failed validation.",
+            "AC6": "Nine placements decoded at 720×360 with matching IDs, sources, captions and alternatives. Chapter 12 retained eight placements, repeats, intervening prose, a visible mask and its long caption after reload.",
+            "AC7": "With scripts off, Chromium at 320 and 1440 px, WebKit at 390 px and Firefox at 1440 px traversed all 21 sections. Titles, URLs and neighbours agreed through 9 → 10, reload, back, forward and 18 → References → Illustrations → Contents and cover."
+          }
+        }
+      },
+      "red": {
+        "id": "section-data",
+        "argv": [
+          "node",
+          "scripts/check.mjs",
+          "section-data"
+        ],
+        "exit": 1,
+        "match": "ASSERT section-data",
+        "outputDigest": "67e1628a0f093ad07e942782fe9319120ec9800735a44b242417a71fe98ddbdf",
+        "fingerprint": "eea993242e9487ef9f289ecd5d2e236650fb0be4b91516547f2e5d35fb14074e",
+        "expected": "T2 section-data. One named Vitest case failed with zero skips at tests/section-data.test.ts:24. Fresh preview expected 21 generated book sections and found 0 before loading any new code.",
+        "tests": "47db4a95703f947d5cf195c41c58379bfd19e09fc46958c03b04217228419924"
+      },
+      "green": {
+        "id": "section-data",
+        "argv": [
+          "node",
+          "scripts/check.mjs",
+          "section-data"
+        ],
+        "exit": 0,
+        "match": "PASS section-data",
+        "outputDigest": "a0541281d8a7d767a7e5205b24e25dacbfd71e982091d72bfba9a2f3381660b0",
+        "fingerprint": "840f8833166e9ce66f19a6d1c0c0f7715ed847406e8a0fd66cb8253817c08ac6"
+      },
+      "verified": {
+        "fingerprint": "840f8833166e9ce66f19a6d1c0c0f7715ed847406e8a0fd66cb8253817c08ac6",
+        "results": [
+          {
+            "id": "private-sources",
+            "argv": [
+              "node",
+              "--input-type=module",
+              "-e",
+              "import { git } from './.lemmings/engine/files.mjs'; const paths = git('ls-files', '--cached', '--others', '--exclude-standard', '-z').split('\\0'); if (paths.some(p => /\\.(pdf|docx)$|^book-private\\//i.test(p))) { console.error('Private book source in Git'); process.exit(1) } console.log('Book source check passed')"
+            ],
+            "exit": 0,
+            "match": "Book source check passed",
+            "outputDigest": "421daef1160b0ddee94b47ef31a40a5131cf80477c2803afb021e0efebe3d994",
+            "fingerprint": "840f8833166e9ce66f19a6d1c0c0f7715ed847406e8a0fd66cb8253817c08ac6"
+          },
+          {
+            "id": "sample-verification",
+            "argv": [
+              "node",
+              "scripts/check.mjs",
+              "all"
+            ],
+            "exit": 0,
+            "match": "PASS sample-verification",
+            "outputDigest": "a8502c57df3b8d308a37846d168101bc6679131be2384170cab27b456c0e0f64",
+            "fingerprint": "840f8833166e9ce66f19a6d1c0c0f7715ed847406e8a0fd66cb8253817c08ac6"
+          }
+        ]
+      }
     }
   ],
   "history": [
@@ -298,10 +394,97 @@
       "command": "batch",
       "limit": 16,
       "authorisation": "User in chat explicitly requested proceeding until all specified tasks are complete. T2 through T17 are the remaining 16 approved tasks. Recheck context between tasks and continue in a new session at 70 percent. Publication still awaits separate owner approval."
+    },
+    {
+      "at": "2026-12-19T22:39:45.913Z",
+      "command": "start",
+      "task": "T2",
+      "batch": true,
+      "lessons": []
+    },
+    {
+      "at": "2026-12-19T22:42:08.859Z",
+      "command": "red",
+      "task": "T2",
+      "red": {
+        "id": "section-data",
+        "argv": [
+          "node",
+          "scripts/check.mjs",
+          "section-data"
+        ],
+        "exit": 1,
+        "match": "ASSERT section-data",
+        "outputDigest": "67e1628a0f093ad07e942782fe9319120ec9800735a44b242417a71fe98ddbdf",
+        "fingerprint": "eea993242e9487ef9f289ecd5d2e236650fb0be4b91516547f2e5d35fb14074e",
+        "expected": "T2 section-data. One named Vitest case failed with zero skips at tests/section-data.test.ts:24. Fresh preview expected 21 generated book sections and found 0 before loading any new code.",
+        "tests": "47db4a95703f947d5cf195c41c58379bfd19e09fc46958c03b04217228419924"
+      }
+    },
+    {
+      "at": "2026-12-19T22:49:14.560Z",
+      "command": "green",
+      "task": "T2",
+      "green": {
+        "id": "section-data",
+        "argv": [
+          "node",
+          "scripts/check.mjs",
+          "section-data"
+        ],
+        "exit": 0,
+        "match": "PASS section-data",
+        "outputDigest": "a0541281d8a7d767a7e5205b24e25dacbfd71e982091d72bfba9a2f3381660b0",
+        "fingerprint": "840f8833166e9ce66f19a6d1c0c0f7715ed847406e8a0fd66cb8253817c08ac6"
+      }
+    },
+    {
+      "at": "2026-12-19T22:52:15.759Z",
+      "command": "review",
+      "task": "T2",
+      "report": {
+        "fingerprint": "840f8833166e9ce66f19a6d1c0c0f7715ed847406e8a0fd66cb8253817c08ac6",
+        "reviewer": "iris",
+        "session": "/root/iris_t2",
+        "verdict": "PASS",
+        "observation": "T2 passed. I verified the frozen tree and unchanged red test, inspected existing output and exercised the validator independently. I did not rebuild. Offline Chrome used intercepted local files, so HTTP and redirect behavior remain for T3. Optional coverage could add markup rejection in prose and captions.",
+        "evidence": {
+          "AC1": "PASS. The focused green receipt matches the tree. In-memory cumulative checks accepted the named case, distinguished assertion failure and blocked missing, renamed, skipped, misselected, interrupted and error outcomes.",
+          "AC4": "PASS. All 23 sample pages were labelled and script-free. Validation rejected missing and nonlocal assets and executable markup in prose and captions. All 15 malformed input trials allowed unchanged valid retries.",
+          "AC5": "PASS. All 83 ordered blocks matched the fixture, including punctuation, emphasis, quotations, verse breaks and four lists. Chrome displayed literal angle notation. Validation rejected missing, extra, duplicate and reordered sections and incorrect list numbering.",
+          "AC6": "PASS. Nine distinct placements matched six local SVGs byte-for-byte, with correct alternatives and optional captions. Offline Chrome decoded all eight Chapter 12 images. Missing associations and cross-section ID collisions were rejected.",
+          "AC7": "PASS. All 21 contents entries, routes, article IDs, headings, titles and neighbours agreed. All 108 links targeted sample pages. Offline Chrome followed Contents to Chapter 12, reloaded and opened Chapter 1 with scripting disabled."
+        }
+      }
+    },
+    {
+      "at": "2026-12-19T22:52:24.803Z",
+      "command": "review",
+      "task": "T2",
+      "report": {
+        "fingerprint": "840f8833166e9ce66f19a6d1c0c0f7715ed847406e8a0fd66cb8253817c08ac6",
+        "reviewer": "tess",
+        "session": "/root/tess_t2",
+        "verdict": "PASS",
+        "observation": "T2 passed. I independently checked the frozen tree and existing preview. The runner supplied the fresh build result. Firefox passed outside the sandbox after closing during sandboxed startup. Private edition fidelity and later tasks remain unverified.",
+        "evidence": {
+          "AC1": "The test digest matched red. The named Vitest case passed with zero skips. All 18 invalid data probes were rejected without mutating the inputs.",
+          "AC4": "No PDF, DOCX or book-private paths appeared among Git inputs. Browser requests stayed on loopback. The validator rejected external and escaping paths, missing files and markup in prose, captions and emphasis.",
+          "AC5": "All 83 rendered blocks matched the sample in order, including escaped prose, emphasis, verse, quotation and numbered lists. Missing, duplicate, extra and reordered sections failed validation.",
+          "AC6": "Nine placements decoded at 720×360 with matching IDs, sources, captions and alternatives. Chapter 12 retained eight placements, repeats, intervening prose, a visible mask and its long caption after reload.",
+          "AC7": "With scripts off, Chromium at 320 and 1440 px, WebKit at 390 px and Firefox at 1440 px traversed all 21 sections. Titles, URLs and neighbours agreed through 9 → 10, reload, back, forward and 18 → References → Illustrations → Contents and cover."
+        }
+      }
+    },
+    {
+      "at": "2026-12-19T22:52:25.509Z",
+      "command": "finish",
+      "task": "T2",
+      "fingerprint": "840f8833166e9ce66f19a6d1c0c0f7715ed847406e8a0fd66cb8253817c08ac6"
     }
   ],
   "lessons": [],
-  "budget": 16,
+  "budget": 15,
   "rounds": {},
   "contract": "1f9b30af058be02606cf846a80c6f6730743ef467dfb4be645db018a5930ee0e",
   "active": null

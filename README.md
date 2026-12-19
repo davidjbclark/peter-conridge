@@ -1,8 +1,9 @@
 # The Meeting of the Waters
 
 This public project builds a **sample edition** of Peter Conridge’s book with
-Astro, TypeScript and CSS. The short passage about a paper boat was invented for
-the preview. The build needs no credentials, book files or cloud access.
+Astro, TypeScript and CSS. The introduction, 18 chapters, references and
+illustrations tell an invented story about a paper boat. The build needs
+no credentials, book files or cloud access.
 Keep originals and converted book material outside this checkout.
 
 ## Build and read the sample
@@ -14,7 +15,7 @@ install the locked dependencies and build a fresh copy.
 npm ci
 npm run typecheck
 npm run build
-npm test -- tests/sample.test.ts
+npm test
 npm run preview
 ```
 
@@ -38,8 +39,13 @@ working on browser journeys.
 npx playwright install chromium firefox webkit
 ```
 
-The first milestone currently has a static smoke test. Browser journeys start
-in T3. For a new [planned check](specs/river-exe/tasks.md), run
+Run `node scripts/check.mjs section-data` for a fresh build and focused checks
+of the ordered contents, rendered sections and validation failures.
+`src/sample.json` holds the invented material. `src/book.ts` validates it before
+Astro creates any pages. Keep illustration files in `public/sample/` and use
+distinct block IDs for each placement, including repeated pictures.
+
+Browser journeys start in T3. For a new [planned check](specs/river-exe/tasks.md), run
 `node scripts/check.mjs <check-name>` after adding its declared tests.
 Add the expected cases to cumulative verification when the check passes.
 
