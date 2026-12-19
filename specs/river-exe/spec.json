@@ -21,7 +21,6 @@
     ],
     "questions": [
       "Keep converted text and new photos outside public GitHub as recommended, in a separate private repository, or in the public repository? Original PDFs stay outside GitHub in every case.",
-      "Who holds the rights and what web permissions apply to the writing, photographs, quotations and credited artwork? Is the intended grant personal reading only or also noncommercial redistribution of unchanged copies?",
       "Should the linked edition be the source of record, with Peter's homepage introduction and existing photos as front matter? Are there newer originals?"
     ],
     "criteria": [
@@ -90,9 +89,9 @@
       },
       {
         "id": "AC10",
-        "given": "Owner-confirmed permissions for the work and its third-party material",
+        "given": "The owner's choice of free personal reading only, with all other rights reserved",
         "when": "A reader opens the book or a developer reads the repository terms",
-        "then": "Reading permissions and commercial reuse restrictions are clear, distinct from any software licensing, and preserve the rights of third-party contributors and legal exceptions.",
+        "then": "Permit personal reading on the site. Reserve all other rights to the respective holders, including commercial reuse and redistribution, subject to legal exceptions. Keep the notice distinct from any software licence. Retain the original credits and omit private biographical details supplied during planning.",
         "effects": "No blanket licence is applied to other people's work. Unresolved rights or missing approvals block public release without blocking private verification."
       }
     ]
