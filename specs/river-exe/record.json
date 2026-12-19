@@ -406,6 +406,98 @@
           }
         ]
       }
+    },
+    {
+      "task": "T5",
+      "baseline": "b66711d784c9414eef191083aafe8668748957bc3c3972c5708aceb47ef8d484",
+      "beforeRed": "b66711d784c9414eef191083aafe8668748957bc3c3972c5708aceb47ef8d484",
+      "checks": "2dd6c86849f11569b98551c9777cb99c2cbfc251a4531f291f677230e5f7ded9",
+      "revision": "e99e7c3425771295d1352d788632e9e6e74d6861",
+      "batch": true,
+      "preflight": "T4 cumulative 36 passed. The link checker accepts an unrelated image preload or an oversized initial transfer. Require cold measurements across both viewports, pages and script modes and exact allowance boundaries.",
+      "lessons": [],
+      "reviews": {
+        "tess": {
+          "fingerprint": "b6ae951edf5fef36bfeaedd70b764c28d499e32d60f22d84b969b487f2b403bb",
+          "reviewer": "tess",
+          "session": "/root/tess_t5",
+          "verdict": "PASS",
+          "observation": "The checker counts response headers and bodies through bounded idle and compares image requests with the current page’s markup. I independently exercised all eight Chromium sample views on port 4345, then stopped the preview.",
+          "evidence": {
+            "AC1": "Confirmed cumulative registration. Supplied runner results report four Vitest and 24 browser cases without skips. I did not independently rerun Firefox or WebKit.",
+            "AC4": "Observed only local HTML and synthetic SVG requests. No PDFs or external services were requested.",
+            "AC9": "Cover transferred 3,546 bytes and Chapter 12 transferred 12,710, with zero script bytes. Both script-free links worked. Chapter 12 remained readable and navigable with every image blocked. Unrelated fetches and hints failed. Both limits accepted exact and one below, rejecting one above. Real edition remains unverified."
+          }
+        },
+        "iris": {
+          "fingerprint": "b6ae951edf5fef36bfeaedd70b764c28d499e32d60f22d84b969b487f2b403bb",
+          "reviewer": "iris",
+          "session": "/root/iris_t5",
+          "verdict": "PASS",
+          "observation": "The checker vets hints and downloads against each page’s image candidates. I compared Chromium’s reported response headers with raw HTTP headers. All seven matched.",
+          "evidence": {
+            "AC1": "PASS. Cumulative verification requires four unit cases and 24 browser cases across both viewports, script modes and pages.",
+            "AC4": "PASS for the sample. The browser blocks external and PDF requests. I observed only local HTML and SVG transfers.",
+            "AC9": "PASS. Cold 390 × 844 Chromium transferred 12,710 bytes for Chapter 12 and reached Chapter 13 without scripts. Both limits passed at and one byte below, failed one byte above. Fetches of another chapter and an unrelated photo were rejected. The sample contains no external script to verify gzip delivery."
+          }
+        }
+      },
+      "red": {
+        "id": "transfer-budget",
+        "argv": [
+          "node",
+          "scripts/check.mjs",
+          "transfer-budget"
+        ],
+        "exit": 1,
+        "match": "ASSERT transfer-budget",
+        "outputDigest": "8310b619d1a4e2117a6871ffc8498c445b868a782f81c1218d11100bf51b9226",
+        "fingerprint": "501912a086fcb392fc0ca54586fbd87f0891f476372072655551f2a41d594985",
+        "expected": "The link checker accepts a valid Chapter 12 picture speculatively preloaded on the cover and transfer reports above 1000000 total or 50000 script bytes. Expected rejection in all cases.",
+        "tests": "c079062af606f3960e661c1278722a88b2a9f29b8ddb8f24990b3255f46e6a4e"
+      },
+      "green": {
+        "id": "transfer-budget",
+        "argv": [
+          "node",
+          "scripts/check.mjs",
+          "transfer-budget"
+        ],
+        "exit": 0,
+        "match": "PASS transfer-budget",
+        "outputDigest": "9b5742b95403377c392b96e27b17ae7de1abf71c984bac6a003e65ff8d620c3b",
+        "fingerprint": "b6ae951edf5fef36bfeaedd70b764c28d499e32d60f22d84b969b487f2b403bb"
+      },
+      "verified": {
+        "fingerprint": "b6ae951edf5fef36bfeaedd70b764c28d499e32d60f22d84b969b487f2b403bb",
+        "results": [
+          {
+            "id": "private-sources",
+            "argv": [
+              "node",
+              "--input-type=module",
+              "-e",
+              "import { git } from './.lemmings/engine/files.mjs'; const paths = git('ls-files', '--cached', '--others', '--exclude-standard', '-z').split('\\0'); if (paths.some(p => /\\.(pdf|docx)$|^book-private\\//i.test(p))) { console.error('Private book source in Git'); process.exit(1) } console.log('Book source check passed')"
+            ],
+            "exit": 0,
+            "match": "Book source check passed",
+            "outputDigest": "421daef1160b0ddee94b47ef31a40a5131cf80477c2803afb021e0efebe3d994",
+            "fingerprint": "b6ae951edf5fef36bfeaedd70b764c28d499e32d60f22d84b969b487f2b403bb"
+          },
+          {
+            "id": "sample-verification",
+            "argv": [
+              "node",
+              "scripts/check.mjs",
+              "all"
+            ],
+            "exit": 0,
+            "match": "PASS sample-verification",
+            "outputDigest": "d4afc53a6348d20dbfc93bc6c22d507eddbc7a81844f552831203520db43f65e",
+            "fingerprint": "b6ae951edf5fef36bfeaedd70b764c28d499e32d60f22d84b969b487f2b403bb"
+          }
+        ]
+      }
     }
   ],
   "history": [
@@ -962,10 +1054,93 @@
       "command": "finish",
       "task": "T4",
       "fingerprint": "b66711d784c9414eef191083aafe8668748957bc3c3972c5708aceb47ef8d484"
+    },
+    {
+      "at": "2026-12-19T23:26:02.213Z",
+      "command": "start",
+      "task": "T5",
+      "batch": true,
+      "lessons": []
+    },
+    {
+      "at": "2026-12-19T23:28:29.771Z",
+      "command": "red",
+      "task": "T5",
+      "red": {
+        "id": "transfer-budget",
+        "argv": [
+          "node",
+          "scripts/check.mjs",
+          "transfer-budget"
+        ],
+        "exit": 1,
+        "match": "ASSERT transfer-budget",
+        "outputDigest": "8310b619d1a4e2117a6871ffc8498c445b868a782f81c1218d11100bf51b9226",
+        "fingerprint": "501912a086fcb392fc0ca54586fbd87f0891f476372072655551f2a41d594985",
+        "expected": "The link checker accepts a valid Chapter 12 picture speculatively preloaded on the cover and transfer reports above 1000000 total or 50000 script bytes. Expected rejection in all cases.",
+        "tests": "c079062af606f3960e661c1278722a88b2a9f29b8ddb8f24990b3255f46e6a4e"
+      }
+    },
+    {
+      "at": "2026-12-19T23:31:28.605Z",
+      "command": "green",
+      "task": "T5",
+      "green": {
+        "id": "transfer-budget",
+        "argv": [
+          "node",
+          "scripts/check.mjs",
+          "transfer-budget"
+        ],
+        "exit": 0,
+        "match": "PASS transfer-budget",
+        "outputDigest": "9b5742b95403377c392b96e27b17ae7de1abf71c984bac6a003e65ff8d620c3b",
+        "fingerprint": "b6ae951edf5fef36bfeaedd70b764c28d499e32d60f22d84b969b487f2b403bb"
+      }
+    },
+    {
+      "at": "2026-12-19T23:33:11.293Z",
+      "command": "review",
+      "task": "T5",
+      "report": {
+        "fingerprint": "b6ae951edf5fef36bfeaedd70b764c28d499e32d60f22d84b969b487f2b403bb",
+        "reviewer": "tess",
+        "session": "/root/tess_t5",
+        "verdict": "PASS",
+        "observation": "The checker counts response headers and bodies through bounded idle and compares image requests with the current page’s markup. I independently exercised all eight Chromium sample views on port 4345, then stopped the preview.",
+        "evidence": {
+          "AC1": "Confirmed cumulative registration. Supplied runner results report four Vitest and 24 browser cases without skips. I did not independently rerun Firefox or WebKit.",
+          "AC4": "Observed only local HTML and synthetic SVG requests. No PDFs or external services were requested.",
+          "AC9": "Cover transferred 3,546 bytes and Chapter 12 transferred 12,710, with zero script bytes. Both script-free links worked. Chapter 12 remained readable and navigable with every image blocked. Unrelated fetches and hints failed. Both limits accepted exact and one below, rejecting one above. Real edition remains unverified."
+        }
+      }
+    },
+    {
+      "at": "2026-12-19T23:33:11.483Z",
+      "command": "review",
+      "task": "T5",
+      "report": {
+        "fingerprint": "b6ae951edf5fef36bfeaedd70b764c28d499e32d60f22d84b969b487f2b403bb",
+        "reviewer": "iris",
+        "session": "/root/iris_t5",
+        "verdict": "PASS",
+        "observation": "The checker vets hints and downloads against each page’s image candidates. I compared Chromium’s reported response headers with raw HTTP headers. All seven matched.",
+        "evidence": {
+          "AC1": "PASS. Cumulative verification requires four unit cases and 24 browser cases across both viewports, script modes and pages.",
+          "AC4": "PASS for the sample. The browser blocks external and PDF requests. I observed only local HTML and SVG transfers.",
+          "AC9": "PASS. Cold 390 × 844 Chromium transferred 12,710 bytes for Chapter 12 and reached Chapter 13 without scripts. Both limits passed at and one byte below, failed one byte above. Fetches of another chapter and an unrelated photo were rejected. The sample contains no external script to verify gzip delivery."
+        }
+      }
+    },
+    {
+      "at": "2026-12-19T23:33:11.677Z",
+      "command": "finish",
+      "task": "T5",
+      "fingerprint": "b6ae951edf5fef36bfeaedd70b764c28d499e32d60f22d84b969b487f2b403bb"
     }
   ],
   "lessons": [],
-  "budget": 13,
+  "budget": 12,
   "rounds": {
     "T4": 1
   },

@@ -21,6 +21,9 @@ const accessibility = [
   'rotates the same chapter without reload and wraps its long caption',
   'reflows the book at 200% zoom',
 ]
+const coldViews = ['/', '/chapter/12/'].flatMap((path) =>
+  ['390x844', '1440x900'].flatMap((size) =>
+    ['on', 'off'].map((mode) => `measures ${path} at ${size} with scripts ${mode}`)))
 const required = {
   'section-data': {
     'tests/section-data.test.ts': [
@@ -35,6 +38,16 @@ const required = {
   'accessible-reading': {
     'tests/accessible-reading.spec.ts': browserProjects.flatMap((project) =>
       accessibility.map((title) => `${project} / ${title}`)),
+  },
+  'transfer-budget': {
+    'tests/transfer-budget.test.ts': [
+      'refuses speculative downloads of other pages and their photographs',
+      'rejects an unrelated photograph or chapter fetched without a preload hint',
+      'counts response headers and every transfer up to exactly 1000000 bytes',
+      'counts compressed script bodies up to exactly 50000 bytes',
+    ],
+    'tests/transfer-budget.spec.ts': browserProjects.flatMap((project) =>
+      coldViews.map((title) => `${project} / ${title}`)),
   },
 }
 const requested = process.argv[2]

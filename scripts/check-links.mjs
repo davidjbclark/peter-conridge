@@ -1,16 +1,22 @@
 import { readFileSync } from 'node:fs'
 import { load } from 'cheerio'
 import { readRoutes } from './routes.mjs'
+import { checkHints, checkTransfers, pagePictures } from './transfer-budget.mjs'
 
-export function checkLinks(root) {
+export function checkLinks(root, view) {
   const { files, redirects } = readRoutes(root)
   const pages = new Map()
   for (const [path, file] of files) {
     if (file.endsWith('.html')) pages.set(path, load(readFileSync(file, 'utf8')))
   }
 
+  if (view !== undefined && !pages.has(view?.path)) throw new Error('Unknown measured page')
+  let totals
   for (const [path, $] of pages) {
     const base = new URL(path, 'https://preview.invalid')
+    const pictures = pagePictures($, base)
+    checkHints($, base, pictures)
+    if (view?.path === path) totals = checkTransfers($, pictures, view)
     for (const node of $('[href], [src]')) {
       const link = $(node).attr('href') ?? $(node).attr('src')
       const url = new URL(link, base)
@@ -29,6 +35,7 @@ export function checkLinks(root) {
       }
     }
   }
+  return totals
 }
 
 if (import.meta.main) checkLinks('build/preview')

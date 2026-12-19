@@ -1,7 +1,9 @@
 import { createReadStream } from 'node:fs'
+import { readFile, stat } from 'node:fs/promises'
 import { createServer } from 'node:http'
 import { extname } from 'node:path'
 import { parseArgs } from 'node:util'
+import { gzipSync } from 'node:zlib'
 import { readRoutes } from './routes.mjs'
 
 const { values } = parseArgs({
@@ -14,6 +16,7 @@ const types = {
   '.html': 'text/html; charset=utf-8',
   '.css': 'text/css; charset=utf-8',
   '.js': 'text/javascript; charset=utf-8',
+  '.mjs': 'text/javascript; charset=utf-8',
   '.svg': 'image/svg+xml',
   '.webp': 'image/webp',
   '.jpg': 'image/jpeg',
@@ -21,7 +24,7 @@ const types = {
   '.woff2': 'font/woff2',
 }
 const { files, redirects } = readRoutes('build/preview')
-const server = createServer((request, response) => {
+const server = createServer(async (request, response) => {
   const path = request.url.split('?')[0]
   if (redirects.has(path)) {
     response.writeHead(301, { Location: redirects.get(path) }).end()
@@ -30,11 +33,23 @@ const server = createServer((request, response) => {
 
   const found = files.has(path) && path !== '/404.html'
   const file = files.get(found ? path : '/404.html')
-  response.writeHead(found ? 200 : 404, {
-    'Content-Type': types[extname(file)] ?? 'application/octet-stream',
-  })
-  if (request.method === 'HEAD') response.end()
-  else createReadStream(file).on('error', () => response.destroy()).pipe(response)
+  const headers = { 'Content-Type': types[extname(file)] ?? 'application/octet-stream' }
+  try {
+    if (/\.m?js$/i.test(file)) {
+      headers.Vary = 'Accept-Encoding'
+      if (/(^|,)\s*gzip\s*(,|$)/i.test(request.headers['accept-encoding'] ?? '')) {
+        const encoded = gzipSync(await readFile(file))
+        response.writeHead(200, { ...headers, 'Content-Encoding': 'gzip', 'Content-Length': encoded.length })
+        response.end(request.method === 'HEAD' ? undefined : encoded)
+        return
+      }
+    }
+    response.writeHead(found ? 200 : 404, { ...headers, 'Content-Length': (await stat(file)).size })
+    if (request.method === 'HEAD') response.end()
+    else createReadStream(file).on('error', () => response.destroy()).pipe(response)
+  } catch {
+    response.writeHead(500).end()
+  }
 })
 server.listen(Number(values.port), values.host, () => {
   console.log(`Sample preview at http://${values.host}:${server.address().port}/`)
