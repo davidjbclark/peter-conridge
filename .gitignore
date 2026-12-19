@@ -29,3 +29,13 @@ yarn-error.log*
 
 # Local Netlify folder
 .netlify
+
+# Keep original book files out of the public repository.
+*.[pP][dD][fF]
+*.[dD][oO][cC][xX]
+/book-private/
+
+# Lemmings local files
+.lemmings/local/
+.lemmings/*.lock
+**/*.lemmings-tmp

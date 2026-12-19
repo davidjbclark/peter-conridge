@@ -1,0 +1,12 @@
+{
+  "timeZone": "UTC",
+  "windowMinutes": 60,
+  "maxIssues": 3,
+  "schedule": [
+    { "days": ["Mon"], "at": "09:00", "focus": "architecture" },
+    { "days": ["Tue"], "at": "09:00", "focus": "tests" },
+    { "days": ["Wed"], "at": "09:00", "focus": "conventions" },
+    { "days": ["Thu"], "at": "09:00", "focus": "specs" },
+    { "days": ["Fri"], "at": "09:00", "focus": "recurrence" }
+  ]
+}

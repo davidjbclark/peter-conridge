@@ -1,0 +1,37 @@
+{
+  "checks": {
+    "focused": {
+      "argv": [
+        "dotnet",
+        "test",
+        "tests/Bookings.Tests",
+        "--filter",
+        "FullyQualifiedName~CancelBooking"
+      ],
+      "pass": "Passed:\\s*[1-9]",
+      "fail": "Failed\\s+.*CancelBooking",
+      "block": "Skipped:\\s*[1-9]|No test matches|No test is available|error (CS|MSB|NU)"
+    },
+    "suite": {
+      "argv": [
+        "dotnet",
+        "test",
+        "App.sln"
+      ],
+      "pass": "Passed:\\s*[1-9]",
+      "fail": "Failed:\\s*[1-9]",
+      "block": "Skipped:\\s*[1-9]|No test matches|No test is available|error (CS|MSB|NU)"
+    }
+  },
+  "required": [
+    "suite"
+  ],
+  "boundaries": [
+    {
+      "id": "domain-transport",
+      "files": "src/Domain/**/*.cs",
+      "forbid": "Microsoft\\.AspNetCore",
+      "remedy": "Translate HTTP types in the entry point. Keep the domain independent."
+    }
+  ]
+}

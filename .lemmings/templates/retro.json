@@ -1,0 +1,12 @@
+{
+  "observation": "",
+  "cause": "",
+  "change": "",
+  "lesson": {
+    "key": "",
+    "guard": "",
+    "rule": "",
+    "probe": "",
+    "retireWhen": ""
+  }
+}

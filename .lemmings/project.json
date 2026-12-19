@@ -1,0 +1,17 @@
+{
+  "checks": {
+    "private-sources": {
+      "argv": [
+        "node",
+        "--input-type=module",
+        "-e",
+        "import { git } from './.lemmings/engine/files.mjs'; const paths = git('ls-files', '--cached', '--others', '--exclude-standard', '-z').split('\\0'); if (paths.some(p => /\\.(pdf|docx)$|^book-private\\//i.test(p))) { console.error('Private book source in Git'); process.exit(1) } console.log('Book source check passed')"
+      ],
+      "pass": "^Book source check passed$",
+      "fail": "^Private book source in Git$",
+      "block": "^Error:|^SyntaxError:"
+    }
+  },
+  "required": ["private-sources"],
+  "boundaries": []
+}
