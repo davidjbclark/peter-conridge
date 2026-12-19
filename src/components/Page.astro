@@ -17,16 +17,20 @@ const book = 'The Meeting of the Waters'
     <title>{[title, book, 'Peter Conridge', 'Sample edition'].filter(Boolean).join(' · ')}</title>
   </head>
   <body>
-    <main>
+    <div class="page">
+      <!-- Explicit tab stops keep links reachable in WebKit with link tabbing off. -->
+      <a class="skip" href="#Reading" tabindex="0">Skip to content</a>
       <p class="edition">Sample edition</p>
       {title && (
         <nav class="running" aria-label="Book">
-          <a href="/">{book}</a>
-          {title !== 'Contents' && <a href="/contents/">Contents</a>}
+          <a href="/" tabindex="0">{book}</a>
+          {title !== 'Contents' && <a href="/contents/" tabindex="0">Contents</a>}
         </nav>
       )}
-      <slot />
+      <main id="Reading" tabindex="-1">
+        <slot />
+      </main>
       <footer>All passages and illustrations in this sample are invented.</footer>
-    </main>
+    </div>
   </body>
 </html>

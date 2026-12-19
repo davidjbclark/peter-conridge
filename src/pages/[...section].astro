@@ -46,9 +46,9 @@ const next = sections[index + 1]
     })}
   </article>
   <nav class="neighbours" aria-label="Reading order">
-    {previous && <a rel="prev" href={previous.href}>Previous · {previous.title}</a>}
+    {previous && <a rel="prev" href={previous.href} tabindex="0">Previous · {previous.title}</a>}
     {next
-      ? <a rel="next" href={next.href}>Next · {next.title}</a>
-      : <><a href="/contents/">Contents</a><a href="/">Cover</a></>}
+      ? <a rel="next" href={next.href} tabindex="0">Next · {next.title}</a>
+      : <><a href="/contents/" tabindex="0">Contents</a><a href="/" tabindex="0">Cover</a></>}
   </nav>
 </Page>

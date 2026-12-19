@@ -5,6 +5,6 @@ import { sections } from '../book'
 <Page title="Contents">
   <h1>Contents</h1>
   <ol class="contents">
-    {sections.map(({ href, title }) => <li><a href={href}>{title}</a></li>)}
+    {sections.map(({ href, title }) => <li><a href={href} tabindex="0">{title}</a></li>)}
   </ol>
 </Page>

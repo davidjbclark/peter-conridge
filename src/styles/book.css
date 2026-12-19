@@ -9,12 +9,13 @@ body {
   font: clamp(1.125rem, 2.5vw, 1.25rem)/1.7 Georgia, 'Times New Roman', serif;
 }
 
-main {
+.page {
   box-sizing: border-box;
   width: min(100%, 46rem);
   min-width: 0;
   margin: auto;
   padding: clamp(1.25rem, 7vw, 4.5rem);
+  padding-top: 0;
   overflow-wrap: anywhere;
   background: #fbf5e8;
   box-shadow: 0 0.75rem 2rem #091b1870;
@@ -89,6 +90,7 @@ nav {
 a {
   display: inline-flex;
   align-items: center;
+  min-width: 44px;
   min-height: 44px;
   color: #173e35;
   text-underline-offset: 0.22em;
@@ -98,6 +100,33 @@ a {
 a:hover, a:focus-visible {
   color: #863d24;
   text-decoration-color: currentColor;
+}
+
+:focus-visible {
+  outline: 3px solid #863d24;
+  outline-offset: 3px;
+}
+
+main {
+  scroll-margin-block-start: 1em;
+}
+
+/* Keep the skip link in the top margin even on focus. Changing the page
+   height during fragment navigation can scroll past the heading. */
+.skip {
+  display: flex;
+  margin-inline: auto;
+  scroll-margin-block-start: 4em;
+  width: fit-content;
+  max-width: 100%;
+  box-sizing: border-box;
+  font-size: 1rem;
+  padding-inline: 0.5em;
+  outline-offset: -3px;
+}
+
+.skip:not(:focus) {
+  clip-path: inset(50%);
 }
 
 .opening, .neighbours {

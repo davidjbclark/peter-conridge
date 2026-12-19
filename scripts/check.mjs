@@ -12,6 +12,15 @@ const journeys = [
   'resolves both slash variants of all legacy bookmarks',
   'returns a real 404 with a working path back to contents',
 ]
+const accessibility = [
+  'skips running navigation and follows the reading order by keyboard',
+  'keeps the Chapter 12 heading in view after skipping at 320px with 100% type',
+  'keeps the Chapter 12 heading in view after skipping at 320px with 200% type',
+  'exposes named landmarks, readable contrast and selectable prose',
+  'keeps controls and text unclipped from 320px through desktop and enlarged type',
+  'rotates the same chapter without reload and wraps its long caption',
+  'reflows the book at 200% zoom',
+]
 const required = {
   'section-data': {
     'tests/section-data.test.ts': [
@@ -22,6 +31,10 @@ const required = {
     'tests/book-links.spec.ts': browserProjects.flatMap((project) =>
       journeys.map((title) => `${project} / ${title}`)),
     'tests/link-check.test.ts': ['ships a static error page and refuses a broken reading link'],
+  },
+  'accessible-reading': {
+    'tests/accessible-reading.spec.ts': browserProjects.flatMap((project) =>
+      accessibility.map((title) => `${project} / ${title}`)),
   },
 }
 const requested = process.argv[2]

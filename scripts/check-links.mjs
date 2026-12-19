@@ -15,7 +15,9 @@ export function checkLinks(root) {
       const link = $(node).attr('href') ?? $(node).attr('src')
       const url = new URL(link, base)
       const target = redirects.get(url.pathname) ?? url.pathname
-      if (!link.trim() || url.origin !== base.origin || !files.has(target) || target === '/404.html') {
+      // A fragment on the error page stays at the requested, unknown address.
+      const linksToErrorPage = target === '/404.html' && !(link.startsWith('#') && url.hash)
+      if (!link.trim() || url.origin !== base.origin || !files.has(target) || linksToErrorPage) {
         throw new Error(`Broken link in ${path}: ${link}`)
       }
       if (url.hash && pages.has(target)) {

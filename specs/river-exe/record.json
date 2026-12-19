@@ -313,6 +313,99 @@
           }
         ]
       }
+    },
+    {
+      "task": "T4",
+      "batch": true,
+      "baseline": "72c993fed82f89f2c0d16069074cb6c23f7bf384df5633f293823562cdc44a2f",
+      "beforeRed": "e2e4323de79d071d4e306b609d0159ff59fcc7fd4c72beeed551140bfd2f3d46",
+      "revision": "ab2d64eaf6da0e843b7f24fb19e4585be5647ec3",
+      "checks": "2dd6c86849f11569b98551c9777cb99c2cbfc251a4531f291f677230e5f7ded9",
+      "lessons": [],
+      "reviews": {
+        "tess": {
+          "fingerprint": "b66711d784c9414eef191083aafe8668748957bc3c3972c5708aceb47ef8d484",
+          "reviewer": "tess",
+          "session": "/root/tess_t4b",
+          "verdict": "PASS",
+          "observation": "Reserving space for the skip link prevents the heading from shifting when focus moves to main. I verified the repair in the running sample with scripts disabled. Device and zoom checks were emulated.",
+          "evidence": {
+            "AC1": "The verifier requires seven named cases per browser and rejects skips. Alex reported 21 passes with zero skips.",
+            "AC6": "I inspected portrait and landscape screenshots. The caption wrapped to five and three lines respectively. Previous still worked after blocking images and reloading.",
+            "AC7": "Chromium, Firefox and WebKit retained Chapter 12 on reload and Back from Chapter 13. Keyboard navigation recovered from a missing route to Contents in Chromium.",
+            "AC8": "At 320×568, Firefox Tab then Enter left the heading fully visible at 18px and 36px from the top with normal and doubled type. All engines showed 3px focus, retained the article through rotation and avoided horizontal overflow. Chromium text remained selectable at emulated 200% zoom."
+          }
+        },
+        "iris": {
+          "fingerprint": "b66711d784c9414eef191083aafe8668748957bc3c3972c5708aceb47ef8d484",
+          "reviewer": "iris",
+          "session": "/root/iris_t4b",
+          "verdict": "PASS",
+          "observation": "Keeping the skip link in normal flow fixes Firefox’s scroll displacement. Repeated activation preserved focus and heading visibility. The 404 exception still requires a matching local fragment.",
+          "evidence": {
+            "AC1": "PASS. Cumulative verification requires all seven named accessibility cases in each engine. I exercised the static sample with scripting disabled in Chromium, Firefox and WebKit.",
+            "AC6": "PASS. The long caption wrapped to five portrait lines and three landscape lines. Blocking sample SVGs left keyboard navigation to Chapter 13 usable.",
+            "AC7": "PASS. Touch navigation and reload reached Chapter 13. A nested unknown URL retained its query on skip and recovered to Contents.",
+            "AC8": "PASS. At 320×568 the Chapter 12 heading began 18px and 36px below the viewport top at 100% and 200% type. Focus outlines measured 3px. Rotation preserved article identity and URL without horizontal overflow. Screenshots inspected. Phone checks used emulation."
+          }
+        }
+      },
+      "red": {
+        "id": "accessible-reading",
+        "argv": [
+          "node",
+          "scripts/check.mjs",
+          "accessible-reading"
+        ],
+        "exit": 1,
+        "match": "ASSERT accessible-reading",
+        "outputDigest": "2bd395b29552d55801084f56c29ae693c9257c84a0e2e7d8edb238f7a84bdd41",
+        "fingerprint": "e3b07bfdafe75e5ed77c573412df87b97456cb4bfbcc0d1f343a38d0fbcaf736",
+        "expected": "Firefox skip navigation at 320px should leave Chapter 12 heading fully in view. Visible fraction 0 at ordinary size and 0.168 at 200 percent.",
+        "tests": "9b2aa111d643c51b83fbabde24344fa091b960f8967a426452447ca2138b6fb3"
+      },
+      "green": {
+        "id": "accessible-reading",
+        "argv": [
+          "node",
+          "scripts/check.mjs",
+          "accessible-reading"
+        ],
+        "exit": 0,
+        "match": "PASS accessible-reading",
+        "outputDigest": "a913d22480cf252aaa5fc0f3065346297c5cd86ab0be82ca15552c32430a65a4",
+        "fingerprint": "b66711d784c9414eef191083aafe8668748957bc3c3972c5708aceb47ef8d484"
+      },
+      "verified": {
+        "fingerprint": "b66711d784c9414eef191083aafe8668748957bc3c3972c5708aceb47ef8d484",
+        "results": [
+          {
+            "id": "private-sources",
+            "argv": [
+              "node",
+              "--input-type=module",
+              "-e",
+              "import { git } from './.lemmings/engine/files.mjs'; const paths = git('ls-files', '--cached', '--others', '--exclude-standard', '-z').split('\\0'); if (paths.some(p => /\\.(pdf|docx)$|^book-private\\//i.test(p))) { console.error('Private book source in Git'); process.exit(1) } console.log('Book source check passed')"
+            ],
+            "exit": 0,
+            "match": "Book source check passed",
+            "outputDigest": "421daef1160b0ddee94b47ef31a40a5131cf80477c2803afb021e0efebe3d994",
+            "fingerprint": "b66711d784c9414eef191083aafe8668748957bc3c3972c5708aceb47ef8d484"
+          },
+          {
+            "id": "sample-verification",
+            "argv": [
+              "node",
+              "scripts/check.mjs",
+              "all"
+            ],
+            "exit": 0,
+            "match": "PASS sample-verification",
+            "outputDigest": "d11ec95b59d861645bb8778939f4f71fbff49d5de4acb0d5e4a4ab9e3494a588",
+            "fingerprint": "b66711d784c9414eef191083aafe8668748957bc3c3972c5708aceb47ef8d484"
+          }
+        ]
+      }
     }
   ],
   "history": [
@@ -670,11 +763,212 @@
       "at": "2026-12-19T23:06:46.663Z",
       "command": "note",
       "note": "T1 to T3 complete. Continue T4 to T17 under the existing batch in the next session. Owner expressly confirmed deleting only the peter-conridge Amplify app and preserving the domain. Deletion succeeded. The app showed zero backend records. Verified the Route 53 registration and hosted zone survived. The old web records are gone. Public site is offline by owner decision. A separate local T3 sample is running at port 4322. Owner is away. Continue building without routine confirmations. If AWS publication is blocked stop at the running local site, avoiding repeated attempts. Keep book rights, private checks and release safeguards. Check actual remote configuration and active hooks before pushes. Master updates integrated through 163c1ca. No pushes, PRs, rename or publication in this session."
+    },
+    {
+      "at": "2026-12-19T23:08:08.921Z",
+      "command": "start",
+      "task": "T4",
+      "batch": true,
+      "lessons": []
+    },
+    {
+      "at": "2026-12-19T23:14:40.360Z",
+      "command": "red",
+      "task": "T4",
+      "red": {
+        "id": "accessible-reading",
+        "argv": [
+          "node",
+          "scripts/check.mjs",
+          "accessible-reading"
+        ],
+        "exit": 1,
+        "match": "ASSERT accessible-reading",
+        "outputDigest": "97c7f39c7e3658cf047013dede36f6c250e3a4c7b9c440014cea12e88d7e2f4b",
+        "fingerprint": "1b31d13bda9a6b6fe48383a9077b2b23eec5f083bbc46ffb9f7b4468e8a9d3fe",
+        "expected": "First Tab on Chapter 12 must show skip. Chromium and Firefox focused the running title instead. At 320px the final Cover target was narrower than 44px. Recheck all 15 after replacing the stalled Firefox font wait.",
+        "tests": "75aad809e84884dbbbeb2caba1a36dbf892ed1cbf0b1018dd69aec702118bca5"
+      }
+    },
+    {
+      "at": "2026-12-19T23:16:58.373Z",
+      "command": "green",
+      "task": "T4",
+      "green": {
+        "id": "accessible-reading",
+        "argv": [
+          "node",
+          "scripts/check.mjs",
+          "accessible-reading"
+        ],
+        "exit": 0,
+        "match": "PASS accessible-reading",
+        "outputDigest": "6d4f9093adc16b7027d870f107f8fe96b1f9aa854e0d00ecb0c9154a2b47dd32",
+        "fingerprint": "72c993fed82f89f2c0d16069074cb6c23f7bf384df5633f293823562cdc44a2f"
+      }
+    },
+    {
+      "at": "2026-12-19T23:20:05.503Z",
+      "command": "review",
+      "task": "T4",
+      "report": {
+        "fingerprint": "72c993fed82f89f2c0d16069074cb6c23f7bf384df5633f293823562cdc44a2f",
+        "reviewer": "tess",
+        "session": "/root/tess_t4",
+        "verdict": "PASS",
+        "observation": "The first Tab exposes Skip to content. Enter focuses main#Reading and bypasses the running links. The shared CSS provides visible focus and 44px minimum targets. I inspected the frozen diff, untracked tests and running sample on port 4345. No T4 defect found. Phone and zoom checks were emulated. No physical device or real edition was tested.",
+        "evidence": {
+          "AC1": "The verifier requires five named cases in each of three browsers and rejects skips. Alex reported 15 passes and zero skips. I independently exercised the existing build with scripts disabled in Chromium, Firefox and WebKit.",
+          "AC6": "I inspected Chapter 12 screenshots at phone, landscape and desktop sizes and read the eight image alternatives. The long caption wrapped to five lines in portrait and three in landscape. Blocking images in Chromium left keyboard navigation to Chapter 13 usable.",
+          "AC7": "In all three browsers I followed Contents to Chapter 12, reloaded, opened Chapter 13 and went Back to Chapter 12. A missing route returned 404 and Shift+Tab from the skip destination reached the working Contents link.",
+          "AC8": "All three engines retained the same article, URL and heading through 390×844 to 844×390 and back. Six pages at 320px with doubled type had no horizontal overflow or undersized links. I verified visible 3px focus, selectable prose and keyboard traversal of Contents at emulated 200% zoom in Chromium."
+        }
+      }
+    },
+    {
+      "at": "2026-12-19T23:20:05.762Z",
+      "command": "review",
+      "task": "T4",
+      "report": {
+        "fingerprint": "72c993fed82f89f2c0d16069074cb6c23f7bf384df5633f293823562cdc44a2f",
+        "reviewer": "iris",
+        "session": "/root/iris_t4",
+        "verdict": "FAIL",
+        "observation": "The shared skip link switches out of normal flow when focus moves to main. Firefox leaves the chapter heading above the visible area. The current test checks focus but misses the displaced heading.",
+        "evidence": {
+          "AC1": "PASS. The cumulative check requires five named cases in all three browser projects. The generated sample ran with scripts disabled in all three.",
+          "AC6": "PASS for sample. Chapter 12 retained its images and wrapped caption through 390 × 844 to 844 × 390 and back in each engine.",
+          "AC7": "PASS. All three engines preserved the unknown path and query on skip, recovered to Contents by keyboard, and restored Chapter 12 after Next, Back and reload.",
+          "AC8": "FAIL. In Firefox at 320 × 568, open /chapter/12/ and press Tab then Enter. After 700 ms the heading top was −44 px and height 36.8 px. At 200% type its top was −122.4 px and height 147.2 px. Screenshots confirmed clipping. Review .skip positioning in src/styles/book.css and assert heading visibility after activation in tests/accessible-reading.spec.ts. Browser emulation only."
+        }
+      }
+    },
+    {
+      "at": "2026-12-19T23:20:06.021Z",
+      "command": "retry",
+      "previous": {
+        "task": "T4",
+        "baseline": "3e09ff416816a927504ed5929b5aeabf82bc2bb68067f3c10476a571f8cffab6",
+        "beforeRed": "3e09ff416816a927504ed5929b5aeabf82bc2bb68067f3c10476a571f8cffab6",
+        "checks": "2dd6c86849f11569b98551c9777cb99c2cbfc251a4531f291f677230e5f7ded9",
+        "revision": "ab2d64eaf6da0e843b7f24fb19e4585be5647ec3",
+        "batch": true,
+        "preflight": "T4 at ab2d64e. No lessons. Doctor and T3 passed. Existing links have min-height but a reader may have to tab through every preceding link, lose focus or overflow with large type. Exercise actual generated pages by keyboard, touch and rotation.",
+        "lessons": [],
+        "reviews": {},
+        "red": {
+          "id": "accessible-reading",
+          "argv": [
+            "node",
+            "scripts/check.mjs",
+            "accessible-reading"
+          ],
+          "exit": 1,
+          "match": "ASSERT accessible-reading",
+          "outputDigest": "97c7f39c7e3658cf047013dede36f6c250e3a4c7b9c440014cea12e88d7e2f4b",
+          "fingerprint": "1b31d13bda9a6b6fe48383a9077b2b23eec5f083bbc46ffb9f7b4468e8a9d3fe",
+          "expected": "First Tab on Chapter 12 must show skip. Chromium and Firefox focused the running title instead. At 320px the final Cover target was narrower than 44px. Recheck all 15 after replacing the stalled Firefox font wait.",
+          "tests": "75aad809e84884dbbbeb2caba1a36dbf892ed1cbf0b1018dd69aec702118bca5"
+        },
+        "green": {
+          "id": "accessible-reading",
+          "argv": [
+            "node",
+            "scripts/check.mjs",
+            "accessible-reading"
+          ],
+          "exit": 0,
+          "match": "PASS accessible-reading",
+          "outputDigest": "6d4f9093adc16b7027d870f107f8fe96b1f9aa854e0d00ecb0c9154a2b47dd32",
+          "fingerprint": "72c993fed82f89f2c0d16069074cb6c23f7bf384df5633f293823562cdc44a2f"
+        }
+      },
+      "reason": "Reproduced Iris finding in Firefox at widths 320, 390 and 1440. After Tab then Enter the heading starts at -44px. Require visibility of the skip destination as well as focus."
+    },
+    {
+      "at": "2026-12-19T23:20:58.335Z",
+      "command": "red",
+      "task": "T4",
+      "red": {
+        "id": "accessible-reading",
+        "argv": [
+          "node",
+          "scripts/check.mjs",
+          "accessible-reading"
+        ],
+        "exit": 1,
+        "match": "ASSERT accessible-reading",
+        "outputDigest": "2bd395b29552d55801084f56c29ae693c9257c84a0e2e7d8edb238f7a84bdd41",
+        "fingerprint": "e3b07bfdafe75e5ed77c573412df87b97456cb4bfbcc0d1f343a38d0fbcaf736",
+        "expected": "Firefox skip navigation at 320px should leave Chapter 12 heading fully in view. Visible fraction 0 at ordinary size and 0.168 at 200 percent.",
+        "tests": "9b2aa111d643c51b83fbabde24344fa091b960f8967a426452447ca2138b6fb3"
+      }
+    },
+    {
+      "at": "2026-12-19T23:23:28.176Z",
+      "command": "green",
+      "task": "T4",
+      "green": {
+        "id": "accessible-reading",
+        "argv": [
+          "node",
+          "scripts/check.mjs",
+          "accessible-reading"
+        ],
+        "exit": 0,
+        "match": "PASS accessible-reading",
+        "outputDigest": "a913d22480cf252aaa5fc0f3065346297c5cd86ab0be82ca15552c32430a65a4",
+        "fingerprint": "b66711d784c9414eef191083aafe8668748957bc3c3972c5708aceb47ef8d484"
+      }
+    },
+    {
+      "at": "2026-12-19T23:25:34.160Z",
+      "command": "review",
+      "task": "T4",
+      "report": {
+        "fingerprint": "b66711d784c9414eef191083aafe8668748957bc3c3972c5708aceb47ef8d484",
+        "reviewer": "tess",
+        "session": "/root/tess_t4b",
+        "verdict": "PASS",
+        "observation": "Reserving space for the skip link prevents the heading from shifting when focus moves to main. I verified the repair in the running sample with scripts disabled. Device and zoom checks were emulated.",
+        "evidence": {
+          "AC1": "The verifier requires seven named cases per browser and rejects skips. Alex reported 21 passes with zero skips.",
+          "AC6": "I inspected portrait and landscape screenshots. The caption wrapped to five and three lines respectively. Previous still worked after blocking images and reloading.",
+          "AC7": "Chromium, Firefox and WebKit retained Chapter 12 on reload and Back from Chapter 13. Keyboard navigation recovered from a missing route to Contents in Chromium.",
+          "AC8": "At 320×568, Firefox Tab then Enter left the heading fully visible at 18px and 36px from the top with normal and doubled type. All engines showed 3px focus, retained the article through rotation and avoided horizontal overflow. Chromium text remained selectable at emulated 200% zoom."
+        }
+      }
+    },
+    {
+      "at": "2026-12-19T23:25:34.363Z",
+      "command": "review",
+      "task": "T4",
+      "report": {
+        "fingerprint": "b66711d784c9414eef191083aafe8668748957bc3c3972c5708aceb47ef8d484",
+        "reviewer": "iris",
+        "session": "/root/iris_t4b",
+        "verdict": "PASS",
+        "observation": "Keeping the skip link in normal flow fixes Firefox’s scroll displacement. Repeated activation preserved focus and heading visibility. The 404 exception still requires a matching local fragment.",
+        "evidence": {
+          "AC1": "PASS. Cumulative verification requires all seven named accessibility cases in each engine. I exercised the static sample with scripting disabled in Chromium, Firefox and WebKit.",
+          "AC6": "PASS. The long caption wrapped to five portrait lines and three landscape lines. Blocking sample SVGs left keyboard navigation to Chapter 13 usable.",
+          "AC7": "PASS. Touch navigation and reload reached Chapter 13. A nested unknown URL retained its query on skip and recovered to Contents.",
+          "AC8": "PASS. At 320×568 the Chapter 12 heading began 18px and 36px below the viewport top at 100% and 200% type. Focus outlines measured 3px. Rotation preserved article identity and URL without horizontal overflow. Screenshots inspected. Phone checks used emulation."
+        }
+      }
+    },
+    {
+      "at": "2026-12-19T23:25:34.559Z",
+      "command": "finish",
+      "task": "T4",
+      "fingerprint": "b66711d784c9414eef191083aafe8668748957bc3c3972c5708aceb47ef8d484"
     }
   ],
   "lessons": [],
-  "budget": 14,
-  "rounds": {},
+  "budget": 13,
+  "rounds": {
+    "T4": 1
+  },
   "contract": "1f9b30af058be02606cf846a80c6f6730743ef467dfb4be645db018a5930ee0e",
   "active": null
 }
