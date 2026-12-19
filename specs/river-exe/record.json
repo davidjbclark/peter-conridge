@@ -9,7 +9,14 @@
       "by": "User approved requirements and requested design in chat. Separate private GitHub repository for converted text and photographs, PDFs outside GitHub, 20 linked files plus the introduction and seven front-matter images without duplication, personal reading with all other rights reserved."
     }
   },
-  "planReviews": {},
+  "planReviews": {
+    "design": {
+      "at": "2026-12-19T21:41:42.975Z",
+      "hash": "ab5af5117cdfb2d0a674d6916400f71c5426279a8714b57a0d96bd4a86224415",
+      "phase": "design",
+      "by": "Tess and Iris independently passed design 06c4571f after a second review. Resolved missing per-browser evidence, live orientation and long-caption checks, private backup restore, deployment trigger checks and publication safeguards. Design only. Previewed title and chapter at 10 sizes with scripting disabled."
+    }
+  },
   "done": [],
   "history": [
     {
@@ -33,6 +40,18 @@
       "hash": "e07729052f83f8fb62e6e3ee840f8d8090b6156183d4e4a58c4173e4ed60089c",
       "phase": "requirements",
       "by": "User approved requirements and requested design in chat. Separate private GitHub repository for converted text and photographs, PDFs outside GitHub, 20 linked files plus the introduction and seven front-matter images without duplication, personal reading with all other rights reserved."
+    },
+    {
+      "at": "2026-12-19T21:41:42.975Z",
+      "command": "plan-review",
+      "hash": "ab5af5117cdfb2d0a674d6916400f71c5426279a8714b57a0d96bd4a86224415",
+      "phase": "design",
+      "by": "Tess and Iris independently passed design 06c4571f after a second review. Resolved missing per-browser evidence, live orientation and long-caption checks, private backup restore, deployment trigger checks and publication safeguards. Design only. Previewed title and chapter at 10 sizes with scripting disabled."
+    },
+    {
+      "at": "2026-12-19T21:42:24.309Z",
+      "command": "note",
+      "note": "Review passed for design 06c4571f. Next decision is user design approval. GitHub reports an active AWS push hook. The last HTTP 400 does not prove pushes are inert. Confirm deployment behaviour before first public push, default branch transition or merge. No remote settings changed."
     }
   ],
   "lessons": [],
