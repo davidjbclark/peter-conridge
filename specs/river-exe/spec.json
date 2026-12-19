@@ -1,0 +1,106 @@
+{
+  "id": "river-exe",
+  "kind": "feature",
+  "risk": "high",
+  "tags": [
+    "book",
+    "migration",
+    "reader",
+    "accessibility",
+    "rights",
+    "ci"
+  ],
+  "source": "completely overhaul this website by working in phases using my 'lemmings' sdd kit repo.\n\nalex, the requirements are:\n\n1. use a more modern website framework and testing strategy\n2. ensure the website is supported and displays well on desktop and mobile\n3. currently, the chapters of the book are stored as pdf's in my AWS cloud account. i want to be able to present the chapters of the book on the website, without having to use expensive AWS storage for pdfs.&#x20;\n4. ultimately, i want this website to be a lightweight site for showcasing just the single book '\n   # The Meeting of the Waters' by 'Peter Conridge'. no blogs, nothing but being a book.\n5. the theming of the site should feel like a cosy read. style the site so it looks like a book, slightly worn pages, authentic like the photos in the book.\n6. preserve existing writing in the chapters and all photos. improve formatting of the photos, where possible.\n7. ask me if you're unsure of anything.\n8. use a more modern testing framework (currently no testing framework).&#x20;\n9. commit often, configure CI github actions workflows and branch protection rules. merge automatically to main once branch status checks succeed. ensure default branch is called main.\n\nalex, another requirement: i may have access to the pdf's if that would help. i'd prefer not to store the pdfs in github. recommend what a secure, cost-efficient way would be as an alternative to pdfs. are there license considerations in github so people can read the book but not profit off of it?",
+  "requirements": {
+    "outcome": "Read the complete illustrated edition of The Meeting of the Waters by Peter Conridge as a lightweight, cosy book on phones and computers, with private originals and a tested release process.",
+    "exclusions": [
+      "No blog, author portal, separate book catalogue, shop, accounts or editorial rewrites.",
+      "No PDF viewer, required PDF download, or runtime dependence on AWS for chapters or photographs.",
+      "No deleting or changing the AWS originals, moving DNS, publishing to a new host or applying a new licence without the owner's decision.",
+      "No auto-merging unrelated pull requests or using a bot identity for GitHub PR writes."
+    ],
+    "questions": [
+      "Keep converted text and new photos outside public GitHub as recommended, in a separate private repository, or in the public repository? Original PDFs stay outside GitHub in every case.",
+      "Who holds the rights and what web permissions apply to the writing, photographs, quotations and credited artwork? Is the intended grant personal reading only or also noncommercial redistribution of unchanged copies?",
+      "Should the linked edition be the source of record, with Peter's homepage introduction and existing photos as front matter? Are there newer originals?"
+    ],
+    "criteria": [
+      {
+        "id": "AC1",
+        "given": "A clean checkout without AWS access, book originals or publishing credentials",
+        "when": "A maintainer follows the documented build and test instructions on the supported runtime",
+        "then": "A maintained modern website framework produces a static reading sample. A modern automated test suite exercises content checks and real browsers on desktop and mobile.",
+        "effects": "The build is reproducible from locked dependencies. A deliberately broken reading link or missing test selection fails verification. Sample output cannot pass as the real edition."
+      },
+      {
+        "id": "AC2",
+        "given": "The existing master branch, its history and open pull requests",
+        "when": "The project adopts main as its default branch",
+        "then": "A fresh GitHub read shows main is the protected default. Existing history and PRs survive. Required GitHub Actions checks cover the build, tests and reader journeys, including changes to content-handling code.",
+        "effects": "Small, frequent commits retain human attribution. Direct changes, force pushes and deletion cannot bypass the required PR workflow. A missing, skipped, cancelled or failing required suite blocks merge."
+      },
+      {
+        "id": "AC3",
+        "given": "A ready PR for this overhaul enrolled through the owner's authenticated gh account",
+        "when": "A required check is pending or failing, a new commit arrives or all checks pass",
+        "then": "The PR waits for successful checks on the current revision and merges automatically into main when eligible. Verify the merged revision on GitHub.",
+        "effects": "Earlier green results cannot approve a changed head. Drafts and unrelated PRs stay outside the automatic merge. The merge alone cannot publish a sample or an unverified edition."
+      },
+      {
+        "id": "AC4",
+        "given": "Private originals and a release prepared from the approved edition",
+        "when": "Inspecting repository changes, public CI output, the published file set and requests during reading",
+        "then": "Original PDFs and private working material stay out of GitHub, logs, caches, artifacts and public output. Readers receive reflowable text and optimised pictures over HTTPS with no need for AWS, a PDF plug-in or credentials.",
+        "effects": "Retain a private, restorable source copy. Missing or incomplete content stops release and leaves the existing edition and AWS originals intact. Existing public PDF links remain accessible until a separately authorised retirement."
+      },
+      {
+        "id": "AC5",
+        "given": "The approved manuscript and end matter, currently 18 chapters, References and Illustrations",
+        "when": "Comparing the finished book section by section to those originals",
+        "then": "All sections appear in order. Preserve wording, punctuation, names, quotations, paragraph and verse breaks, meaningful emphasis, references and credits. Only verified layout changes such as joining wrapped lines and removing running page numbers are allowed.",
+        "effects": "Account for every source page, including page breaks inside sentences. Flag ambiguous text and omissions for review before release. Preserve the 138 references and 299 illustration entries if the current edition is confirmed."
+      },
+      {
+        "id": "AC6",
+        "given": "Every photograph and illustration in the original chapters plus the seven website images",
+        "when": "Reviewing the edition on narrow and wide screens",
+        "then": "Each image remains identifiable in context, at its intended aspect ratio and orientation with the appropriate captions, credits and accessible text. Improve spacing and scale without cutting off subjects or inventing captions.",
+        "effects": "Reconcile each placement independently of list numbering, including repeats and both images on Chapter 12 PDF page 34. Investigate any mismatch against the 305 current placements. Nearby text and navigation still work if an image fails."
+      },
+      {
+        "id": "AC7",
+        "given": "A new visitor at / or a returning visitor using /the-meeting-of-the-waters",
+        "when": "Opening the book, following the contents, moving between sections, refreshing or using browser history",
+        "then": "The book title and author are clear. Chapter 1, every later chapter and both end sections have working direct links. Heading, URL and content agree through 9 to 10, 18 to References to Illustrations, and back to contents.",
+        "effects": "No dead ends or invented chapters. The old Books, Blog and About URLs lead into the book without advertising other sections or showing placeholders."
+      },
+      {
+        "id": "AC8",
+        "given": "A phone or desktop in a supported browser",
+        "when": "Reading by touch or keyboard, changing orientation or using 200% zoom",
+        "then": "Warm, slightly worn pages, readable book typography and the original photographs form a consistent edition. Text remains selectable and legible, with visible focus, no obscured controls and no page-wide sideways scrolling at 320 CSS pixels or wider.",
+        "effects": "Exercise desktop Chromium, Firefox and WebKit plus phone-sized portrait and landscape views. Verify the book's appearance visually, including a long caption and a photo-heavy page. Changing viewport keeps the same section."
+      },
+      {
+        "id": "AC9",
+        "given": "A cold visit to the opening and a photo-heavy chapter on phone and desktop",
+        "when": "Loading the first screen and following an ordinary chapter link",
+        "then": "The reading path works with JavaScript disabled and does not fetch other chapters' photos or preload the whole book. Target at most 1 MB transferred per initial view, including at most 50 KB of compressed client scripts, at 390 × 844 and 1440 × 900 before scrolling.",
+        "effects": "A slow or failed media request leaves the words and links readable. Exceeding the approved budget on the sample or the real edition blocks release."
+      },
+      {
+        "id": "AC10",
+        "given": "Owner-confirmed permissions for the work and its third-party material",
+        "when": "A reader opens the book or a developer reads the repository terms",
+        "then": "Reading permissions and commercial reuse restrictions are clear, distinct from any software licensing, and preserve the rights of third-party contributors and legal exceptions.",
+        "effects": "No blanket licence is applied to other people's work. Unresolved rights or missing approvals block public release without blocking private verification."
+      }
+    ]
+  },
+  "design": {
+    "owner": "",
+    "decision": "",
+    "failure": ""
+  },
+  "tasks": []
+}

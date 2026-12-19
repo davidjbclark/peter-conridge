@@ -1,0 +1,22 @@
+{
+  "id": "river-exe",
+  "stage": "planning",
+  "approvals": {},
+  "planReviews": {},
+  "done": [],
+  "history": [
+    {
+      "at": "2026-12-19T21:18:11.317Z",
+      "command": "note",
+      "note": "Paused at intake. User will provide the requirements. Case name and tags are provisional only. Confirm scope from their brief before drafting requirements. No approvals or product changes."
+    },
+    {
+      "at": "2026-12-19T21:30:32.841Z",
+      "command": "note",
+      "note": "Requirements drafted against 93a0303 following user scope and the storage and rights follow-up. No prior lessons. High-risk review for migration and protected main. Maya, Ben, Tess and Iris supplied intake evidence. Source check passed and rejected an indexed PDF probe. Resolve the source edition, public and private file boundary, rights and front matter with the owner. Confirm requirements before design. No implementation tasks approved."
+    }
+  ],
+  "lessons": [],
+  "budget": 0,
+  "rounds": {}
+}
