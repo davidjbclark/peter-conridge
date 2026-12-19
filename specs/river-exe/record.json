@@ -13,6 +13,12 @@
       "hash": "63edef97d9db8095246abb009f8f9d8999d8ba2e0fe8701b4174c830feb6b41c",
       "phase": "design",
       "by": "User approved the design conditional on simplifying the Begin reading arrow. The long arrow was replaced with a small chevron and verified on desktop and mobile. Stop after design approval."
+    },
+    "tasks": {
+      "at": "2026-12-19T22:17:00.195Z",
+      "hash": "1f9b30af058be02606cf846a80c6f6730743ef467dfb4be645db018a5930ee0e",
+      "phase": "tasks",
+      "by": "User approved the reviewed task plan at ca271c3 in chat and requested T1 only. The normal failing-test review applies."
     }
   },
   "planReviews": {
@@ -95,6 +101,13 @@
       "at": "2026-12-19T21:58:47.382Z",
       "command": "note",
       "note": "Task planning reviewed. Await human task approval before starting T1. Enable sample-verification alongside private-sources before start. The first red checks the two legacy PDF viewer dependencies without installing them. Inspect the full outgoing history and confirm deployment safety for the AWS push hook before any public push. No remote changes."
+    },
+    {
+      "at": "2026-12-19T22:17:00.195Z",
+      "command": "approve",
+      "hash": "1f9b30af058be02606cf846a80c6f6730743ef467dfb4be645db018a5930ee0e",
+      "phase": "tasks",
+      "by": "User approved the reviewed task plan at ca271c3 in chat and requested T1 only. The normal failing-test review applies."
     }
   ],
   "lessons": [],

@@ -138,6 +138,6 @@
       "timeoutMs": 1200000
     }
   },
-  "required": ["private-sources"],
+  "required": ["private-sources", "sample-verification"],
   "boundaries": []
 }
