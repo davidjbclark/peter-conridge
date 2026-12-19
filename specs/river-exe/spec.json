@@ -100,5 +100,127 @@
     "document": "design.md",
     "documentDigest": "3cfa09831cfffdfe7b3caba5a8730c2f3bbf6bd13424cce53d3ab4a91f6e17dd"
   },
-  "tasks": []
+  "tasks": [
+    {
+      "id": "T1",
+      "summary": "Replace the PDF template with a locked Astro, TypeScript and CSS build that emits an unmistakable static sample without private inputs.",
+      "criteria": ["AC1", "AC4"],
+      "check": "sample-build",
+      "tests": ["tests/bootstrap.mjs", "tests/sample.test.ts"],
+      "document": "tasks.md",
+      "documentDigest": "f0d906ccaa47e7c2e41b26aa0471d5ccb7d6064a090b7735a04e3d1584a366fc"
+    },
+    {
+      "id": "T2",
+      "summary": "Validate one ordered book of 21 sections and render typed, escaped synthetic content with stable block and figure identities.",
+      "criteria": ["AC1", "AC4", "AC5", "AC6", "AC7"],
+      "check": "section-data",
+      "tests": ["tests/section-data.test.ts"]
+    },
+    {
+      "id": "T3",
+      "summary": "Follow direct, previous, next and legacy links without scripts. Reject broken destinations and wrong sections. Follow Contents from a genuine 404.",
+      "criteria": ["AC1", "AC4", "AC7", "AC9"],
+      "check": "book-links",
+      "tests": ["tests/book-links.spec.ts", "tests/link-check.test.ts"]
+    },
+    {
+      "id": "T4",
+      "summary": "Keep the current section, focus and controls usable by keyboard and touch across narrow widths, rotation and zoom.",
+      "criteria": ["AC1", "AC6", "AC7", "AC8"],
+      "check": "accessible-reading",
+      "tests": ["tests/accessible-reading.spec.ts"]
+    },
+    {
+      "id": "T5",
+      "summary": "Measure cold cover and Chapter 12 transfers on phone and desktop. Reject excess bytes or fetching unrelated pictures.",
+      "criteria": ["AC1", "AC4", "AC9"],
+      "check": "transfer-budget",
+      "tests": ["tests/transfer-budget.test.ts", "tests/transfer-budget.spec.ts"]
+    },
+    {
+      "id": "T6",
+      "summary": "Require complete passing build, content and browser results for the tested revision in a read-only GitHub Actions workflow.",
+      "criteria": ["AC1", "AC2", "AC3", "AC4"],
+      "check": "book-checks",
+      "tests": ["tests/book-checks.test.ts"]
+    },
+    {
+      "id": "T7",
+      "summary": "Check the public tree and outgoing history before every push. Verify deployment safety and preserve history, tracking and open PRs on protected main.",
+      "criteria": ["AC2", "AC3", "AC4"],
+      "check": "protected-main",
+      "tests": ["tests/outgoing-history.test.ts", "tests/protected-main.test.ts"]
+    },
+    {
+      "id": "T8",
+      "summary": "Verify that only the intended ready overhaul PR merges automatically after fresh checks and that the live edition stays unchanged.",
+      "criteria": ["AC2", "AC3"],
+      "check": "auto-merge",
+      "tests": ["tests/auto-merge.test.ts"]
+    },
+    {
+      "id": "T9",
+      "summary": "Verify the originals outside GitHub, separate private content history, access controls and independent restores before relying on either copy.",
+      "criteria": ["AC4", "AC5", "AC6"],
+      "check": "source-custody",
+      "tests": ["tests/source-custody.test.ts"]
+    },
+    {
+      "id": "T10",
+      "summary": "Convert every page and the introduction to ordered text blocks with reviewed source mappings, references, illustrations and credits.",
+      "criteria": ["AC4", "AC5", "AC10"],
+      "check": "text-fidelity",
+      "tests": ["tests/text-fidelity.test.ts"]
+    },
+    {
+      "id": "T11",
+      "summary": "Reconcile chapter placements and front matter independently of list numbering, preserving masks, order, orientation and credit.",
+      "criteria": ["AC4", "AC5", "AC6", "AC10"],
+      "check": "image-placements",
+      "tests": ["tests/image-placements.test.ts"]
+    },
+    {
+      "id": "T12",
+      "summary": "Apply the approved spread, single-page cover and continuous chapter typography, with the small decorative chevron and first panorama.",
+      "criteria": ["AC6", "AC7", "AC8"],
+      "check": "book-layout",
+      "tests": ["tests/book-layout.spec.ts"]
+    },
+    {
+      "id": "T13",
+      "summary": "Serve correctly sized, uncropped images in context and keep captions, prose and navigation usable while media is delayed or unavailable.",
+      "criteria": ["AC4", "AC6", "AC8", "AC9"],
+      "check": "responsive-photos",
+      "tests": ["tests/responsive-photos.spec.ts"]
+    },
+    {
+      "id": "T14",
+      "summary": "Show personal reading terms and original credits, separate software terms and flag private details in reader-facing output.",
+      "criteria": ["AC4", "AC5", "AC6", "AC10"],
+      "check": "reading-rights",
+      "tests": ["tests/reading-rights.test.ts"]
+    },
+    {
+      "id": "T15",
+      "summary": "Build only a verified, explicitly selected edition in clean private staging. Reject unsafe inputs, sample substitution and stale output.",
+      "criteria": ["AC1", "AC3", "AC4", "AC5", "AC6", "AC10"],
+      "check": "trusted-build",
+      "tests": ["tests/trusted-build.test.ts"]
+    },
+    {
+      "id": "T16",
+      "summary": "Compare the staged edition against an independent source baseline and require fresh real-book reading, visual, transfer and output checks.",
+      "criteria": ["AC1", "AC4", "AC5", "AC6", "AC7", "AC8", "AC9", "AC10"],
+      "check": "edition-proof",
+      "tests": ["tests/edition-proof.test.ts"]
+    },
+    {
+      "id": "T17",
+      "summary": "Tie release eligibility to the verified files, permissions and owner decision. Rehearse restricted HTTPS checks and rollback without publishing by default.",
+      "criteria": ["AC3", "AC4", "AC5", "AC6", "AC7", "AC8", "AC9", "AC10"],
+      "check": "release-control",
+      "tests": ["tests/release-control.test.ts"]
+    }
+  ]
 }

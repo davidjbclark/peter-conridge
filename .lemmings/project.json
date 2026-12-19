@@ -10,6 +10,132 @@
       "pass": "^Book source check passed$",
       "fail": "^Private book source in Git$",
       "block": "^Error:|^SyntaxError:"
+    },
+    "sample-build": {
+      "argv": ["node", "tests/bootstrap.mjs"],
+      "pass": "^PASS sample-build$",
+      "fail": "^ASSERT sample-build$",
+      "block": "^BLOCKED\\b",
+      "timeoutMs": 600000
+    },
+    "section-data": {
+      "argv": ["node", "scripts/check.mjs", "section-data"],
+      "pass": "^PASS section-data$",
+      "fail": "^ASSERT section-data$",
+      "block": "^BLOCKED\\b",
+      "timeoutMs": 600000
+    },
+    "book-links": {
+      "argv": ["node", "scripts/check.mjs", "book-links"],
+      "pass": "^PASS book-links$",
+      "fail": "^ASSERT book-links$",
+      "block": "^BLOCKED\\b",
+      "timeoutMs": 600000
+    },
+    "accessible-reading": {
+      "argv": ["node", "scripts/check.mjs", "accessible-reading"],
+      "pass": "^PASS accessible-reading$",
+      "fail": "^ASSERT accessible-reading$",
+      "block": "^BLOCKED\\b",
+      "timeoutMs": 600000
+    },
+    "transfer-budget": {
+      "argv": ["node", "scripts/check.mjs", "transfer-budget"],
+      "pass": "^PASS transfer-budget$",
+      "fail": "^ASSERT transfer-budget$",
+      "block": "^BLOCKED\\b",
+      "timeoutMs": 600000
+    },
+    "book-checks": {
+      "argv": ["node", "scripts/check.mjs", "book-checks"],
+      "pass": "^PASS book-checks$",
+      "fail": "^ASSERT book-checks$",
+      "block": "^BLOCKED\\b",
+      "timeoutMs": 600000
+    },
+    "protected-main": {
+      "argv": ["node", "scripts/check.mjs", "protected-main"],
+      "pass": "^PASS protected-main$",
+      "fail": "^ASSERT protected-main$",
+      "block": "^BLOCKED\\b",
+      "timeoutMs": 600000
+    },
+    "auto-merge": {
+      "argv": ["node", "scripts/check.mjs", "auto-merge"],
+      "pass": "^PASS auto-merge$",
+      "fail": "^ASSERT auto-merge$",
+      "block": "^BLOCKED\\b",
+      "timeoutMs": 600000
+    },
+    "source-custody": {
+      "argv": ["node", "scripts/check.mjs", "source-custody"],
+      "pass": "^PASS source-custody$",
+      "fail": "^ASSERT source-custody$",
+      "block": "^BLOCKED\\b",
+      "timeoutMs": 600000
+    },
+    "text-fidelity": {
+      "argv": ["node", "scripts/check.mjs", "text-fidelity"],
+      "pass": "^PASS text-fidelity$",
+      "fail": "^ASSERT text-fidelity$",
+      "block": "^BLOCKED\\b",
+      "timeoutMs": 600000
+    },
+    "image-placements": {
+      "argv": ["node", "scripts/check.mjs", "image-placements"],
+      "pass": "^PASS image-placements$",
+      "fail": "^ASSERT image-placements$",
+      "block": "^BLOCKED\\b",
+      "timeoutMs": 600000
+    },
+    "book-layout": {
+      "argv": ["node", "scripts/check.mjs", "book-layout"],
+      "pass": "^PASS book-layout$",
+      "fail": "^ASSERT book-layout$",
+      "block": "^BLOCKED\\b",
+      "timeoutMs": 600000
+    },
+    "responsive-photos": {
+      "argv": ["node", "scripts/check.mjs", "responsive-photos"],
+      "pass": "^PASS responsive-photos$",
+      "fail": "^ASSERT responsive-photos$",
+      "block": "^BLOCKED\\b",
+      "timeoutMs": 600000
+    },
+    "reading-rights": {
+      "argv": ["node", "scripts/check.mjs", "reading-rights"],
+      "pass": "^PASS reading-rights$",
+      "fail": "^ASSERT reading-rights$",
+      "block": "^BLOCKED\\b",
+      "timeoutMs": 600000
+    },
+    "trusted-build": {
+      "argv": ["node", "scripts/check.mjs", "trusted-build"],
+      "pass": "^PASS trusted-build$",
+      "fail": "^ASSERT trusted-build$",
+      "block": "^BLOCKED\\b",
+      "timeoutMs": 600000
+    },
+    "edition-proof": {
+      "argv": ["node", "scripts/check.mjs", "edition-proof"],
+      "pass": "^PASS edition-proof$",
+      "fail": "^ASSERT edition-proof$",
+      "block": "^BLOCKED\\b",
+      "timeoutMs": 600000
+    },
+    "release-control": {
+      "argv": ["node", "scripts/check.mjs", "release-control"],
+      "pass": "^PASS release-control$",
+      "fail": "^ASSERT release-control$",
+      "block": "^BLOCKED\\b",
+      "timeoutMs": 600000
+    },
+    "sample-verification": {
+      "argv": ["node", "scripts/check.mjs", "all"],
+      "pass": "^PASS sample-verification$",
+      "fail": "^ASSERT sample-verification$",
+      "block": "^BLOCKED\\b",
+      "timeoutMs": 1200000
     }
   },
   "required": ["private-sources"],

@@ -21,6 +21,12 @@
       "hash": "63edef97d9db8095246abb009f8f9d8999d8ba2e0fe8701b4174c830feb6b41c",
       "phase": "design",
       "by": "Tess passed the revised design at 1c64fd4c. The desktop and phone studies show a small decorative chevron following Begin reading. No other design changes."
+    },
+    "tasks": {
+      "at": "2026-12-19T21:58:47.283Z",
+      "hash": "1f9b30af058be02606cf846a80c6f6730743ef467dfb4be645db018a5930ee0e",
+      "phase": "tasks",
+      "by": "Tess (tess-river-exe-plan-95f21a66-02) and Iris (second review, /root/iris) independently passed the task plan at 95f21a66. All 10 criteria map to 17 named checks and 21 planned test files. Rechecked first-push history inspection for deleted private files and Contents navigation from a real 404. No implementation or live verification."
     }
   },
   "done": [],
@@ -77,6 +83,18 @@
       "at": "2026-12-19T21:48:52.158Z",
       "command": "note",
       "note": "Stopped after design approval at the user's request. No task planning, implementation or remote changes."
+    },
+    {
+      "at": "2026-12-19T21:58:47.283Z",
+      "command": "plan-review",
+      "hash": "1f9b30af058be02606cf846a80c6f6730743ef467dfb4be645db018a5930ee0e",
+      "phase": "tasks",
+      "by": "Tess (tess-river-exe-plan-95f21a66-02) and Iris (second review, /root/iris) independently passed the task plan at 95f21a66. All 10 criteria map to 17 named checks and 21 planned test files. Rechecked first-push history inspection for deleted private files and Contents navigation from a real 404. No implementation or live verification."
+    },
+    {
+      "at": "2026-12-19T21:58:47.382Z",
+      "command": "note",
+      "note": "Task planning reviewed. Await human task approval before starting T1. Enable sample-verification alongside private-sources before start. The first red checks the two legacy PDF viewer dependencies without installing them. Inspect the full outgoing history and confirm deployment safety for the AWS push hook before any public push. No remote changes."
     }
   ],
   "lessons": [],

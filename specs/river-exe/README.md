@@ -4,7 +4,7 @@
 
 The site should feel like opening a well-loved copy of the book. A reader can start with the first chapter, choose another chapter from the contents and read through the end matter on a phone or computer. The photographs belong alongside the writing.
 
-[The Lemmings case](spec.json) contains the original brief and acceptance examples. The [case record](record.json) tracks approvals and checks.
+[The Lemmings case](spec.json) contains the original brief and acceptance examples. See the [approved design](design.md) and [task plan](tasks.md) for each phase. The [case record](record.json) tracks approvals and checks.
 
 **Decisions recorded.** Keep the converted text and photos in a separate private GitHub repository. Keep PDFs outside GitHub. Use the linked edition with Peter's introduction and seven website images as front matter, avoiding duplicates. The owner wants free personal reading with all other rights reserved.
 
