@@ -19,10 +19,7 @@
       "No deleting or changing the AWS originals, moving DNS, publishing to a new host or applying a new licence without the owner's decision.",
       "No auto-merging unrelated pull requests or using a bot identity for GitHub PR writes."
     ],
-    "questions": [
-      "Keep converted text and new photos outside public GitHub as recommended, in a separate private repository, or in the public repository? Original PDFs stay outside GitHub in every case.",
-      "Should the linked edition be the source of record, with Peter's homepage introduction and existing photos as front matter? Are there newer originals?"
-    ],
+    "questions": [],
     "criteria": [
       {
         "id": "AC1",
@@ -47,17 +44,17 @@
       },
       {
         "id": "AC4",
-        "given": "Private originals and a release prepared from the approved edition",
+        "given": "PDF originals outside GitHub and a separate private GitHub repository for the converted text and photos",
         "when": "Inspecting repository changes, public CI output, the published file set and requests during reading",
-        "then": "Original PDFs and private working material stay out of GitHub, logs, caches, artifacts and public output. Readers receive reflowable text and optimised pictures over HTTPS with no need for AWS, a PDF plug-in or credentials.",
+        "then": "No original PDF enters GitHub. Keep the converted sources in the private repository, outside public code, logs, caches and CI artifacts. Readers receive the finished reflowable text and optimised pictures over HTTPS with no need for AWS, a PDF plug-in or credentials.",
         "effects": "Retain a private, restorable source copy. Missing or incomplete content stops release and leaves the existing edition and AWS originals intact. Existing public PDF links remain accessible until a separately authorised retirement."
       },
       {
         "id": "AC5",
-        "given": "The approved manuscript and end matter, currently 18 chapters, References and Illustrations",
+        "given": "The 20 linked files at revision 93a0303 (18 chapters, References and Illustrations) plus Peter's existing homepage introduction and seven images as front matter without duplicating photographs",
         "when": "Comparing the finished book section by section to those originals",
         "then": "All sections appear in order. Preserve wording, punctuation, names, quotations, paragraph and verse breaks, meaningful emphasis, references and credits. Only verified layout changes such as joining wrapped lines and removing running page numbers are allowed.",
-        "effects": "Account for every source page, including page breaks inside sentences. Flag ambiguous text and omissions for review before release. Preserve the 138 references and 299 illustration entries if the current edition is confirmed."
+        "effects": "Account for every source page, including page breaks inside sentences. Flag ambiguous text and omissions for review before release. Preserve the 138 references and 299 illustration entries."
       },
       {
         "id": "AC6",

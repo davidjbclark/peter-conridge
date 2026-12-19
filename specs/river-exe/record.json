@@ -1,7 +1,14 @@
 {
   "id": "river-exe",
   "stage": "planning",
-  "approvals": {},
+  "approvals": {
+    "requirements": {
+      "at": "2026-12-19T21:34:41.688Z",
+      "hash": "e07729052f83f8fb62e6e3ee840f8d8090b6156183d4e4a58c4173e4ed60089c",
+      "phase": "requirements",
+      "by": "User approved requirements and requested design in chat. Separate private GitHub repository for converted text and photographs, PDFs outside GitHub, 20 linked files plus the introduction and seven front-matter images without duplication, personal reading with all other rights reserved."
+    }
+  },
   "planReviews": {},
   "done": [],
   "history": [
@@ -19,6 +26,13 @@
       "at": "2026-12-19T21:32:23.040Z",
       "command": "note",
       "note": "The user selected free personal reading only, with all other rights reserved. Keep credits and reserve rights to the respective holders. No Word originals currently available. Private archive and repository options compared for cost, access and performance. Await content location, front matter and requirements sign-off."
+    },
+    {
+      "at": "2026-12-19T21:34:41.688Z",
+      "command": "approve",
+      "hash": "e07729052f83f8fb62e6e3ee840f8d8090b6156183d4e4a58c4173e4ed60089c",
+      "phase": "requirements",
+      "by": "User approved requirements and requested design in chat. Separate private GitHub repository for converted text and photographs, PDFs outside GitHub, 20 linked files plus the introduction and seven front-matter images without duplication, personal reading with all other rights reserved."
     }
   ],
   "lessons": [],
