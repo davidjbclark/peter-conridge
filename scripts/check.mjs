@@ -5,11 +5,23 @@ import { stripVTControlCharacters } from 'node:util'
 
 // The bootstrap checks its own named smoke case. Register subsequent cases here
 // on green, independently of the files available for a focused red run.
+const browserProjects = ['chromium', 'firefox', 'webkit']
+const journeys = [
+  'opens every section directly and from the ordered contents',
+  'reads without scripts through history and end matter back to the cover',
+  'resolves both slash variants of all legacy bookmarks',
+  'returns a real 404 with a working path back to contents',
+]
 const required = {
   'section-data': {
     'tests/section-data.test.ts': [
       'renders 21 ordered sections with stable blocks and rejects invalid book data',
     ],
+  },
+  'book-links': {
+    'tests/book-links.spec.ts': browserProjects.flatMap((project) =>
+      journeys.map((title) => `${project} / ${title}`)),
+    'tests/link-check.test.ts': ['ships a static error page and refuses a broken reading link'],
   },
 }
 const requested = process.argv[2]
@@ -110,7 +122,7 @@ function check(name) {
   }
   const build = run(['--run', 'build'])
   if (build.status !== 0) throw new Error(build.stdout + build.stderr)
-  return files.flatMap((file) => checkFile(file))
+  return files.flatMap((file) => checkFile(file, required[name]?.[file]))
 }
 
 try {

@@ -219,6 +219,100 @@
           }
         ]
       }
+    },
+    {
+      "task": "T3",
+      "baseline": "840f8833166e9ce66f19a6d1c0c0f7715ed847406e8a0fd66cb8253817c08ac6",
+      "beforeRed": "840f8833166e9ce66f19a6d1c0c0f7715ed847406e8a0fd66cb8253817c08ac6",
+      "checks": "2dd6c86849f11569b98551c9777cb99c2cbfc251a4531f291f677230e5f7ded9",
+      "revision": "753a2809432e815cfe8a25d4bdf453178080ee3b",
+      "batch": true,
+      "preflight": "T3. T2 produced 23 sample pages but no legacy entry routes or custom error page. Exercise the old reader URL over HTTP with JavaScript disabled. Verify real response and actual destination. Also corrupt a link in a disposable output copy and require rejection.",
+      "lessons": [],
+      "reviews": {
+        "iris": {
+          "fingerprint": "3e09ff416816a927504ed5929b5aeabf82bc2bb68067f3c10476a571f8cffab6",
+          "reviewer": "iris",
+          "session": "/root/iris_t3",
+          "verdict": "PASS",
+          "observation": "T3 passes for the generated sample. All 24 pages use root-relative links. Optional hardening for scripts/check-links.mjs would reject absolute URLs using its synthetic preview.invalid origin. The checker accepted that in-memory mutation, though the browser test rejects offsite navigation. No live host was tested.",
+          "evidence": {
+            "AC1": "PASS. The checker accepted the unchanged build and rejected in-memory mutations for chapter 99, an absent fragment, a link to the error page, broken or chained redirects and duplicate rules. Verification requires each named browser journey in each engine and the Vitest mutation case.",
+            "AC4": "PASS for T3. Chromium intercepted 15 local requests and observed no PDF or external fetches. Generated output contains 24 HTML pages, six SVGs and the routing file. No external services were contacted.",
+            "AC7": "PASS. Independent HTTP checks confirmed all 21 sections and neighbours, one-hop 301s for eight bookmark forms with GET and HEAD, and nine 404s including chapters 0 and 19. Each error page linked to the ordered Contents. Chromium passed reload, back and end matter navigation.",
+            "AC9": "PASS for T3. Chromium completed the reading path with JavaScript disabled. The recorded green check required Firefox and WebKit too. My independent Firefox launch exited at startup. Automatic approval review rejected an unsandboxed rerun because browser profiles could create temporary state, so I did not independently repeat Firefox or WebKit."
+          }
+        },
+        "tess": {
+          "fingerprint": "3e09ff416816a927504ed5929b5aeabf82bc2bb68067f3c10476a571f8cffab6",
+          "reviewer": "tess",
+          "session": "/root/tess_t3",
+          "verdict": "PASS",
+          "observation": "T3 passed on the existing local build. I verified the tree and test digests independently. The runner supplied the fresh build and focused suite result. Live hosting, the private edition and transfer budgets remain unverified.",
+          "evidence": {
+            "AC1": "Tests matched red. Focused and cumulative checks require 12 browser cases and one Vitest case. The checker accepted the build and rejected in-memory changes to a nonexistent chapter, missing anchor, 404 page and external URL.",
+            "AC4": "Across all three engines, requests stayed on loopback with no PDF URLs or PDF responses. No originals or converted sources appeared in the change.",
+            "AC7": "All eight legacy URLs returned a single 301 to the expected 200 page. Chromium, Firefox and WebKit matched all 21 sections by URL, heading, text and neighbours via Contents and direct loads. Chapters 0, 19 and an unknown path returned 404 with working Contents recovery.",
+            "AC9": "With JavaScript disabled, all three engines completed the desktop sweep and a 385-pixel-wide journey through 1, 9, 10, reload, Back, 17, 18, References, Illustrations and cover. Chapter 19 remained a recoverable 404 after reload."
+          }
+        }
+      },
+      "red": {
+        "id": "book-links",
+        "argv": [
+          "node",
+          "scripts/check.mjs",
+          "book-links"
+        ],
+        "exit": 1,
+        "match": "ASSERT book-links",
+        "outputDigest": "849a294d00ddd9d4a0156039d8a4aba5e436c05d9072827fa070bad9fec4d16c",
+        "fingerprint": "04ae4d3485e7aabf0a0999e28d30bbc4eb376bfad3565cf287bdb1ac3cb3d95c",
+        "expected": "T3. Legacy /books/ returns 404 instead of 200 at /contents/ in all 3 engines, unknown paths have zero Contents links and preview has no 404.html. Existing reading and history pass. 13 tests, 6 pass, 7 fail, no skips.",
+        "tests": "f9edab4b369f99f043b46ae66effd6150b588b027b2842cb3351f3b9d0be0e87"
+      },
+      "green": {
+        "id": "book-links",
+        "argv": [
+          "node",
+          "scripts/check.mjs",
+          "book-links"
+        ],
+        "exit": 0,
+        "match": "PASS book-links",
+        "outputDigest": "8656247b5116a9dc570e598becdf0c6960ea430fc0e8a8635e6080aad427c0f3",
+        "fingerprint": "3e09ff416816a927504ed5929b5aeabf82bc2bb68067f3c10476a571f8cffab6"
+      },
+      "verified": {
+        "fingerprint": "3e09ff416816a927504ed5929b5aeabf82bc2bb68067f3c10476a571f8cffab6",
+        "results": [
+          {
+            "id": "private-sources",
+            "argv": [
+              "node",
+              "--input-type=module",
+              "-e",
+              "import { git } from './.lemmings/engine/files.mjs'; const paths = git('ls-files', '--cached', '--others', '--exclude-standard', '-z').split('\\0'); if (paths.some(p => /\\.(pdf|docx)$|^book-private\\//i.test(p))) { console.error('Private book source in Git'); process.exit(1) } console.log('Book source check passed')"
+            ],
+            "exit": 0,
+            "match": "Book source check passed",
+            "outputDigest": "421daef1160b0ddee94b47ef31a40a5131cf80477c2803afb021e0efebe3d994",
+            "fingerprint": "3e09ff416816a927504ed5929b5aeabf82bc2bb68067f3c10476a571f8cffab6"
+          },
+          {
+            "id": "sample-verification",
+            "argv": [
+              "node",
+              "scripts/check.mjs",
+              "all"
+            ],
+            "exit": 0,
+            "match": "PASS sample-verification",
+            "outputDigest": "8ad6b8daafed2832d995d6e1b575cdc70a2aeb5f826f7b3e834bf094315f0cd7",
+            "fingerprint": "3e09ff416816a927504ed5929b5aeabf82bc2bb68067f3c10476a571f8cffab6"
+          }
+        ]
+      }
     }
   ],
   "history": [
@@ -481,10 +575,105 @@
       "command": "finish",
       "task": "T2",
       "fingerprint": "840f8833166e9ce66f19a6d1c0c0f7715ed847406e8a0fd66cb8253817c08ac6"
+    },
+    {
+      "at": "2026-12-19T22:53:56.820Z",
+      "command": "start",
+      "task": "T3",
+      "batch": true,
+      "lessons": []
+    },
+    {
+      "at": "2026-12-19T22:56:36.465Z",
+      "command": "red",
+      "task": "T3",
+      "red": {
+        "id": "book-links",
+        "argv": [
+          "node",
+          "scripts/check.mjs",
+          "book-links"
+        ],
+        "exit": 1,
+        "match": "ASSERT book-links",
+        "outputDigest": "849a294d00ddd9d4a0156039d8a4aba5e436c05d9072827fa070bad9fec4d16c",
+        "fingerprint": "04ae4d3485e7aabf0a0999e28d30bbc4eb376bfad3565cf287bdb1ac3cb3d95c",
+        "expected": "T3. Legacy /books/ returns 404 instead of 200 at /contents/ in all 3 engines, unknown paths have zero Contents links and preview has no 404.html. Existing reading and history pass. 13 tests, 6 pass, 7 fail, no skips.",
+        "tests": "f9edab4b369f99f043b46ae66effd6150b588b027b2842cb3351f3b9d0be0e87"
+      }
+    },
+    {
+      "at": "2026-12-19T22:58:58.389Z",
+      "command": "note",
+      "note": "Owner reported deleting the AWS PDFs. HTTP HEAD now returns 404 for all 20 original links, independent of this code. Record this as an owner change to the live baseline, not a successful legacy availability check. All 20 local PDF files match the owner's Downloads byte for byte. Verified 80,677,793 bytes, 500 pages, a separate restricted archive and a clean restore with SHA-256 checks. Copies remain on one device. No AWS uploads. Amplify console shows one production master, auto-build enabled, branch autodetection and auto-disconnection off. The owner authorised pausing the AWS GitHub push hook and keeping the live site as is. No publication approved."
+    },
+    {
+      "at": "2026-12-19T22:59:59.749Z",
+      "command": "green",
+      "task": "T3",
+      "green": {
+        "id": "book-links",
+        "argv": [
+          "node",
+          "scripts/check.mjs",
+          "book-links"
+        ],
+        "exit": 0,
+        "match": "PASS book-links",
+        "outputDigest": "8656247b5116a9dc570e598becdf0c6960ea430fc0e8a8635e6080aad427c0f3",
+        "fingerprint": "3e09ff416816a927504ed5929b5aeabf82bc2bb68067f3c10476a571f8cffab6"
+      }
+    },
+    {
+      "at": "2026-12-19T23:03:11.539Z",
+      "command": "review",
+      "task": "T3",
+      "report": {
+        "fingerprint": "3e09ff416816a927504ed5929b5aeabf82bc2bb68067f3c10476a571f8cffab6",
+        "reviewer": "iris",
+        "session": "/root/iris_t3",
+        "verdict": "PASS",
+        "observation": "T3 passes for the generated sample. All 24 pages use root-relative links. Optional hardening for scripts/check-links.mjs would reject absolute URLs using its synthetic preview.invalid origin. The checker accepted that in-memory mutation, though the browser test rejects offsite navigation. No live host was tested.",
+        "evidence": {
+          "AC1": "PASS. The checker accepted the unchanged build and rejected in-memory mutations for chapter 99, an absent fragment, a link to the error page, broken or chained redirects and duplicate rules. Verification requires each named browser journey in each engine and the Vitest mutation case.",
+          "AC4": "PASS for T3. Chromium intercepted 15 local requests and observed no PDF or external fetches. Generated output contains 24 HTML pages, six SVGs and the routing file. No external services were contacted.",
+          "AC7": "PASS. Independent HTTP checks confirmed all 21 sections and neighbours, one-hop 301s for eight bookmark forms with GET and HEAD, and nine 404s including chapters 0 and 19. Each error page linked to the ordered Contents. Chromium passed reload, back and end matter navigation.",
+          "AC9": "PASS for T3. Chromium completed the reading path with JavaScript disabled. The recorded green check required Firefox and WebKit too. My independent Firefox launch exited at startup. Automatic approval review rejected an unsandboxed rerun because browser profiles could create temporary state, so I did not independently repeat Firefox or WebKit."
+        }
+      }
+    },
+    {
+      "at": "2026-12-19T23:03:20.541Z",
+      "command": "review",
+      "task": "T3",
+      "report": {
+        "fingerprint": "3e09ff416816a927504ed5929b5aeabf82bc2bb68067f3c10476a571f8cffab6",
+        "reviewer": "tess",
+        "session": "/root/tess_t3",
+        "verdict": "PASS",
+        "observation": "T3 passed on the existing local build. I verified the tree and test digests independently. The runner supplied the fresh build and focused suite result. Live hosting, the private edition and transfer budgets remain unverified.",
+        "evidence": {
+          "AC1": "Tests matched red. Focused and cumulative checks require 12 browser cases and one Vitest case. The checker accepted the build and rejected in-memory changes to a nonexistent chapter, missing anchor, 404 page and external URL.",
+          "AC4": "Across all three engines, requests stayed on loopback with no PDF URLs or PDF responses. No originals or converted sources appeared in the change.",
+          "AC7": "All eight legacy URLs returned a single 301 to the expected 200 page. Chromium, Firefox and WebKit matched all 21 sections by URL, heading, text and neighbours via Contents and direct loads. Chapters 0, 19 and an unknown path returned 404 with working Contents recovery.",
+          "AC9": "With JavaScript disabled, all three engines completed the desktop sweep and a 385-pixel-wide journey through 1, 9, 10, reload, Back, 17, 18, References, Illustrations and cover. Chapter 19 remained a recoverable 404 after reload."
+        }
+      }
+    },
+    {
+      "at": "2026-12-19T23:03:24.205Z",
+      "command": "finish",
+      "task": "T3",
+      "fingerprint": "3e09ff416816a927504ed5929b5aeabf82bc2bb68067f3c10476a571f8cffab6"
+    },
+    {
+      "at": "2026-12-19T23:06:46.663Z",
+      "command": "note",
+      "note": "T1 to T3 complete. Continue T4 to T17 under the existing batch in the next session. Owner expressly confirmed deleting only the peter-conridge Amplify app and preserving the domain. Deletion succeeded. The app showed zero backend records. Verified the Route 53 registration and hosted zone survived. The old web records are gone. Public site is offline by owner decision. A separate local T3 sample is running at port 4322. Owner is away. Continue building without routine confirmations. If AWS publication is blocked stop at the running local site, avoiding repeated attempts. Keep book rights, private checks and release safeguards. Check actual remote configuration and active hooks before pushes. Master updates integrated through 163c1ca. No pushes, PRs, rename or publication in this session."
     }
   ],
   "lessons": [],
-  "budget": 15,
+  "budget": 14,
   "rounds": {},
   "contract": "1f9b30af058be02606cf846a80c6f6730743ef467dfb4be645db018a5930ee0e",
   "active": null

@@ -8,8 +8,8 @@
   "packageManager": "npm@11.20.0",
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build",
-    "preview": "astro preview",
+    "build": "astro build && node scripts/check-links.mjs",
+    "preview": "node scripts/preview.mjs",
     "typecheck": "astro check",
     "test": "vitest run",
     "verify": "node scripts/check.mjs all"
