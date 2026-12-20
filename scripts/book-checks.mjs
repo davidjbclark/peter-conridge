@@ -74,6 +74,17 @@ export const required = {
       'requires uninterrupted owner auto-merge through the recorded merge event',
     ],
   },
+  'source-custody': {
+    'tests/source-custody.test.ts': [
+      'refuses originals in private history even after deletion or disguise',
+      'accepts converted material only for the verified restricted private repository and reviewed commit',
+      'matches all twenty independent original digests after archive recovery',
+      'requires a clean full-history restore with the approved files, reconciliation and every image',
+      'refuses private checkout refs outside the approved main ancestry',
+      'checks every advertised bundle ref even when only the approved head is restored',
+      'recovers without the source and independently refuses unreviewed refs in the restored repository',
+    ],
+  },
 }
 
 const suites = Object.values(required).flatMap(Object.entries)

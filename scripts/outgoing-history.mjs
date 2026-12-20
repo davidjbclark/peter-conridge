@@ -11,9 +11,9 @@ export function isTopic(branch) {
     !/^(main|master|HEAD|refs\/.*)$/i.test(branch) && !branch.includes('..')
 }
 
-function git(root, args, input) {
+export function git(root, args, input, maxBuffer = 64 * 1024 * 1024) {
   const result = spawnSync('git', ['--no-replace-objects', ...args], {
-    cwd: root, input, maxBuffer: 64 * 1024 * 1024, timeout: 30000,
+    cwd: root, input, maxBuffer, timeout: 30000,
     env: { ...process.env, GIT_NO_LAZY_FETCH: '1', GIT_OPTIONAL_LOCKS: '0' },
   })
   if (result.status !== 0) throw new Error('Incomplete Git history or invalid push target')
@@ -40,9 +40,13 @@ function checkName(path) {
       /(^|\/)(\.lemmings\/local|\.env|private|book-private|book-content|peter-conridge-content|converted|originals|pdfs|image-masters|reconciliation)([./_-]|$)/.test(name)) refuse()
 }
 
-function checkContent(bytes, font) {
+export function rejectOriginal(bytes) {
   if (/%PDF-\d|JVBERi0[A-Za-z0-9+/]/i.test(bytes.toString('latin1'))) refuse()
-  if (font) {
+}
+
+function checkContent(bytes, kind) {
+  rejectOriginal(bytes)
+  if (kind === 'font') {
     // Only allow the local WOFF2 assets, with no attached private data.
     if (bytes.length < 48 || bytes.toString('latin1', 0, 4) !== 'wOF2' ||
         bytes.readUInt32BE(8) !== bytes.length || !bytes.readUInt16BE(12) ||
@@ -58,7 +62,7 @@ function checkContent(bytes, font) {
 
 // List paths for each tree separately. A single rev-list --objects can
 // collapse multiple names for the same blob, including a private alias.
-function tree(root, revision) {
+export function tree(root, revision) {
   const entries = plainPaths(git(root, ['ls-tree', '-rz', '--full-tree', revision]))
   const files = new Map()
   for (const entry of entries) {
@@ -76,10 +80,31 @@ function plainPaths(bytes) {
   return paths
 }
 
-function inspectObjects(root, objects) {
-  const data = git(root, ['cat-file', '--batch'], [...objects.keys()].join('\n') + '\n')
+// Bound memory by the largest individual object or a small group. An
+// illustrated edition can easily exceed the Git command's buffer in total.
+export function inspectObjects(root, objects, check = checkContent) {
+  const ids = [...objects.keys()]
+  const sizes = plainText(git(root, ['cat-file', '--batch-check=%(objectsize)'], ids.join('\n') + '\n'))
+    .trim().split('\n').map(Number)
+  if (sizes.length !== ids.length || !sizes.every(Number.isSafeInteger)) throw new Error('Missing Git objects')
+  let start = 0
+  while (start < ids.length) {
+    let end = start
+    let bytes = 0
+    do {
+      bytes += sizes[end++] + 100
+    } while (end < ids.length && bytes + sizes[end] < 16 * 1024 * 1024)
+    const batch = ids.slice(start, end)
+    const data = git(root, ['cat-file', '--batch'], batch.join('\n') + '\n', bytes)
+    readBatch(data, objects, batch, check)
+    start = end
+  }
+}
+
+function readBatch(data, objects, ids, check) {
   let offset = 0
-  for (const [id, kind] of objects) {
+  for (const id of ids) {
+    const kind = objects.get(id)
     const end = data.indexOf(10, offset)
     const [hash, type, size] = data.toString('ascii', offset, end).split(' ')
     if (end < 0 || hash !== id || type !== (kind === 'commit' ? 'commit' : 'blob') ||
@@ -88,8 +113,15 @@ function inspectObjects(root, objects) {
     const bytes = data.subarray(offset, offset + Number(size))
     offset += Number(size)
     if (data[offset++] !== 10) throw new Error('Truncated Git object')
-    checkContent(bytes, kind === 'font')
+    check(bytes, kind, id)
   }
+}
+
+export function requireCompleteHistory(root) {
+  const read = (...args) => plainText(git(root, args)).trim()
+  if (read('rev-parse', '--is-shallow-repository') !== 'false' ||
+      existsSync(resolve(root, read('rev-parse', '--git-path', 'info/grafts'))) ||
+      read('for-each-ref', 'refs/replace')) throw new Error('Shallow or incomplete history')
 }
 
 export function inspectOutgoing(root, { base, head, branch }) {
@@ -101,9 +133,7 @@ export function inspectOutgoing(root, { base, head, branch }) {
       read('symbolic-ref', 'HEAD') !== 'refs/heads/' + branch || read('rev-parse', 'HEAD') !== head) {
     throw new Error('Unknown repository, branch or revision')
   }
-  if (read('rev-parse', '--is-shallow-repository') !== 'false' ||
-      existsSync(resolve(root, read('rev-parse', '--git-path', 'info/grafts'))) ||
-      read('for-each-ref', 'refs/replace')) throw new Error('Shallow or incomplete history')
+  requireCompleteHistory(root)
   const refs = new Map(read('for-each-ref', '--format=%(refname:strip=3) %(objectname)', 'refs/remotes/origin/')
     .split('\n').map((line) => line.split(' ')))
   if ((refs.get('main') ?? refs.get('master')) !== base || head === base) throw new Error('Unknown base')

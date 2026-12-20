@@ -164,3 +164,39 @@ after resolving it and confirming the required branch protection.
    outside Git, following the [synthetic example](tests/auto-merge.test.ts).
    Exit 2 means pending enrolment, 1 means invalid evidence and 0 requires
    completed proof. Repeat for each intended overhaul PR.
+
+## Check private recovery
+
+Keep the originals, external inventories, private checkout, independent backup
+and fresh restore outside this public project. Keep all evidence private.
+Run these read-only checks locally. The public workflow uses invented inputs.
+
+- Run `node scripts/source-custody.mjs originals DIRECTORY INVENTORY` on the
+  restored PDFs. Use an independent JSON array of name, bytes, pages and
+  SHA-256 (`sha256`) for all 20 files. Page counts come from that inventory.
+  Keep the archive independently recoverable off the working computer.
+- **Hold private pushes** pending the installed app access review. Before
+  each push, verify the private repository ID against the owner's original
+  approval, refresh tracking and inspect all access. Set `accessComplete`
+  only after checking collaborators, installed apps, webhooks, deploy keys
+  and Actions. Leave it false for any unapproved or unknown access. Run
+  `node scripts/source-custody.mjs private CHECKOUT RECORD` with the observed
+  repository metadata and exact reviewed main commit. Keep originals out.
+  Use `converted/` for UTF-8 data, `image-masters/` for PNG, JPEG and WebP,
+  and `reconciliation.json` for the private record. Preserve exact bytes
+  with Git line-ending conversion disabled in the private checkout.
+- Keep every private branch, tracking ref and lightweight tag on the
+  approved `main` history. An unmerged branch or a ref to any other object,
+  including an annotated tag, stops verification. Check the checkout before
+  creating the backup. A clean working tree alone cannot establish this.
+- Make a complete `git bundle create BACKUP --all` from the private checkout.
+  Save it independently. Restore into a fresh directory with
+  `git -c core.autocrlf=false clone --branch main BACKUP RESTORED`.
+  Run `node scripts/source-custody.mjs restore RESTORED RECORD` against the
+  independently approved commit (`head`), source and bundle locations,
+  reconciliation filename, complete file list with path and SHA-256, and
+  image paths. The check examines the restore and independently unpacks
+  the bundle into an empty repository. It verifies the advertised refs and
+  rejects unreachable objects. Retain the original location in the record
+  even if the source checkout has been lost.
+  See the [invented records](tests/source-custody.test.ts) for field names.

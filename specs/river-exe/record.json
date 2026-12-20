@@ -773,6 +773,97 @@
           }
         ]
       }
+    },
+    {
+      "task": "T9",
+      "batch": true,
+      "baseline": "00de819390307e6dbca36bdcab8104f3199eef54198ca61587fbf6dbcd906ff0",
+      "beforeRed": "6aaa169a19333f6f4dee02d99c9dafa4a5b5afb2f52087e8f38ad9e7ad84f55d",
+      "revision": "ce041a64c3c96e96219959f905022a37ca2b00c0",
+      "checks": "2dd6c86849f11569b98551c9777cb99c2cbfc251a4531f291f677230e5f7ded9",
+      "lessons": [],
+      "reviews": {
+        "tess": {
+          "fingerprint": "8c103071e0a0dfd419d807069772fddf9f852b3acf8c50faad07277d76b751a0",
+          "reviewer": "tess",
+          "session": "/root/tess_t9b",
+          "verdict": "PASS",
+          "observation": "I exercised the CLI with disposable synthetic repositories and inventories. A clean restore passed without the source. Alex reported seven tests passed with zero skips. Real repository access remains unresolved.",
+          "evidence": {
+            "AC4": "A fresh Git read confirmed a synthetic PDF survived on an unmerged branch in the restored clone. The CLI now refused the source, bundle and restored refs independently. It also refused public visibility and incomplete access evidence.",
+            "AC5": "Twenty synthetic originals passed. An equal-length substitution and a changed converted-text digest each failed. Real text reconciliation remains pending.",
+            "AC6": "A matching restored image passed. Substituting another image path at the same count failed. Real placement review remains pending."
+          }
+        },
+        "iris": {
+          "fingerprint": "8c103071e0a0dfd419d807069772fddf9f852b3acf8c50faad07277d76b751a0",
+          "reviewer": "iris",
+          "session": "/root/iris_t9b",
+          "verdict": "PASS",
+          "observation": "The checkout confines refs to approved ancestry. Recovery independently unpacks the backup. I tested whether an existing complete restore could conceal an incomplete backup.",
+          "evidence": {
+            "AC4": "Synthetic CLI checks rejected public visibility, unresolved access and a side branch containing a PDF in both checkout and backup. After source loss, a clean bundle clone passed twice. An incremental backup failed against that same clone. Real access remains unverified.",
+            "AC5": "All twenty synthetic originals matched. One incorrect digest or an omitted converted text entry failed. Text fidelity remains for later tasks.",
+            "AC6": "The approved image and reconciliation inventory passed. Omitting the image from the inventory failed. Placement and visual fidelity remain for later tasks."
+          }
+        }
+      },
+      "red": {
+        "id": "source-custody",
+        "argv": [
+          "node",
+          "scripts/check.mjs",
+          "source-custody"
+        ],
+        "exit": 1,
+        "match": "ASSERT source-custody",
+        "outputDigest": "3612387d3f1621831a3bbb8be2a9b70dda34366e4bcd3c4ddb28dde29a5f3d1e",
+        "fingerprint": "f6243f1191c23beb48cb9aa678ffcaef3a3e9af1e9619a472218d63286481cd9",
+        "expected": "Expected refusal for a side branch with a prohibited original at source, inside a complete bundle or via an additional restored tag. Each passed on a clean main branch.",
+        "tests": "4c8ce6bd31127190bf3b9cc3ac2447f8a7706d1ce711731ec7af3876577244ec"
+      },
+      "green": {
+        "id": "source-custody",
+        "argv": [
+          "node",
+          "scripts/check.mjs",
+          "source-custody"
+        ],
+        "exit": 0,
+        "match": "PASS source-custody",
+        "outputDigest": "5febb765c3b9e5f4629752e70570fd82e8e4a7591a85d9e718aaf144098ab228",
+        "fingerprint": "8c103071e0a0dfd419d807069772fddf9f852b3acf8c50faad07277d76b751a0"
+      },
+      "verified": {
+        "fingerprint": "8c103071e0a0dfd419d807069772fddf9f852b3acf8c50faad07277d76b751a0",
+        "results": [
+          {
+            "id": "private-sources",
+            "argv": [
+              "node",
+              "--input-type=module",
+              "-e",
+              "import { git } from './.lemmings/engine/files.mjs'; const paths = git('ls-files', '--cached', '--others', '--exclude-standard', '-z').split('\\0'); if (paths.some(p => /\\.(pdf|docx)$|^book-private\\//i.test(p))) { console.error('Private book source in Git'); process.exit(1) } console.log('Book source check passed')"
+            ],
+            "exit": 0,
+            "match": "Book source check passed",
+            "outputDigest": "421daef1160b0ddee94b47ef31a40a5131cf80477c2803afb021e0efebe3d994",
+            "fingerprint": "8c103071e0a0dfd419d807069772fddf9f852b3acf8c50faad07277d76b751a0"
+          },
+          {
+            "id": "sample-verification",
+            "argv": [
+              "node",
+              "scripts/check.mjs",
+              "all"
+            ],
+            "exit": 0,
+            "match": "PASS sample-verification",
+            "outputDigest": "dcf32d0f1242830fbdf4b1861c4ba263b701dc5e5ac1a387c627926f6a82719e",
+            "fingerprint": "8c103071e0a0dfd419d807069772fddf9f852b3acf8c50faad07277d76b751a0"
+          }
+        ]
+      }
     }
   ],
   "history": [
@@ -1765,13 +1856,202 @@
       "command": "finish",
       "task": "T8",
       "fingerprint": "ae8b6250fbdb52f055a5cdff429ebbd5b415bc15df998d5fb6de742484895f7e"
+    },
+    {
+      "at": "2026-12-19T23:57:30.493Z",
+      "command": "start",
+      "task": "T9",
+      "batch": true,
+      "lessons": []
+    },
+    {
+      "at": "2026-12-20T00:00:12.271Z",
+      "command": "red",
+      "task": "T9",
+      "red": {
+        "id": "source-custody",
+        "argv": [
+          "node",
+          "scripts/check.mjs",
+          "source-custody"
+        ],
+        "exit": 1,
+        "match": "ASSERT source-custody",
+        "outputDigest": "ffaf5439ba1d231aff51c05591a62a2d24ea7787167269ab3eb62e60f2ffc4ce",
+        "fingerprint": "f966cab62bec0095e6e862a313c8a3cfed6caf3e87ed6d937fa9cd1710e5ffac",
+        "expected": "Private repo history containing a deleted original should be rejected. The installed current-tree guard still passes. Recovery must bind the approved commit to a complete restored inventory.",
+        "tests": "46b24074edd4ee534c28bf0ce024f5ea3164625b1660b4cfce8104a6f59cad28"
+      }
+    },
+    {
+      "at": "2026-12-20T00:03:55.118Z",
+      "command": "green",
+      "task": "T9",
+      "green": {
+        "id": "source-custody",
+        "argv": [
+          "node",
+          "scripts/check.mjs",
+          "source-custody"
+        ],
+        "exit": 0,
+        "match": "PASS source-custody",
+        "outputDigest": "419613e84215d1b61679b6da670a30a0aa505ef8883e8cf1bee1ff317f06c79c",
+        "fingerprint": "00de819390307e6dbca36bdcab8104f3199eef54198ca61587fbf6dbcd906ff0"
+      }
+    },
+    {
+      "at": "2026-12-20T00:05:32.855Z",
+      "command": "review",
+      "task": "T9",
+      "report": {
+        "fingerprint": "00de819390307e6dbca36bdcab8104f3199eef54198ca61587fbf6dbcd906ff0",
+        "reviewer": "tess",
+        "session": "/root/tess_t9",
+        "verdict": "FAIL",
+        "observation": "The CLI checks approved main ancestry and restored file digests. The documented backup includes other refs that escape inspection. Runner reported four passes with zero skips. I used disposable synthetic repositories only.",
+        "evidence": {
+          "AC4": "In scripts/source-custody.mjs, verifyRestore accepted a clean main clone from README’s --all bundle containing an unmerged branch with test.pdf. A fresh git cat-file read confirmed the restored blob. Design step 2 requires rejecting PDFs in either repository. Public visibility and a deleted main PDF were correctly rejected.",
+          "AC5": "A changed approved file digest failed recovery. Real text reconciliation remains pending conversion.",
+          "AC6": "Removing the expected image from the inventory failed recovery. Real image placement review remains pending."
+        }
+      }
+    },
+    {
+      "at": "2026-12-20T00:05:42.703Z",
+      "command": "note",
+      "note": "Iris /root/iris_t9 also returned FAIL for the same AC4 omission on the frozen revision. Alex confirmed a synthetic alternate branch carrying an original escaped the documented all-ref restore check. Reports retained locally."
+    },
+    {
+      "at": "2026-12-20T00:05:42.762Z",
+      "command": "retry",
+      "previous": {
+        "task": "T9",
+        "baseline": "ae8b6250fbdb52f055a5cdff429ebbd5b415bc15df998d5fb6de742484895f7e",
+        "beforeRed": "ae8b6250fbdb52f055a5cdff429ebbd5b415bc15df998d5fb6de742484895f7e",
+        "checks": "2dd6c86849f11569b98551c9777cb99c2cbfc251a4531f291f677230e5f7ded9",
+        "revision": "ce041a64c3c96e96219959f905022a37ca2b00c0",
+        "batch": true,
+        "preflight": "T8 cumulative 78 passed with synthetic GitHub proof only. Restored 20 original digests verified against local archive again. Test a missing converted image, incorrect digest or public fork that a generic clean tree check misses. Verify separate private custody and recovery before relying on them.",
+        "lessons": [],
+        "reviews": {},
+        "red": {
+          "id": "source-custody",
+          "argv": [
+            "node",
+            "scripts/check.mjs",
+            "source-custody"
+          ],
+          "exit": 1,
+          "match": "ASSERT source-custody",
+          "outputDigest": "ffaf5439ba1d231aff51c05591a62a2d24ea7787167269ab3eb62e60f2ffc4ce",
+          "fingerprint": "f966cab62bec0095e6e862a313c8a3cfed6caf3e87ed6d937fa9cd1710e5ffac",
+          "expected": "Private repo history containing a deleted original should be rejected. The installed current-tree guard still passes. Recovery must bind the approved commit to a complete restored inventory.",
+          "tests": "46b24074edd4ee534c28bf0ce024f5ea3164625b1660b4cfce8104a6f59cad28"
+        },
+        "green": {
+          "id": "source-custody",
+          "argv": [
+            "node",
+            "scripts/check.mjs",
+            "source-custody"
+          ],
+          "exit": 0,
+          "match": "PASS source-custody",
+          "outputDigest": "419613e84215d1b61679b6da670a30a0aa505ef8883e8cf1bee1ff317f06c79c",
+          "fingerprint": "00de819390307e6dbca36bdcab8104f3199eef54198ca61587fbf6dbcd906ff0"
+        }
+      },
+      "reason": "T9 include both checkout and full bundle ref coverage. Reject an alternate history outside the reviewed content commit in source and recovery."
+    },
+    {
+      "at": "2026-12-20T00:06:50.851Z",
+      "command": "red",
+      "task": "T9",
+      "red": {
+        "id": "source-custody",
+        "argv": [
+          "node",
+          "scripts/check.mjs",
+          "source-custody"
+        ],
+        "exit": 1,
+        "match": "ASSERT source-custody",
+        "outputDigest": "3612387d3f1621831a3bbb8be2a9b70dda34366e4bcd3c4ddb28dde29a5f3d1e",
+        "fingerprint": "f6243f1191c23beb48cb9aa678ffcaef3a3e9af1e9619a472218d63286481cd9",
+        "expected": "Expected refusal for a side branch with a prohibited original at source, inside a complete bundle or via an additional restored tag. Each passed on a clean main branch.",
+        "tests": "4c8ce6bd31127190bf3b9cc3ac2447f8a7706d1ce711731ec7af3876577244ec"
+      }
+    },
+    {
+      "at": "2026-12-20T00:08:40.996Z",
+      "command": "green",
+      "task": "T9",
+      "green": {
+        "id": "source-custody",
+        "argv": [
+          "node",
+          "scripts/check.mjs",
+          "source-custody"
+        ],
+        "exit": 0,
+        "match": "PASS source-custody",
+        "outputDigest": "5febb765c3b9e5f4629752e70570fd82e8e4a7591a85d9e718aaf144098ab228",
+        "fingerprint": "8c103071e0a0dfd419d807069772fddf9f852b3acf8c50faad07277d76b751a0"
+      }
+    },
+    {
+      "at": "2026-12-20T00:10:22.835Z",
+      "command": "review",
+      "task": "T9",
+      "report": {
+        "fingerprint": "8c103071e0a0dfd419d807069772fddf9f852b3acf8c50faad07277d76b751a0",
+        "reviewer": "tess",
+        "session": "/root/tess_t9b",
+        "verdict": "PASS",
+        "observation": "I exercised the CLI with disposable synthetic repositories and inventories. A clean restore passed without the source. Alex reported seven tests passed with zero skips. Real repository access remains unresolved.",
+        "evidence": {
+          "AC4": "A fresh Git read confirmed a synthetic PDF survived on an unmerged branch in the restored clone. The CLI now refused the source, bundle and restored refs independently. It also refused public visibility and incomplete access evidence.",
+          "AC5": "Twenty synthetic originals passed. An equal-length substitution and a changed converted-text digest each failed. Real text reconciliation remains pending.",
+          "AC6": "A matching restored image passed. Substituting another image path at the same count failed. Real placement review remains pending."
+        }
+      }
+    },
+    {
+      "at": "2026-12-20T00:10:23.027Z",
+      "command": "review",
+      "task": "T9",
+      "report": {
+        "fingerprint": "8c103071e0a0dfd419d807069772fddf9f852b3acf8c50faad07277d76b751a0",
+        "reviewer": "iris",
+        "session": "/root/iris_t9b",
+        "verdict": "PASS",
+        "observation": "The checkout confines refs to approved ancestry. Recovery independently unpacks the backup. I tested whether an existing complete restore could conceal an incomplete backup.",
+        "evidence": {
+          "AC4": "Synthetic CLI checks rejected public visibility, unresolved access and a side branch containing a PDF in both checkout and backup. After source loss, a clean bundle clone passed twice. An incremental backup failed against that same clone. Real access remains unverified.",
+          "AC5": "All twenty synthetic originals matched. One incorrect digest or an omitted converted text entry failed. Text fidelity remains for later tasks.",
+          "AC6": "The approved image and reconciliation inventory passed. Omitting the image from the inventory failed. Placement and visual fidelity remain for later tasks."
+        }
+      }
+    },
+    {
+      "at": "2026-12-20T00:10:23.230Z",
+      "command": "finish",
+      "task": "T9",
+      "fingerprint": "8c103071e0a0dfd419d807069772fddf9f852b3acf8c50faad07277d76b751a0"
+    },
+    {
+      "at": "2026-12-20T00:11:23.169Z",
+      "command": "note",
+      "note": "Session boundary. T4 to T9 local checks reviewed, 85 cumulative tests passed with zero skips. Next is T10, eight authorised tasks remain. The loopback reader on port 4322 has T4 accessibility updates and still shows the sample. Actual restored sources verified, 20 originals match Downloads, archive and inventory, 500 pages counted by two readers. Copies on one machine. Separate empty private repository and private working checkout created with owner identity. Actions disabled there. Installed app access remains unresolved so hold private pushes and work locally. After T11 verify converted history, backup and full restore separately. T7 and T8 external outcomes remain held on deployment uncertainty. No public pushes, rename, actual PR checks, merge or publishing occurred. Owner wants autonomous local completion with no publication risk. No release approval."
     }
   ],
   "lessons": [],
-  "budget": 9,
+  "budget": 8,
   "rounds": {
     "T4": 1,
-    "T8": 1
+    "T8": 1,
+    "T9": 1
   },
   "contract": "1f9b30af058be02606cf846a80c6f6730743ef467dfb4be645db018a5930ee0e",
   "active": null
