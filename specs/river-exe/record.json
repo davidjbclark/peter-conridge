@@ -4196,6 +4196,11 @@
       "command": "finish",
       "task": "T17",
       "fingerprint": "76a7d68e74e975c2cb15b1b63ec2572f69adcdd9ea2e40499c8b5a4ecaa4d3c6"
+    },
+    {
+      "at": "2026-12-20T02:16:12.891Z",
+      "command": "note",
+      "note": "T17 integrated proof from clean 96f27b9 with the independent recovery manifest. Private build and separate reconstruction matched all 2205 files and the earlier proof. All 42 cases passed, 749155 bytes peak, 0 scripts. Loopback only final copy on port 4324 verified with no-store. Source decisions, independent private detail list and human visual inspection pending. No release directory or external writes. Ben retrospective: a repeated switch of identical files must retain the distinct prior digest. Verify recovery by reading the failed route again from the restored edition. Both same-path and copied repeats now guarded in tests/release-control.test.ts. Next check is whole feature convergence, all outstanding external outcomes remain open."
     }
   ],
   "lessons": [],
