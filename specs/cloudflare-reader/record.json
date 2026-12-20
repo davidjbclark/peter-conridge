@@ -1,6 +1,6 @@
 {
   "id": "cloudflare-reader",
-  "stage": "convergence",
+  "stage": "complete",
   "approvals": {
     "requirements": {
       "at": "2026-12-20T16:39:49.494Z",
@@ -627,14 +627,82 @@
       "command": "finish",
       "task": "T2",
       "fingerprint": "1a5be0d65423c7ee9f3785d829c0e321d27611bcfa66cdf8c2dee0d38e71e1f7"
+    },
+    {
+      "at": "2026-12-20T17:23:31.711Z",
+      "command": "converge",
+      "final": {
+        "fingerprint": "1a5be0d65423c7ee9f3785d829c0e321d27611bcfa66cdf8c2dee0d38e71e1f7",
+        "session": "/root/tess_integrated",
+        "verdict": "PASS",
+        "observation": "Local convergence passed at 8e49607. Alex reported 140 checks with no failures or skips. I used loopback and simulated uploads. Actual GitHub Actions publication remains unverified.",
+        "evidence": {
+          "AC1": "Compared 2,205 Git blobs with disk and the approved digest. All 2,204 served files matched byte for byte, all eight redirects passed and four missing URLs returned the reviewed 404.",
+          "AC2": "Re-read the clean checkout and ran outgoing-history against 4ad2441. All three commits passed. Inspected per-commit blob and parent checks, linked-file rejection and the restored-deletion regression.",
+          "AC3": "At 320px with scripts disabled, Chromium, Firefox and WebKit followed /books to chapter 18 and references. Keyboard skip worked after load, all eight photos rendered and no overflow occurred. The gate rejected all nine missing, skipped or failed real-reader result variants.",
+          "AC4": "Simulated publication refused stale main, unprotected main, master, PR and fork before upload. Both hostnames passed 24 loopback checks. Substituting an incorrect 404 body on www failed after bounded retries without another upload. Inspected production serialization, credential scope and restoration instructions."
+        },
+        "applied": {},
+        "lessonSet": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      }
+    },
+    {
+      "at": "2026-12-20T17:23:34.326Z",
+      "command": "retro",
+      "retro": {
+        "at": "2026-12-20T17:23:34.326Z",
+        "observation": "A clean checkout concealed a temporary site deletion on a branch forked from a published ancestor. A separate release rehearsal showed that a delayed check for an old revision could displace the waiting current revision.",
+        "cause": "The history walk excluded the fork point. GitHub's default concurrency queue allowed only one pending release, so a stale job could evict the current one before the revision check ran.",
+        "change": "Read the parent tree at the history boundary. Preserve pending releases in the production queue and compare the current main revision immediately before upload. Keep regressions for both cases.",
+        "lesson": "preserve-waiting-releases"
+      }
     }
   ],
-  "lessons": [],
+  "lessons": [
+    {
+      "key": "preserve-waiting-releases",
+      "source": "cloudflare-reader",
+      "at": "2026-12-20T17:23:34.326Z",
+      "tags": [
+        "book",
+        "ci",
+        "hosting",
+        "rights"
+      ],
+      "rule": "Keep waiting production releases when checks can finish out of order. Compare each queued revision with current main after it acquires the publishing slot.",
+      "guard": "tests/book-checks.test.ts",
+      "probe": "Run node scripts/check.mjs cloudflare-publish. With one release active, queue current main and then an older revision. Only the current revision may upload.",
+      "retireWhen": "Retire when the release service guarantees that a delayed stale job cannot replace a waiting current revision and verifies freshness before publishing.",
+      "guardHash": "f1f6097e7fd0a6eeb5461ff97e00d7b387895d8b5bde8267e484946c09e1271c",
+      "evidence": "1a5be0d65423c7ee9f3785d829c0e321d27611bcfa66cdf8c2dee0d38e71e1f7"
+    }
+  ],
   "budget": 0,
   "rounds": {
     "T1": 1,
     "T2": 1
   },
   "contract": "cf47b03ee198b35eabf74739ab8661a8836f78268635aedb9aa186a7ceff7030",
-  "active": null
+  "active": null,
+  "final": {
+    "fingerprint": "1a5be0d65423c7ee9f3785d829c0e321d27611bcfa66cdf8c2dee0d38e71e1f7",
+    "session": "/root/tess_integrated",
+    "verdict": "PASS",
+    "observation": "Local convergence passed at 8e49607. Alex reported 140 checks with no failures or skips. I used loopback and simulated uploads. Actual GitHub Actions publication remains unverified.",
+    "evidence": {
+      "AC1": "Compared 2,205 Git blobs with disk and the approved digest. All 2,204 served files matched byte for byte, all eight redirects passed and four missing URLs returned the reviewed 404.",
+      "AC2": "Re-read the clean checkout and ran outgoing-history against 4ad2441. All three commits passed. Inspected per-commit blob and parent checks, linked-file rejection and the restored-deletion regression.",
+      "AC3": "At 320px with scripts disabled, Chromium, Firefox and WebKit followed /books to chapter 18 and references. Keyboard skip worked after load, all eight photos rendered and no overflow occurred. The gate rejected all nine missing, skipped or failed real-reader result variants.",
+      "AC4": "Simulated publication refused stale main, unprotected main, master, PR and fork before upload. Both hostnames passed 24 loopback checks. Substituting an incorrect 404 body on www failed after bounded retries without another upload. Inspected production serialization, credential scope and restoration instructions."
+    },
+    "applied": {},
+    "lessonSet": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  "retro": {
+    "at": "2026-12-20T17:23:34.326Z",
+    "observation": "A clean checkout concealed a temporary site deletion on a branch forked from a published ancestor. A separate release rehearsal showed that a delayed check for an old revision could displace the waiting current revision.",
+    "cause": "The history walk excluded the fork point. GitHub's default concurrency queue allowed only one pending release, so a stale job could evict the current one before the revision check ran.",
+    "change": "Read the parent tree at the history boundary. Preserve pending releases in the production queue and compare the current main revision immediately before upload. Keep regressions for both cases.",
+    "lesson": "preserve-waiting-releases"
+  }
 }
