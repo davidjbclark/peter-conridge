@@ -85,6 +85,13 @@ export const required = {
       'recovers without the source and independently refuses unreviewed refs in the restored repository',
     ],
   },
+  'text-fidelity': {
+    'tests/text-fidelity.test.ts': [
+      'detects reordered paragraphs and changes to verse, emphasis, quotations and credits',
+      'maps both extractions to rendered pages and requires individual review of layout changes',
+      'retains short styled prose across interruptions and ordinary wraps beside verse',
+    ],
+  },
 }
 
 const suites = Object.values(required).flatMap(Object.entries)

@@ -9,7 +9,11 @@ Keep originals and converted book material outside this checkout.
 ## Build and read the sample
 
 Use Node.js 26.13.0 (pinned in `.nvmrc`) and npm 11.20.0. From the repository root,
-install the locked dependencies and build a fresh copy.
+install the locked dependencies and build a fresh copy. The sample build
+requires only Node and npm. For the test suite, activate a Python 3.12
+environment with `python` on PATH, run
+`python -m pip install -r scripts/requirements.txt` and install Poppler's
+`pdftoppm`. Tests generate their own temporary documents.
 
 ```sh
 npm ci
@@ -200,3 +204,43 @@ Run these read-only checks locally. The public workflow uses invented inputs.
   rejects unreachable objects. Retain the original location in the record
   even if the source checkout has been lost.
   See the [invented records](tests/source-custody.test.ts) for field names.
+
+## Convert and check text privately
+
+Use a trusted local checkout with the original reader revision `93a0303`
+available, Python 3.12.16, the pinned packages above and Poppler 26.11.0.
+Keep all three paths outside this project. Choose a new directory WORK
+under a restricted parent outside every repository. Use the independent
+INVENTORY from the originals check. Its entries must follow the original
+reader order. Do not run the book conversion in CI.
+
+```sh
+python -B -X utf8 scripts/convert_text.py ORIGINALS INVENTORY WORK
+node scripts/text-fidelity.mjs draft WORK INVENTORY
+```
+
+The converter checks the restored files, imports the original homepage
+headings and paragraphs and compares pdfplumber with pypdf on each page.
+It retains both readings, line runs, fonts, underlining, figure positions
+and page breaks in `reconciliation.json`. Coordinates are PDF points
+measured from the top left. The small grayscale renders in `proof/`
+check for ink at each line. Inspect the originals at reading size for
+wording and layout. Keep proof images out of both repositories.
+
+The draft check compares `converted/sections.json` with that record,
+including ordered source lines, punctuation, names and list entries.
+Candidate readings preserve printed hyphens and omit possible running
+numbers from the reading flow only. The raw lines remain in the record.
+Inspect every page and each proposed join, split word, running number,
+quote, verse and flagged discrepancy individually. Record decisions in
+`approvals` only after inspection, one object per confirmed review ID
+with its `id` and named `reviewer`. A changed proposal needs fresh review.
+Preserve the key order in the source record for the decision digests.
+If any evidence differs, retain the draft privately, correct the conversion
+and rerun in a fresh WORK. Never infer review from the counts.
+
+Run `node scripts/text-fidelity.mjs reviewed WORK INVENTORY` to require
+all the text decisions. This checks the review record only. Keep the
+converted data and reconciliation in the separate private checkout.
+Image verification, access checks, rights and publication approval remain
+separate.

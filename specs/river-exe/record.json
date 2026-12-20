@@ -864,6 +864,97 @@
           }
         ]
       }
+    },
+    {
+      "task": "T10",
+      "batch": true,
+      "baseline": "1349d014a549e6d41acf48444cc3572bdf510b1211845e4ce9111f0383cfbd35",
+      "beforeRed": "616cbe9a26a91504e54ffcb73f434f5de63ee8cb2a57bdd9c4c5f117372363a6",
+      "revision": "053d44ff0f92766a096770e7d6772110454b0a34",
+      "checks": "2dd6c86849f11569b98551c9777cb99c2cbfc251a4531f291f677230e5f7ded9",
+      "lessons": [],
+      "reviews": {
+        "tess": {
+          "fingerprint": "11f23a46ba34318686ce27e2fa46a94203a764c00e305cb2b7f9d9154d568778",
+          "reviewer": "tess",
+          "session": "/root/tess10b",
+          "verdict": "PASS",
+          "observation": "T10 synthetic scope passed. I independently reproduced the corrected grouping and reread the private draft. The runner recorded green. Visual fidelity and release remain unverified.",
+          "evidence": {
+            "AC4": "Public tests generate temporary synthetic PDFs. The converter rejects output inside a Git checkout. Both private CLI modes emitted only status.",
+            "AC5": "Independent probes preserved short italic prose across ordinary wraps and interruptions, recorded both decisions for interruptions and kept adjacent verse intact. Draft verification passed 500 pages and 138/299 entries. Reviewed mode refused pending decisions.",
+            "AC10": "Baseline checks reject changed citations and list credits. Review approval remains separate from rights and release."
+          }
+        },
+        "iris": {
+          "fingerprint": "11f23a46ba34318686ce27e2fa46a94203a764c00e305cb2b7f9d9154d568778",
+          "reviewer": "iris",
+          "session": "/root/iris10b",
+          "verdict": "PASS",
+          "observation": "T10 conversion and review gates passed. Private draft mapping verified. Full visual review and release permission remain outstanding.",
+          "evidence": {
+            "AC4": "The converter requires a fresh workspace outside repositories. Interrupted output cannot overwrite a previous edition. CI fixtures use temporary synthetic PDFs.",
+            "AC5": "An independent PDF preserved italic prose across a 125-point interruption and an ordinary wrap beside verse. Verified 500 pages and both list totals. Reordering blocks or dropping join, interruption, hyphen or running-number decisions failed verification.",
+            "AC10": "An altered illustration credit failed comparison. Outstanding reviews blocked reviewed status. No licence or publication change."
+          }
+        }
+      },
+      "red": {
+        "id": "text-fidelity",
+        "argv": [
+          "node",
+          "scripts/check.mjs",
+          "text-fidelity"
+        ],
+        "exit": 1,
+        "match": "ASSERT text-fidelity",
+        "outputDigest": "c3f90015b2bdca0c5515e48921ebd850dae439a26a097315e3d587b8f4c29722",
+        "fingerprint": "682350637515d121d5ac5307024f41fdbff29d90868b7a27024edc907b23d771",
+        "expected": "Short italic prose and an interrupted sentence both became verse, dropping emphasis and the join decisions. Keep true verse distinct.",
+        "tests": "0086f9402d3c75106691ca411f60df40eb597c06e12dad31455f091144b65037"
+      },
+      "green": {
+        "id": "text-fidelity",
+        "argv": [
+          "node",
+          "scripts/check.mjs",
+          "text-fidelity"
+        ],
+        "exit": 0,
+        "match": "PASS text-fidelity",
+        "outputDigest": "99decd70f4c82ec513702c227846745c74555e716e624f546d0cbdcdf6380d79",
+        "fingerprint": "11f23a46ba34318686ce27e2fa46a94203a764c00e305cb2b7f9d9154d568778"
+      },
+      "verified": {
+        "fingerprint": "11f23a46ba34318686ce27e2fa46a94203a764c00e305cb2b7f9d9154d568778",
+        "results": [
+          {
+            "id": "private-sources",
+            "argv": [
+              "node",
+              "--input-type=module",
+              "-e",
+              "import { git } from './.lemmings/engine/files.mjs'; const paths = git('ls-files', '--cached', '--others', '--exclude-standard', '-z').split('\\0'); if (paths.some(p => /\\.(pdf|docx)$|^book-private\\//i.test(p))) { console.error('Private book source in Git'); process.exit(1) } console.log('Book source check passed')"
+            ],
+            "exit": 0,
+            "match": "Book source check passed",
+            "outputDigest": "421daef1160b0ddee94b47ef31a40a5131cf80477c2803afb021e0efebe3d994",
+            "fingerprint": "11f23a46ba34318686ce27e2fa46a94203a764c00e305cb2b7f9d9154d568778"
+          },
+          {
+            "id": "sample-verification",
+            "argv": [
+              "node",
+              "scripts/check.mjs",
+              "all"
+            ],
+            "exit": 0,
+            "match": "PASS sample-verification",
+            "outputDigest": "a0c32ceb0afb7c0a89f2f082ddd6f7ed73b923545449dfaf8ec14e070c629de8",
+            "fingerprint": "11f23a46ba34318686ce27e2fa46a94203a764c00e305cb2b7f9d9154d568778"
+          }
+        ]
+      }
     }
   ],
   "history": [
@@ -2044,14 +2135,215 @@
       "at": "2026-12-20T00:11:23.169Z",
       "command": "note",
       "note": "Session boundary. T4 to T9 local checks reviewed, 85 cumulative tests passed with zero skips. Next is T10, eight authorised tasks remain. The loopback reader on port 4322 has T4 accessibility updates and still shows the sample. Actual restored sources verified, 20 originals match Downloads, archive and inventory, 500 pages counted by two readers. Copies on one machine. Separate empty private repository and private working checkout created with owner identity. Actions disabled there. Installed app access remains unresolved so hold private pushes and work locally. After T11 verify converted history, backup and full restore separately. T7 and T8 external outcomes remain held on deployment uncertainty. No public pushes, rename, actual PR checks, merge or publishing occurred. Owner wants autonomous local completion with no publication risk. No release approval."
+    },
+    {
+      "at": "2026-12-20T00:12:19.363Z",
+      "command": "start",
+      "task": "T10",
+      "batch": true,
+      "lessons": []
+    },
+    {
+      "at": "2026-12-20T00:14:17.244Z",
+      "command": "red",
+      "task": "T10",
+      "red": {
+        "id": "text-fidelity",
+        "argv": [
+          "node",
+          "scripts/check.mjs",
+          "text-fidelity"
+        ],
+        "exit": 1,
+        "match": "ASSERT text-fidelity",
+        "outputDigest": "50cc41a3b95982522693b63a80d717d8847a721a4872a4c7b2678674134462e3",
+        "fingerprint": "46b4a420b8effd972a4ca319aa7b2dd8b5ff1ad2650c4995abb3135d9e7d1178",
+        "expected": "The sample validator accepted a reordered introduction and a missing chapter paragraph against an independent baseline. Both should identify the changed section.",
+        "tests": "0d28c90075cf7cf40ec54465552256cc05dc775008f60b1c3bcb87a267dff589"
+      }
+    },
+    {
+      "at": "2026-12-20T00:22:03.718Z",
+      "command": "note",
+      "note": "Private draft 2 checks. All 500 original pages rasterised separately at 1050px. All 12,653 line regions contain ink there, including a single period flagged in a lower-resolution raster. PDFium matched all 305 image bounds within 0.02 points and the ordered characters of all pages after whitespace and footer ordering normalisation and interpreting 72 control-code hyphens as in both other extractors. 138 and 299 sequential list entries, eight homepage text blocks. Compared 305 page crops visually with seven homepage images and identified an overlapping cropped ladder photograph in Chapter 9. Review exceptions remain pending. No release decision."
+    },
+    {
+      "at": "2026-12-20T00:23:09.461Z",
+      "command": "green",
+      "task": "T10",
+      "green": {
+        "id": "text-fidelity",
+        "argv": [
+          "node",
+          "scripts/check.mjs",
+          "text-fidelity"
+        ],
+        "exit": 0,
+        "match": "PASS text-fidelity",
+        "outputDigest": "65dc2319c3a0b29ac075e6fd49cd1c4bda003d6f9d71aa9774c8223d4b206ca3",
+        "fingerprint": "1349d014a549e6d41acf48444cc3572bdf510b1211845e4ce9111f0383cfbd35"
+      }
+    },
+    {
+      "at": "2026-12-20T00:25:52.731Z",
+      "command": "review",
+      "task": "T10",
+      "report": {
+        "fingerprint": "1349d014a549e6d41acf48444cc3572bdf510b1211845e4ce9111f0383cfbd35",
+        "reviewer": "tess",
+        "session": "/root/tess10",
+        "verdict": "PASS",
+        "observation": "T10 conversion safeguards passed independent probes. The draft preserves source evidence and requires individual decisions. Reviewed mode refused all 12,609 outstanding checks. The real draft contains no typed verse blocks, so verify any verse against the originals before release. I did not verify every page visually, run CI or rebuild the site.",
+        "evidence": {
+          "AC4": "Inspected private workspace restrictions, source custody call, sanitised CLI errors and synthetic test wiring. Fresh reads matched all 500 raster digests and the pinned tool versions. No private source files appeared in the working diff. Remote and release verification remain separate.",
+          "AC5": "An independent four-page synthetic conversion retained attributed quotation, verse lines, italics and a hyphenated sentence spanning pages, and flagged blank, low-text and conflicting pages. Fresh draft verification counted 21 sections, 500 pages, 138 references and 299 illustration entries. In-memory swaps, omissions, changed introduction and missing join, hyphen, footer or page-break decisions were rejected. The introduction matched fresh extraction from 93a0303. Final fidelity remains unverified.",
+          "AC10": "Fresh draft verification rejected a modified quotation attribution and an altered illustration credit. The conversion creates no approvals. Rights, notices and publication permission remain separate checks."
+        }
+      }
+    },
+    {
+      "at": "2026-12-20T00:25:53.005Z",
+      "command": "review",
+      "task": "T10",
+      "report": {
+        "fingerprint": "1349d014a549e6d41acf48444cc3572bdf510b1211845e4ce9111f0383cfbd35",
+        "reviewer": "iris",
+        "session": "/root/iris10",
+        "verdict": "FAIL",
+        "observation": "The real draft passes structural checks with 12,609 pending reviews. A synthetic short interrupted sentence exposes a disagreement between conversion and verification. No private release or visual approval was observed.",
+        "evidence": {
+          "AC4": "PASS for T10 safeguards. Conversion reserves a new directory outside repositories, checks originals before and after extraction, and produces no approvals. The verifier rejected an independently changed inventory and missing approvals. Decision IDs omit the source inventory entry, so keep the independent inventory fixed. Changing both copies together retained the same IDs.",
+          "AC5": "FAIL. Draw Times-Italic 12 'A short note' at (75,700) and Times-Roman 12 'continues here.' at (75,635) on one 600×800 page. scripts/convert_text.py:101–103,129 emits verse and interruption, losing emphasis and the join decision. Replacing one chapter in memory with this conversion padded to its expected page count made verifyTextDraft reject its own converter's evidence. scripts/text-fidelity.mjs:56–59 returns before consuming interruption. At y=684 it accepted both lines as verse without emphasis. Preserve interrupted styled prose and verify both decisions. The existing draft separately passed 500-page mapping and rejected reordered blocks.",
+          "AC10": "PASS for T10 credit safeguards. Changing a numbered end-matter entry in memory caused verifyTextDraft to reject it. The independent comparison covers both lists. Rights, page-by-page original credit review and release permission remain unverified."
+        }
+      }
+    },
+    {
+      "at": "2026-12-20T00:25:53.592Z",
+      "command": "retry",
+      "previous": {
+        "task": "T10",
+        "baseline": "8c103071e0a0dfd419d807069772fddf9f852b3acf8c50faad07277d76b751a0",
+        "beforeRed": "8c103071e0a0dfd419d807069772fddf9f852b3acf8c50faad07277d76b751a0",
+        "checks": "2dd6c86849f11569b98551c9777cb99c2cbfc251a4531f291f677230e5f7ded9",
+        "revision": "053d44ff0f92766a096770e7d6772110454b0a34",
+        "batch": true,
+        "preflight": "T10. Preflight clean, 20 restored files accounted for, Python and Poppler available. An ordered schema alone accepts missing lines and swapped paragraphs. Compare to a source map and review layout decisions independently.",
+        "lessons": [],
+        "reviews": {},
+        "red": {
+          "id": "text-fidelity",
+          "argv": [
+            "node",
+            "scripts/check.mjs",
+            "text-fidelity"
+          ],
+          "exit": 1,
+          "match": "ASSERT text-fidelity",
+          "outputDigest": "50cc41a3b95982522693b63a80d717d8847a721a4872a4c7b2678674134462e3",
+          "fingerprint": "46b4a420b8effd972a4ca319aa7b2dd8b5ff1ad2650c4995abb3135d9e7d1178",
+          "expected": "The sample validator accepted a reordered introduction and a missing chapter paragraph against an independent baseline. Both should identify the changed section.",
+          "tests": "0d28c90075cf7cf40ec54465552256cc05dc775008f60b1c3bcb87a267dff589"
+        },
+        "green": {
+          "id": "text-fidelity",
+          "argv": [
+            "node",
+            "scripts/check.mjs",
+            "text-fidelity"
+          ],
+          "exit": 0,
+          "match": "PASS text-fidelity",
+          "outputDigest": "65dc2319c3a0b29ac075e6fd49cd1c4bda003d6f9d71aa9774c8223d4b206ca3",
+          "fingerprint": "1349d014a549e6d41acf48444cc3572bdf510b1211845e4ce9111f0383cfbd35"
+        }
+      },
+      "reason": "Reproduced Iris's short interrupted italic sentence classified as verse, losing emphasis and the join decision. Add regression preserving styled prose and unstyled verse, then recheck both readers."
+    },
+    {
+      "at": "2026-12-20T00:26:29.392Z",
+      "command": "red",
+      "task": "T10",
+      "red": {
+        "id": "text-fidelity",
+        "argv": [
+          "node",
+          "scripts/check.mjs",
+          "text-fidelity"
+        ],
+        "exit": 1,
+        "match": "ASSERT text-fidelity",
+        "outputDigest": "c3f90015b2bdca0c5515e48921ebd850dae439a26a097315e3d587b8f4c29722",
+        "fingerprint": "682350637515d121d5ac5307024f41fdbff29d90868b7a27024edc907b23d771",
+        "expected": "Short italic prose and an interrupted sentence both became verse, dropping emphasis and the join decisions. Keep true verse distinct.",
+        "tests": "0086f9402d3c75106691ca411f60df40eb597c06e12dad31455f091144b65037"
+      }
+    },
+    {
+      "at": "2026-12-20T00:27:09.315Z",
+      "command": "green",
+      "task": "T10",
+      "green": {
+        "id": "text-fidelity",
+        "argv": [
+          "node",
+          "scripts/check.mjs",
+          "text-fidelity"
+        ],
+        "exit": 0,
+        "match": "PASS text-fidelity",
+        "outputDigest": "99decd70f4c82ec513702c227846745c74555e716e624f546d0cbdcdf6380d79",
+        "fingerprint": "11f23a46ba34318686ce27e2fa46a94203a764c00e305cb2b7f9d9154d568778"
+      }
+    },
+    {
+      "at": "2026-12-20T00:28:28.241Z",
+      "command": "review",
+      "task": "T10",
+      "report": {
+        "fingerprint": "11f23a46ba34318686ce27e2fa46a94203a764c00e305cb2b7f9d9154d568778",
+        "reviewer": "tess",
+        "session": "/root/tess10b",
+        "verdict": "PASS",
+        "observation": "T10 synthetic scope passed. I independently reproduced the corrected grouping and reread the private draft. The runner recorded green. Visual fidelity and release remain unverified.",
+        "evidence": {
+          "AC4": "Public tests generate temporary synthetic PDFs. The converter rejects output inside a Git checkout. Both private CLI modes emitted only status.",
+          "AC5": "Independent probes preserved short italic prose across ordinary wraps and interruptions, recorded both decisions for interruptions and kept adjacent verse intact. Draft verification passed 500 pages and 138/299 entries. Reviewed mode refused pending decisions.",
+          "AC10": "Baseline checks reject changed citations and list credits. Review approval remains separate from rights and release."
+        }
+      }
+    },
+    {
+      "at": "2026-12-20T00:28:34.087Z",
+      "command": "review",
+      "task": "T10",
+      "report": {
+        "fingerprint": "11f23a46ba34318686ce27e2fa46a94203a764c00e305cb2b7f9d9154d568778",
+        "reviewer": "iris",
+        "session": "/root/iris10b",
+        "verdict": "PASS",
+        "observation": "T10 conversion and review gates passed. Private draft mapping verified. Full visual review and release permission remain outstanding.",
+        "evidence": {
+          "AC4": "The converter requires a fresh workspace outside repositories. Interrupted output cannot overwrite a previous edition. CI fixtures use temporary synthetic PDFs.",
+          "AC5": "An independent PDF preserved italic prose across a 125-point interruption and an ordinary wrap beside verse. Verified 500 pages and both list totals. Reordering blocks or dropping join, interruption, hyphen or running-number decisions failed verification.",
+          "AC10": "An altered illustration credit failed comparison. Outstanding reviews blocked reviewed status. No licence or publication change."
+        }
+      }
+    },
+    {
+      "at": "2026-12-20T00:28:39.102Z",
+      "command": "finish",
+      "task": "T10",
+      "fingerprint": "11f23a46ba34318686ce27e2fa46a94203a764c00e305cb2b7f9d9154d568778"
     }
   ],
   "lessons": [],
-  "budget": 8,
+  "budget": 7,
   "rounds": {
     "T4": 1,
     "T8": 1,
-    "T9": 1
+    "T9": 1,
+    "T10": 1
   },
   "contract": "1f9b30af058be02606cf846a80c6f6730743ef467dfb4be645db018a5930ee0e",
   "active": null

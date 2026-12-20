@@ -1,6 +1,7 @@
 import { lstatSync, realpathSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { z } from 'astro/zod'
+import { compareSections } from '../scripts/text-fidelity.mjs'
 import source from './sample.json'
 
 const id = z.string().regex(/^[a-z][a-z0-9-]*$/)
@@ -23,7 +24,7 @@ const book = z.strictObject({
 })
 
 // This sample has a fixed shape. The renderer never takes routes or HTML from data.
-export function validateBook(input: unknown) {
+export function validateBook(input: unknown, baseline?: unknown) {
   const data = book.parse(input)
   const images = new Set<string>()
   for (const image of data.images) {
@@ -56,6 +57,7 @@ export function validateBook(input: unknown) {
       }
     }
   }
+  if (baseline !== undefined) compareSections(data.sections, baseline)
   return data
 }
 

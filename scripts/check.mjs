@@ -1,5 +1,5 @@
-import { spawnSync } from 'node:child_process'
-import { appendFileSync, existsSync, readFileSync } from 'node:fs'
+import { execFileSync, spawnSync } from 'node:child_process'
+import { appendFileSync, existsSync, mkdtempSync, readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { stripVTControlCharacters } from 'node:util'
 import { currentRun, required, requiredJobs, verifyCases } from './book-checks.mjs'
@@ -93,11 +93,27 @@ function buildSample() {
   if (build.status !== 0) throw new Error(build.stdout + build.stderr)
 }
 
+function prepareContentChecks() {
+  // Only on the disposable Ubuntu Actions runner. Local checks use the
+  // operator's pinned environment and never install system software.
+  if (process.env.GITHUB_ACTIONS !== 'true' || process.platform !== 'linux') return
+  const environment = mkdtempSync(resolve(process.env.RUNNER_TEMP, 'conversion-'))
+  const options = { stdio: 'inherit', timeout: 120_000 }
+  execFileSync('python3.12', ['-m', 'venv', environment], options)
+  process.env.PATH = `${environment}/bin:${process.env.PATH}`
+  execFileSync('python', ['-m', 'pip', 'install', '--no-cache-dir', '-r', 'scripts/requirements.txt'], options)
+  if (spawnSync('pdftoppm', ['-v']).status !== 0) {
+    execFileSync('sudo', ['apt-get', 'update'], options)
+    execFileSync('sudo', ['apt-get', 'install', '-y', 'poppler-utils'], options)
+  }
+}
+
 function runJob(job) {
   if (!Object.hasOwn(requiredJobs, job) || !process.env.GITHUB_OUTPUT) {
     throw new Error('Expected an Actions job and output file')
   }
   const identity = currentRun()
+  if (job === 'content') prepareContentChecks()
   if (job === 'build') {
     const failures = bootstrap()
     if (failures.length) return failures
