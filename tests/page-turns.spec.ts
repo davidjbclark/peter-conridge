@@ -51,9 +51,10 @@ async function expectLastLine(page: Page) {
 test('turns one page per sideways swipe and crosses section boundaries in both directions', async ({ page }) => {
   await open(page, '/')
   await swipe(page, -130)
-  await expect(page).toHaveURL(/\/introduction\/$/)
+  await page.waitForURL('/introduction/')
   await swipe(page, 130)
-  await expect(page).toHaveURL(/\/$/)
+  await page.waitForURL('/')
+  await expect(page.getByRole('link', { name: 'Begin reading' })).toBeInViewport()
 
   await open(page, '/chapter/1/')
   const counter = page.getByRole('status')
@@ -74,9 +75,9 @@ test('turns one page per sideways swipe and crosses section boundaries in both d
   }
   await expectLastLine(page)
   await swipe(page, -130)
-  await expect(page).toHaveURL(/\/chapter\/2\/$/)
+  await page.waitForURL('/chapter/2/')
   await swipe(page, 130)
-  await expect(page).toHaveURL(/\/chapter\/1\/$/)
+  await page.waitForURL('/chapter/1/')
   await expect(counter).toHaveText(total + ' of ' + total)
   await expectLastLine(page)
 })
