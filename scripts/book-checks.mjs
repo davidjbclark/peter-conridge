@@ -106,6 +106,15 @@ export const required = {
       `${project} / opens Chapter 1 with the panorama above the heading and readable prose`,
     ]),
   },
+  'responsive-photos': {
+    'tests/responsive-photos.spec.ts': browserProjects.flatMap((project) => [
+      `${project} / selects uncropped WebP cover and panorama at 390px`,
+      `${project} / selects uncropped WebP cover and panorama at 1440px`,
+      `${project} / uses a compatible fallback and keeps a small portrait at natural size`,
+      `${project} / loads compact chapter details when native lazy loading is unavailable`,
+      `${project} / reserves space and keeps reading links usable during and after image failure`,
+    ]),
+  },
 }
 
 const suites = Object.values(required).flatMap(Object.entries)

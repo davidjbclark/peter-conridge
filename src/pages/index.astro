@@ -1,6 +1,7 @@
 ---
 import Page from '../components/Page.astro'
 import Engraving from '../components/Engraving.astro'
+import Photo from '../components/Photo.astro'
 import { frontispiece, sections } from '../book'
 import '../styles/cover.css'
 ---
@@ -11,7 +12,7 @@ import '../styles/cover.css'
     <p>Peter Conridge</p>
   </header>
   <figure class="frontispiece">
-    <img src={frontispiece.src} alt={frontispiece.alt} width="960" height="720" />
+    <Photo image={frontispiece} cover />
     <figcaption>Frontispiece</figcaption>
   </figure>
   <nav class="opening" aria-label="Open the book">

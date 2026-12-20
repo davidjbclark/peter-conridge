@@ -1140,6 +1140,100 @@
           }
         ]
       }
+    },
+    {
+      "task": "T13",
+      "baseline": "d01a0cd14b4bc8f96e7664064085cdba0b897b509152ef595803a07249bb57bc",
+      "beforeRed": "d01a0cd14b4bc8f96e7664064085cdba0b897b509152ef595803a07249bb57bc",
+      "checks": "2dd6c86849f11569b98551c9777cb99c2cbfc251a4531f291f677230e5f7ded9",
+      "revision": "9e35a0d70ef19653960a2f75c7641455e36b0843",
+      "batch": true,
+      "preflight": "T13. Native lazy alone fetched all 41 images when scripting was off in each browser. Check responsive selection, delayed or unavailable media and cold budgets with both settings. T12 baseline clean. No applicable lessons.",
+      "lessons": [],
+      "reviews": {
+        "tess": {
+          "reviewer": "tess",
+          "session": "/root/tess13",
+          "verdict": "PASS",
+          "fingerprint": "9752ee3f83e6dc12c62096ddac84a250a9a2c7b0ebbaea3d918b8c570308b639",
+          "observation": "Independently inspected T13 changes and the running synthetic preview. Alex reported 15/15 focused checks. Sample pages use SVG fallback, so I also exercised PNG conversion directly. Real JPEG links and edition verification remain for T15–T16. Preview closed.",
+          "evidence": {
+            "AC4": "All 33 rendered picture paths resolved locally. No external or PDF requests. Three synthetic PNG conversions stripped metadata and rejected incorrect dimensions.",
+            "AC6": "Chromium selected 360px WebP on phone and 540px cover or 720px panorama on desktop. Disabling WebP selected SVG. Synthetic PNGs retained WebP alpha and pale JPEG edges. Delaying then aborting all eight Chapter 12 pictures preserved dimensions, alternatives, caption and Next navigation.",
+            "AC8": "Inspected long caption, mask edges and 240×360 portrait at 320 and 1440px. Chromium, Firefox and WebKit retained Chapter 12 without horizontal overflow through 390→844→320→1440→390 resizing in both script modes.",
+            "AC9": "24 independent cold cover and Chapter 12 checks across three engines, two widths and both script modes passed checkLinks. Maximum 149267 bytes and zero script bytes. With scripts disabled all engines loaded compact chapter images and navigated to Chapter 13."
+          }
+        },
+        "iris": {
+          "reviewer": "iris",
+          "session": "/root/iris13",
+          "verdict": "PASS",
+          "fingerprint": "9752ee3f83e6dc12c62096ddac84a250a9a2c7b0ebbaea3d918b8c570308b639",
+          "observation": "T13 sample and synthetic image paths passed. All 33 referenced images exist. Hiding landing-540.webp in memory showed that scripts/check-links.mjs overlooks missing srcset-only files. Check every candidate during T15–T16 before promotion. Real edition verification remains separate. Preview closed.",
+          "evidence": {
+            "AC4": "PASS. All browser requests stayed on loopback. Eleven synthetic PNGs produced WebP and JPEG variants without EXIF, XMP or ICC data. Mismatched dimensions and truncated inputs failed.",
+            "AC6": "PASS. Outputs preserved proportions and WebP transparency without enlarging originals. Chromium, Firefox and WebKit selected the 240×360 SVG portrait when WebP was unsupported. At 320px a delayed then failed image retained its 139.2px height, alt, caption and adjacent prose.",
+            "AC8": "PASS. Inspected panorama edges, portrait and long caption visually. Resizing from 320px to landscape and back retained Chapter 12 without horizontal overflow in all engines. Keyboard activation reached Chapter 13 after image failure.",
+            "AC9": "PASS. Across 24 cold cover and Chapter 12 loads at 390×844 and 1440×900 with scripting on and off, measured 124133–149267 bytes including headers, zero script bytes and no unrelated requests. Script-free next navigation and reload worked in every engine."
+          }
+        }
+      },
+      "red": {
+        "id": "responsive-photos",
+        "argv": [
+          "node",
+          "scripts/check.mjs",
+          "responsive-photos"
+        ],
+        "exit": 1,
+        "match": "ASSERT responsive-photos",
+        "outputDigest": "0fcd1a567156a87689bef7a6eff71be397983b0b59b07165000d4dd226182933",
+        "fingerprint": "7b342cf7a1aef7373acc014672196763381f2a7b122aa47dd0cbc43c046782c9",
+        "expected": "All engines select SVG instead of responsive WebP on phone and desktop and on the compact no-script detail. The portrait is 720 by 360 landscape. WebKit loses the failed image reservation.",
+        "tests": "d3d9f79dc10b2be90c717118cb2615a9a92e52e3c8b36996be136ba39b2c82ac"
+      },
+      "green": {
+        "id": "responsive-photos",
+        "argv": [
+          "node",
+          "scripts/check.mjs",
+          "responsive-photos"
+        ],
+        "exit": 0,
+        "match": "PASS responsive-photos",
+        "outputDigest": "463520438d7fa8a78981d85e2376cb98e6414a8cdda1ccab6707f2c219099f2c",
+        "fingerprint": "9752ee3f83e6dc12c62096ddac84a250a9a2c7b0ebbaea3d918b8c570308b639"
+      },
+      "verified": {
+        "fingerprint": "9752ee3f83e6dc12c62096ddac84a250a9a2c7b0ebbaea3d918b8c570308b639",
+        "results": [
+          {
+            "id": "private-sources",
+            "argv": [
+              "node",
+              "--input-type=module",
+              "-e",
+              "import { git } from './.lemmings/engine/files.mjs'; const paths = git('ls-files', '--cached', '--others', '--exclude-standard', '-z').split('\\0'); if (paths.some(p => /\\.(pdf|docx)$|^book-private\\//i.test(p))) { console.error('Private book source in Git'); process.exit(1) } console.log('Book source check passed')"
+            ],
+            "exit": 0,
+            "match": "Book source check passed",
+            "outputDigest": "421daef1160b0ddee94b47ef31a40a5131cf80477c2803afb021e0efebe3d994",
+            "fingerprint": "9752ee3f83e6dc12c62096ddac84a250a9a2c7b0ebbaea3d918b8c570308b639"
+          },
+          {
+            "id": "sample-verification",
+            "argv": [
+              "node",
+              "scripts/check.mjs",
+              "all"
+            ],
+            "exit": 0,
+            "match": "PASS sample-verification",
+            "outputDigest": "4202db8b36e3271baaab1060c71498e1de45f1933f7672d3b4fec11f9e227d2a",
+            "fingerprint": "9752ee3f83e6dc12c62096ddac84a250a9a2c7b0ebbaea3d918b8c570308b639"
+          }
+        ]
+      }
     }
   ],
   "history": [
@@ -2803,10 +2897,100 @@
       "at": "2026-12-20T00:57:51.181Z",
       "command": "note",
       "note": "T12 local full illustrated proof served on loopback port 4323. Confirmed 1113 rendered blocks in order, 437 list entries, 311 displayed pictures, 138 browser page probes across three engines at 320, 390 and 1440px with no overflow or external requests. Private visual snapshots inspected. Cover 321417 bytes. T13 needs script-free image budget correction. Chapter 12 with scripting disabled fetched all 41 images, 5824911 bytes in all engines, despite native lazy loading. Scripting media query distinguished on and off in all three. Keep this draft private and distinguish from trusted build. No approval or remote changes. Next task T13."
+    },
+    {
+      "at": "2026-12-20T00:58:41.316Z",
+      "command": "start",
+      "task": "T13",
+      "batch": true,
+      "lessons": []
+    },
+    {
+      "at": "2026-12-20T01:00:50.704Z",
+      "command": "red",
+      "task": "T13",
+      "red": {
+        "id": "responsive-photos",
+        "argv": [
+          "node",
+          "scripts/check.mjs",
+          "responsive-photos"
+        ],
+        "exit": 1,
+        "match": "ASSERT responsive-photos",
+        "outputDigest": "0fcd1a567156a87689bef7a6eff71be397983b0b59b07165000d4dd226182933",
+        "fingerprint": "7b342cf7a1aef7373acc014672196763381f2a7b122aa47dd0cbc43c046782c9",
+        "expected": "All engines select SVG instead of responsive WebP on phone and desktop and on the compact no-script detail. The portrait is 720 by 360 landscape. WebKit loses the failed image reservation.",
+        "tests": "d3d9f79dc10b2be90c717118cb2615a9a92e52e3c8b36996be136ba39b2c82ac"
+      }
+    },
+    {
+      "at": "2026-12-20T01:05:12.281Z",
+      "command": "green",
+      "task": "T13",
+      "green": {
+        "id": "responsive-photos",
+        "argv": [
+          "node",
+          "scripts/check.mjs",
+          "responsive-photos"
+        ],
+        "exit": 0,
+        "match": "PASS responsive-photos",
+        "outputDigest": "463520438d7fa8a78981d85e2376cb98e6414a8cdda1ccab6707f2c219099f2c",
+        "fingerprint": "9752ee3f83e6dc12c62096ddac84a250a9a2c7b0ebbaea3d918b8c570308b639"
+      }
+    },
+    {
+      "at": "2026-12-20T01:07:37.864Z",
+      "command": "note",
+      "note": "T13 probe. All 41 Chapter 12 images total 478966 bytes compact WebP or 483746 as JPEG. Verify cold loads again in T16. At 66 sample viewport and page combinations the chosen image met the displayed width. Iris identified missing source sets are not checked by checkLinks. Reproduced with river-360.webp omitted on a disposable copy. T15 and T16 must cover every responsive candidate, including unselected sizes, in staging and output verification. Current sample assets exist."
+    },
+    {
+      "at": "2026-12-20T01:07:56.257Z",
+      "command": "review",
+      "task": "T13",
+      "report": {
+        "reviewer": "tess",
+        "session": "/root/tess13",
+        "verdict": "PASS",
+        "fingerprint": "9752ee3f83e6dc12c62096ddac84a250a9a2c7b0ebbaea3d918b8c570308b639",
+        "observation": "Independently inspected T13 changes and the running synthetic preview. Alex reported 15/15 focused checks. Sample pages use SVG fallback, so I also exercised PNG conversion directly. Real JPEG links and edition verification remain for T15–T16. Preview closed.",
+        "evidence": {
+          "AC4": "All 33 rendered picture paths resolved locally. No external or PDF requests. Three synthetic PNG conversions stripped metadata and rejected incorrect dimensions.",
+          "AC6": "Chromium selected 360px WebP on phone and 540px cover or 720px panorama on desktop. Disabling WebP selected SVG. Synthetic PNGs retained WebP alpha and pale JPEG edges. Delaying then aborting all eight Chapter 12 pictures preserved dimensions, alternatives, caption and Next navigation.",
+          "AC8": "Inspected long caption, mask edges and 240×360 portrait at 320 and 1440px. Chromium, Firefox and WebKit retained Chapter 12 without horizontal overflow through 390→844→320→1440→390 resizing in both script modes.",
+          "AC9": "24 independent cold cover and Chapter 12 checks across three engines, two widths and both script modes passed checkLinks. Maximum 149267 bytes and zero script bytes. With scripts disabled all engines loaded compact chapter images and navigated to Chapter 13."
+        }
+      }
+    },
+    {
+      "at": "2026-12-20T01:08:51.069Z",
+      "command": "review",
+      "task": "T13",
+      "report": {
+        "reviewer": "iris",
+        "session": "/root/iris13",
+        "verdict": "PASS",
+        "fingerprint": "9752ee3f83e6dc12c62096ddac84a250a9a2c7b0ebbaea3d918b8c570308b639",
+        "observation": "T13 sample and synthetic image paths passed. All 33 referenced images exist. Hiding landing-540.webp in memory showed that scripts/check-links.mjs overlooks missing srcset-only files. Check every candidate during T15–T16 before promotion. Real edition verification remains separate. Preview closed.",
+        "evidence": {
+          "AC4": "PASS. All browser requests stayed on loopback. Eleven synthetic PNGs produced WebP and JPEG variants without EXIF, XMP or ICC data. Mismatched dimensions and truncated inputs failed.",
+          "AC6": "PASS. Outputs preserved proportions and WebP transparency without enlarging originals. Chromium, Firefox and WebKit selected the 240×360 SVG portrait when WebP was unsupported. At 320px a delayed then failed image retained its 139.2px height, alt, caption and adjacent prose.",
+          "AC8": "PASS. Inspected panorama edges, portrait and long caption visually. Resizing from 320px to landscape and back retained Chapter 12 without horizontal overflow in all engines. Keyboard activation reached Chapter 13 after image failure.",
+          "AC9": "PASS. Across 24 cold cover and Chapter 12 loads at 390×844 and 1440×900 with scripting on and off, measured 124133–149267 bytes including headers, zero script bytes and no unrelated requests. Script-free next navigation and reload worked in every engine."
+        }
+      }
+    },
+    {
+      "at": "2026-12-20T01:08:55.969Z",
+      "command": "finish",
+      "task": "T13",
+      "fingerprint": "9752ee3f83e6dc12c62096ddac84a250a9a2c7b0ebbaea3d918b8c570308b639"
     }
   ],
   "lessons": [],
-  "budget": 5,
+  "budget": 4,
   "rounds": {
     "T4": 1,
     "T8": 1,

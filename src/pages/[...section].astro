@@ -1,5 +1,6 @@
 ---
 import Page from '../components/Page.astro'
+import Photo from '../components/Photo.astro'
 import { images, sections } from '../book'
 
 export function getStaticPaths() {
@@ -20,7 +21,7 @@ const blocks = [...section.blocks.slice(0, opening), title, ...section.blocks.sl
 ---
 <Page title={section.title}>
   <article id={section.id}>
-    {blocks.map((block) => {
+    {blocks.map((block, position) => {
       if (block.type === 'title') return <h1>{block.text}</h1>
       const { id } = block
       switch (block.type) {
@@ -42,7 +43,7 @@ const blocks = [...section.blocks.slice(0, opening), title, ...section.blocks.sl
         case 'figure': {
           const image = images.get(block.image)!
           return <figure id={id}>
-            <img src={image.src} alt={image.alt} width="720" height="360" loading="lazy" />
+            <Photo image={image} opening={position < opening} />
             {block.caption && <figcaption>{block.caption}</figcaption>}
           </figure>
         }

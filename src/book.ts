@@ -1,8 +1,9 @@
-import { lstatSync, realpathSync } from 'node:fs'
+import { lstatSync, readFileSync, realpathSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { isDeepStrictEqual } from 'node:util'
 import { z } from 'astro/zod'
 import { compareSections } from '../scripts/text-fidelity.mjs'
+import { preparePhoto } from '../scripts/photos.mjs'
 import source from './sample.json'
 
 const id = z.string().regex(/^[a-z][a-z0-9-]*$/)
@@ -68,7 +69,10 @@ export function validateBook(input: unknown, baseline?: unknown, imageBaseline?:
 }
 
 export const sample = validateBook(source)
-export const images = new Map(sample.images.map((image) => [image.id, image]))
+const prepared = await Promise.all(sample.images.map((image) =>
+  preparePhoto(image, readFileSync('public' + image.src))))
+export const sampleFiles = new Map(prepared.flatMap(({ files }) => [...files]))
+export const images = new Map(prepared.map(({ photo }) => [photo.id, photo]))
 export const frontispiece = images.get(sample.frontispiece)!
 export const sections = sample.sections.map((section) => ({
   ...section,
