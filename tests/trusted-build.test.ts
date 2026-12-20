@@ -73,18 +73,28 @@ async function checkoutFixture(parent: string) {
       ...(i === 1 ? [{ type: 'figure', id: 'opening', image: 'hill' }] : []),
       { type: 'heading', id: 'title-' + i, text: i === 1 ? 'Chapter One.' : title },
       ...(i === 0 ? [{ type: 'heading', id: 'second', text: 'About this walk' }] : []),
+      ...(i === 0 ? [{ type: 'figure', id: 'intro-avatar', image: 'home-avatar' }] : []),
       { type: 'paragraph', id: 'walk-' + i, runs: ['An invented gate at ', { em: 'sunset.' }] },
+      ...(i === 0 ? ['humble', 'history', 'insta', 'cover'].map((name) =>
+        ({ type: 'figure', id: 'intro-' + name, image: 'home-' + name })) : []),
       ...(i === 12 ? [{ type: 'figure', id: 'detail', image: 'hill', credit: 'An invented artist.' }] : []),
     ],
   }))
   const book = {
     frontispiece: 'home-upstream', sections,
-    images: ['home-upstream', 'hill'].map((id) => ({ id, width: 600, height: 400, alt: 'An invented hillside.' })),
+    images: [
+      { id: 'home-cover', width: 626, height: 626, alt: 'Pebbles.' },
+      { id: 'home-avatar', width: 690, height: 690, alt: 'A swimmer.' },
+      ...['home-upstream', 'home-humble', 'home-history', 'home-insta', 'hill']
+        .map((id) => ({ id, width: 600, height: 400, alt: 'An invented hillside.' })),
+    ],
   }
-  const png = await sharp({ create: { width: 600, height: 400, channels: 4, background: '#567846aa' } }).png().toBuffer()
   const files = [
     put(checkout, 'converted/book.json', JSON.stringify(book)),
-    ...book.images.map(({ id }) => put(checkout, 'image-masters/' + id + '.png', png)),
+    ...await Promise.all(book.images.map(async ({ id, width, height }) =>
+      put(checkout, 'image-masters/' + id + '.png', await sharp({
+        create: { width, height, channels: 4, background: '#567846aa' },
+      }).png().toBuffer()))),
     put(checkout, 'reconciliation.json', '{}'),
   ]
   const content = commit(checkout)
@@ -184,11 +194,20 @@ test('stages a fresh private proof and a separate reviewed edition after an inte
     expect(html('')).toContain('Private proof')
     expect(html('')).not.toMatch(/sample edition|invented text and pictures/i)
     expect(existsSync(join(site, 'sample'))).toBe(false)
-    expect(readdirSync(join(site, 'plates')).every((name) => /^(hill|home-upstream)-/.test(name))).toBe(true)
+    const cover = load(html(''))
+    expect(cover('img')).toHaveLength(1)
+    expect(cover('img').attr('alt')).toBe('Pebbles.')
+    expect(cover('picture source').attr('srcset')).toContain('/plates/home-cover-626.webp 626w')
+    expect(html('')).not.toContain('home-upstream')
+    expect(readdirSync(join(site, 'plates')).every((name) => /^(hill|home-cover|home-avatar)-/.test(name))).toBe(true)
     const first = load(html('chapter/1'))
     expect(first('article > figure + h1').text()).toBe('Chapter One.')
     expect(first('h1')).toHaveLength(1)
     const intro = load(html('introduction'))
+    expect(intro('img')).toHaveLength(1)
+    expect(intro('img').attr('alt')).toBe('A swimmer.')
+    expect(intro('picture source').attr('srcset')).toContain('/plates/home-avatar-690.webp 690w')
+    expect(intro('article > h2 + figure + p').text()).toBe('An invented gate at sunset.')
     expect(intro('article > h1').text()).toBe('Introduction')
     expect(intro('article > h2').text()).toBe('About this walk')
     const chapter = load(html('chapter/12'))
@@ -207,6 +226,8 @@ test('stages a fresh private proof and a separate reviewed edition after an inte
     const other = join(dir.path, 'reviewed')
     expect(run('book', { output: other, code, review: { ...request.review, code } })).toBe(0)
     expect(readFileSync(join(other, 'site/index.html'), 'utf8')).not.toMatch(/Private proof|Sample edition/i)
+    const { siteDigest } = await import('../scripts/rendered-edition.mjs')
+    expect(siteDigest(join(other, 'site'))).toMatch(/^[a-f0-9]{64}$/)
     expect(JSON.parse(readFileSync(join(other, 'stage.json'), 'utf8'))).toMatchObject({
       kind: 'book', code, content: request.content,
     })

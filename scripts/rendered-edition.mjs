@@ -13,7 +13,7 @@ function visibleMarkup($, root) {
   // Only the picture sizing declarations are supplied by the renderer.
   for (const node of root.add(root.parents()).add(root.find('*')).filter('[style]')) {
     same(node.name, 'picture')
-    same(/^--full:\d+px;--small:\d+px;aspect-ratio:\d+\/\d+;?$/.test($(node).attr('style').replace(/\s/g, '')), true)
+    same(/^--full:\d+px;--small:\d+px;--ratio:\d+\/\d+;aspect-ratio:var\(--ratio\);?$/.test($(node).attr('style').replace(/\s/g, '')), true)
   }
 }
 
@@ -152,7 +152,7 @@ export function compareSection($, section, images) {
 }
 
 const page = /^(?:404\.html|(?:(?:introduction|contents|chapter\/(?:[1-9]|1[0-8])|references|illustrations)\/)?index\.html)$/
-const asset = /^(?:_redirects|_astro\/[\w.-]+\.css|fonts\/[\w-]+\.(?:woff2|txt)|plates\/[a-z0-9-]+\.(?:jpg|webp))$/
+const asset = /^(?:_redirects|reader\.js|_astro\/[\w.-]+\.css|fonts\/[\w-]+\.(?:woff2|txt)|plates\/[a-z0-9-]+\.(?:jpg|webp))$/
 
 // The filesystem and Git checks use the same [relative path, SHA-256] pairs.
 export function inventoryDigest(files) {
@@ -176,8 +176,12 @@ export function siteDigest(root) {
       const file = join(root, name)
       if (lstatSync(file).nlink !== 1) refuse()
       const bytes = readFileSync(file)
-      if (bytes.includes('%PDF-') || (page.test(name) || /\.(txt|css)$/.test(name)) &&
-          /Sample edition|Invented text and pictures|<script\b|-----BEGIN [A-Z ]*PRIVATE KEY|\b(?:password|api[_-]?key|access[_-]?token)\s*[:=]/i.test(bytes.toString())) refuse()
+      if (bytes.includes('%PDF-')) refuse()
+      if (name === 'reader.js' && !bytes.equals(readFileSync(new URL('../public/reader.js', import.meta.url)))) refuse()
+      if (page.test(name) || /\.(txt|css|js)$/.test(name)) {
+        const text = bytes.toString().replace('<script src="/reader.js" defer></script>', '')
+        if (/Sample edition|Invented text and pictures|<script\b|-----BEGIN [A-Z ]*PRIVATE KEY|\b(?:password|api[_-]?key|access[_-]?token)\s*[:=]/i.test(text)) refuse()
+      }
       files.push([name, createHash('sha256').update(bytes).digest('hex')])
     }
   }

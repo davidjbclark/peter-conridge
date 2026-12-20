@@ -34,7 +34,7 @@ export const required = {
   },
   'static-edition': {
     'tests/static-edition.test.ts': [
-      'previews the exact 2205 reviewed files and eight legacy redirects by default',
+      'previews the paginated edition and eight legacy redirects by default',
       'accepts shared reviewed fonts and rejects extra or replaced pictures even after a revert',
     ],
   },
@@ -116,6 +116,12 @@ export const required = {
     ],
   },
   'book-layout': {
+    'tests/page-turns.spec.ts': browserProjects.flatMap((project) => [
+      `${project} / turns one page per sideways swipe and crosses section boundaries in both directions`,
+      `${project} / fits the cover, contents, pictures and end matter into the available height`,
+      `${project} / reaches every photograph and contents link without vertical scrolling`,
+      `${project} / groups horizontal trackpad momentum and keeps the reading position on rotation`,
+    ]),
     'tests/book-layout.spec.ts': browserProjects.flatMap((project) => [
       `${project} / rejects a different known picture as the sample frontispiece`,
       `${project} / places the full frontispiece and reading links at 1440px`,

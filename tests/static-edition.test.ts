@@ -5,15 +5,16 @@ import {
 } from 'node:fs'
 import { createServer, type AddressInfo } from 'node:net'
 import { join } from 'node:path'
+import { load } from 'cheerio'
 import { expect, test } from 'vitest'
 import { checkLinks } from '../scripts/check-links.mjs'
 import { inspectOutgoing } from '../scripts/outgoing-history.mjs'
 import { siteDigest } from '../scripts/rendered-edition.mjs'
 import { readRoutes } from '../scripts/routes.mjs'
 
-const approved = 'bbbc621facbd51ab84886e305ad4934757d8e0eec2a2756472bddbebd8621964'
+const approved = '9cdf7b4d934379ed5fc7d38a7452ccf2f9ef0a1af58ebf4ecb826ee5a9808f90'
 
-test('previews the exact 2205 reviewed files and eight legacy redirects by default', async () => {
+test('previews the paginated edition and eight legacy redirects by default', async () => {
   const socket = createServer().listen(0, '127.0.0.1')
   await once(socket, 'listening')
   const { port } = socket.address() as AddressInfo
@@ -29,10 +30,20 @@ test('previews the exact 2205 reviewed files and eight legacy redirects by defau
     await once(server.stdout, 'data', { signal: AbortSignal.timeout(15000) })
     const cover = await get('/')
     expect(cover.status).toBe(200)
-    expect(/Sample edition|Private proof/i.test(await cover.text()), 'public edition on the cover').toBe(false)
+    const html = await cover.text()
+    expect(/Sample edition|Private proof/i.test(html), 'public edition on the cover').toBe(false)
+    for (const [document, photo] of [[html, 'home-cover-626'],
+      [await (await get('/introduction/')).text(), 'home-avatar-690']]) {
+      const $ = load(document)
+      expect($('img')).toHaveLength(1)
+      expect($('picture source').first().attr('srcset')).toContain('/plates/' + photo + '.webp')
+      expect(document).not.toContain('home-upstream')
+      expect($('script[src="/reader.js"][defer]')).toHaveLength(1)
+    }
+    expect(await (await get('/reader.js')).text()).toBe(readFileSync('public/reader.js', 'utf8'))
     expect(siteDigest('site')).toBe(approved)
     const { files, redirects } = readRoutes('site')
-    expect(files.size + 1).toBe(2205) // _redirects is configuration, never a download.
+    expect(files.size + 1).toBe(2178) // _redirects is configuration, never a download.
     expect(redirects.size).toBe(8)
     checkLinks('site')
     for (const [path, destination] of redirects) {

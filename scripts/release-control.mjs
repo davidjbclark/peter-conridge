@@ -12,7 +12,7 @@ import { readEvidence } from './trusted-build.mjs'
 const sections = ['/introduction/', ...Array.from({ length: 18 }, (_, i) => `/chapter/${i + 1}/`),
   '/references/', '/illustrations/']
 const types = {
-  '.html': 'text/html', '.css': 'text/css', '.webp': 'image/webp',
+  '.html': 'text/html', '.css': 'text/css', '.webp': 'image/webp', '.js': 'text/javascript',
   '.jpg': 'image/jpeg', '.woff2': 'font/woff2', '.txt': 'text/plain',
 }
 

@@ -62,5 +62,16 @@ export function validateEdition(input) {
       throw new Error('Missing source heading')
     }
   }
-  return data
+  // The reviewed source still records the original homepage gallery. Apply
+  // the web edition's selection after verifying it, before generating plates.
+  const [intro] = data.sections
+  intro.blocks = intro.blocks.filter((block) => block.type !== 'figure' || block.image === 'home-avatar')
+  if (intro.blocks.filter((block) => block.type === 'figure').length !== 1) {
+    throw new Error('Expected one introduction portrait')
+  }
+  data.images = data.images.filter(({ id }) => !id.startsWith('home-') ||
+    id === 'home-avatar' || id === 'home-cover')
+  const edition = { ...data, frontispiece: 'home-cover' }
+  checkOrder(edition)
+  return edition
 }

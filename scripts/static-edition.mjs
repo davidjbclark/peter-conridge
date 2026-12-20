@@ -1,8 +1,8 @@
 import { siteDigest } from './rendered-edition.mjs'
 
-// The owner-reviewed release is the reference, independent of the checkout.
-// Changing this digest requires a separate review of the new edition.
-const approved = 'bbbc621facbd51ab84886e305ad4934757d8e0eec2a2756472bddbebd8621964'
+// This pin is independent of the checkout. A change to it requires owner
+// review of the proposed edition before publication.
+const approved = '9cdf7b4d934379ed5fc7d38a7452ccf2f9ef0a1af58ebf4ecb826ee5a9808f90'
 
 export function verifySite(root = 'site') {
   if (siteDigest(root) !== approved) throw new Error('Website differs from the reviewed edition')

@@ -88,7 +88,7 @@ function templates(work, code) {
   const source = tree(project, code)
   for (const [path, oid] of source) {
     if (/^src\/(components|pages)\/[^/]+\.astro$|^src\/styles\/[^/]+\.css$/.test(path) ||
-        /^public\/fonts\/[^/]+\.(woff2|txt)$/.test(path) || path === 'public/_redirects' ||
+        /^public\/fonts\/[^/]+\.(woff2|txt)$/.test(path) || path === 'public/_redirects' || path === 'public/reader.js' ||
         path === 'astro.config.mjs' || path === 'package.json') {
       put(work, path, git(project, ['cat-file', 'blob', oid]))
     }

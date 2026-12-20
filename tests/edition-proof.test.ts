@@ -167,6 +167,18 @@ test('issues a private receipt only for reviewed unchanged bytes and complete fr
     const { siteDigest, receipt } = await import(/* @vite-ignore */ proof)
     const digest = siteDigest(site)
     expect(digest).toMatch(/^[0-9a-f]{64}$/)
+    const index = join(site, 'index.html')
+    const html = readFileSync(index, 'utf8')
+    for (const script of ['<script>run()</script>', '<script src="/other.js"></script>',
+      '<script src="/reader.js" defer></script><script>run()</script>']) {
+      writeFileSync(index, html + script)
+      expect(() => siteDigest(site)).toThrow()
+    }
+    writeFileSync(index, html)
+    const reader = join(site, 'reader.js')
+    writeFileSync(reader, 'unreviewed()')
+    expect(() => siteDigest(site)).toThrow()
+    unlinkSync(reader)
     const identity = { code: 'a'.repeat(40), content: 'b'.repeat(40), digest }
     const target = { ...identity, kind: 'book', run: 'fresh-attempt' }
     const cases = ['reading', 'accessibility', 'zoom', 'layout', 'photos', 'rights']

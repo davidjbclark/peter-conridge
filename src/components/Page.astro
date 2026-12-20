@@ -16,6 +16,7 @@ const book = 'The Meeting of the Waters'
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     {edition.label && <meta name="robots" content="noindex,nofollow" />}
     <title>{[title, book, 'Peter Conridge', edition.label].filter(Boolean).join(' · ')}</title>
+    <script is:inline src="/reader.js" defer></script>
   </head>
   <body>
     <div class:list={['page', { spread: !title }]}>
@@ -38,6 +39,14 @@ const book = 'The Meeting of the Waters'
       <main id="Reading" tabindex="-1">
         <slot />
       </main>
+      <slot name="neighbours" />
+      {title && (
+        <nav class="turns" aria-label="Page navigation" hidden>
+          <button type="button" aria-label="Previous page">‹ <span>Previous</span></button>
+          <output aria-label="Page in section"></output>
+          <button type="button" aria-label="Next page"><span>Next</span> ›</button>
+        </nav>
+      )}
       <footer>
         Free to read here for personal use. The respective rights holders reserve all other rights,
         including commercial use and redistribution, except where permitted by law.
