@@ -43,6 +43,24 @@ test('holds pushes, renames and merges until all deployment triggers are account
       { integrations: [{ name: 'Travis CI', state: 'active' }] },
     ]) expect(() => verifyDeployment({ ...current, ...patch })).toThrow()
   }
+
+  const publish = {
+    workflow: '.github/workflows/book-checks.yml', job: 'publish', event: 'push',
+    repository, ref: 'refs/heads/main', protected: true, needs: 'gate', environment: 'production',
+    worker: 'peter-conridge-reader', directory: 'site',
+  }
+  const release = { ...safe, defaultBranch: 'main', deploymentWorkflows: [publish] }
+  expect(() => verifyDeployment(release)).not.toThrow()
+  expect(() => verifyDeployment({ ...release, operation: 'merge' })).not.toThrow()
+  expect(() => verifyDeployment({ ...release, defaultBranch: 'master' })).toThrow()
+  for (const patch of [
+    { workflow: '.github/workflows/other.yml' }, { job: 'preview' }, { event: 'pull_request' },
+    { repository: 'another/reader' }, { ref: 'refs/heads/topic' }, { protected: false }, { needs: '' },
+    { environment: 'preview' }, { worker: 'another' }, { directory: 'build/preview' }, { extra: true },
+  ]) expect(() => verifyDeployment({ ...release, deploymentWorkflows: [{ ...publish, ...patch }] })).toThrow()
+  for (const deploymentWorkflows of [[publish, publish], [publish, 'unknown'], [publish.workflow]]) {
+    expect(() => verifyDeployment({ ...release, deploymentWorkflows })).toThrow()
+  }
 })
 
 test('preserves the default tip, admin access and every open PR through the rename', async () => {

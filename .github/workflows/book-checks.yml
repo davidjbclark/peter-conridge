@@ -1,4 +1,4 @@
-name: Verify sample edition
+name: Verify and publish the book
 
 on:
   pull_request:
@@ -78,3 +78,29 @@ jobs:
       - run: node scripts/book-checks.mjs
         env:
           BOOK_JOBS: ${{ toJSON(needs) }}
+
+  publish:
+    runs-on: ubuntu-24.04
+    needs: gate
+    if: >-
+      github.event_name == 'push' && github.repository == 'davidjbclark/peter-conridge' &&
+      github.ref == 'refs/heads/main' && github.ref_protected && needs.gate.result == 'success'
+    environment: production
+    concurrency:
+      group: cloudflare-production
+      cancel-in-progress: false
+      queue: max
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          package-manager-cache: false
+      - run: npm ci --prefix deploy --ignore-scripts
+      - run: node scripts/cloudflare-publish.mjs
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}

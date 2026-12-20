@@ -10,6 +10,12 @@ export function revision(value) {
   return typeof value === 'string' && /^[0-9a-f]{40}$/.test(value) && !/^0+$/.test(value)
 }
 
+const publisher = {
+  workflow: '.github/workflows/book-checks.yml', job: 'publish', event: 'push',
+  repository, ref: 'refs/heads/main', protected: true, needs: 'gate', environment: 'production',
+  worker: 'peter-conridge-reader', directory: 'site',
+}
+
 export function verifyDeployment(state) {
   const { operation, topic, defaultBranch, hooks, inspected, integrations } = state
   requireEvidence(state.repository === repository && isTopic(topic) && revision(state.head) &&
@@ -20,7 +26,9 @@ export function verifyDeployment(state) {
     .every((scope) => inspected.includes(scope)), 'Incomplete trigger coverage')
   requireEvidence(Array.isArray(hooks) && hooks.every((hook) => hook.active === false) &&
     state.pages === false && Array.isArray(state.deploymentWorkflows) &&
-    !state.deploymentWorkflows.length, 'Potential deployment trigger')
+    (!state.deploymentWorkflows.length ||
+      defaultBranch === 'main' && isDeepStrictEqual(state.deploymentWorkflows, [publisher])),
+  'Potential deployment trigger')
   requireEvidence(state.integrationsComplete === true && Array.isArray(integrations) &&
     integrations.every(({ name, state }) => typeof name === 'string' && name.trim() &&
       ['inactive', 'disconnected', 'confirmed-inactive'].includes(state)) &&

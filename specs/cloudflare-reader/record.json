@@ -1,6 +1,6 @@
 {
   "id": "cloudflare-reader",
-  "stage": "planning",
+  "stage": "convergence",
   "approvals": {
     "requirements": {
       "at": "2026-12-20T16:39:49.494Z",
@@ -121,6 +121,95 @@
             "match": "PASS sample-verification",
             "outputDigest": "9ec08dd5a79e7e8fa03c3a3f1e75ada5dd8a74ee8eb99bb5afcf35c76e59b705",
             "fingerprint": "0bba219b7b104b5ca8947aeb6df1517cdb54b75bacf3a6d1ff54f0fda4f15ef7"
+          }
+        ]
+      }
+    },
+    {
+      "task": "T2",
+      "batch": true,
+      "baseline": "bd1df32e241f0d176b4490d145db6d8da423c84d08e465cdcb7903ff83143998",
+      "beforeRed": "be691fbd7a660e74015320055cdbd2a6942859a314ac30faac8490bebb53b9d7",
+      "revision": "c992613d140b8080fc1b423c021e12a702f624ba",
+      "checks": "7365132e6644202058c74f335989c05290a8d56bf8a8d2472edce79b0dc1c3b5",
+      "lessons": [],
+      "reviews": {
+        "iris": {
+          "fingerprint": "1a5be0d65423c7ee9f3785d829c0e321d27611bcfa66cdf8c2dee0d38e71e1f7",
+          "reviewer": "iris",
+          "session": "/root/iris_ci2",
+          "verdict": "PASS",
+          "observation": "The revised production queue preserves waiting releases. Both simulated completion orders allowed only the current main revision to reach upload. Hosted execution and live deployment were outside this local review.",
+          "evidence": {
+            "AC3": "PASS. Traced read-only checks, the static reader browser journey and the gate. The gate accepted a complete report and rejected 12 individual omissions, failures, skips or duplicates across Chromium, Firefox and WebKit. Deployment credentials are scoped to the production publishing step.",
+            "AC4": "PASS. Confirmed queue max with cancellation disabled, the pinned Worker and site digest, and that installed Wrangler skips custom domain updates when routes are omitted. Mocked publication refused forks, PRs, other branches, unprotected refs, unavailable main and stale queued revisions. Both queue orders produced one current upload and 24 HTTPS checks. Upload interruption stopped before probes. A persistently incorrect 404 failed after three reads, while a transient failure recovered without another upload. The README describes version checks and restoration. No external calls or deployment made."
+          }
+        },
+        "tess": {
+          "fingerprint": "1a5be0d65423c7ee9f3785d829c0e321d27611bcfa66cdf8c2dee0d38e71e1f7",
+          "reviewer": "tess",
+          "session": "/root/tess_ci2",
+          "verdict": "PASS",
+          "observation": "Local implementation passed independent review. No external requests or actual deployment. Alex supplied the Wrangler dry run, live comparison and focused suite results. The workflow accepts matching bytes served as text/plain, so media type verification still depends on the separate HTTPS comparison.",
+          "evidence": {
+            "AC3": "Independently followed /books/ to contents, Chapter 12 and Chapter 13 at 320px without scripts in Chromium, Firefox and WebKit. All showed 21 contents links, 41 decoded and labelled pictures, no overflow, keyboard focus on main after skipping, and a real 404. The gate rejected each engine's omitted or skipped reader result in six separate probes. Deployment credentials appear only in the protected production step.",
+            "AC4": "Read the pinned Worker configuration, locked dependencies, main-only serialized workflow, checkout verification and restoration instructions. Independently recomputed the approved edition digest. A stale main caused zero simulated uploads and zero live reads. A successful rehearsal made one simulated upload and 24 HTTPS checks. Changed cover bytes, changed photo bytes, 302 redirects and a false 200 for the missing chapter each failed without repeating upload. Actual production execution remains unverified."
+          }
+        }
+      },
+      "red": {
+        "id": "cloudflare-publish",
+        "argv": [
+          "node",
+          "scripts/check.mjs",
+          "cloudflare-publish"
+        ],
+        "exit": 1,
+        "match": "ASSERT cloudflare-publish",
+        "outputDigest": "0394a9720c8cc24e8dc47a1203a0ce807d7e777e4af299e96073e44d77e62bf0",
+        "fingerprint": "bd5a88127e94b07dab04063ffb3ad0f9d3ea18b03dce9efe00cda31144f4e1ef",
+        "expected": "Expected the production group to preserve multiple pending releases. The exact workflow assertion sees no queue setting, so only one pending release survives.",
+        "tests": "60797ed59b88ebdb0d1f1fe617cc61053af932ac3cfc7972eabaed27c4d33dec"
+      },
+      "green": {
+        "id": "cloudflare-publish",
+        "argv": [
+          "node",
+          "scripts/check.mjs",
+          "cloudflare-publish"
+        ],
+        "exit": 0,
+        "match": "PASS cloudflare-publish",
+        "outputDigest": "86e759e4e6d71adf8e33a06e0d278469e06f6aa9f50d36c9fa9e6c41df8d201e",
+        "fingerprint": "1a5be0d65423c7ee9f3785d829c0e321d27611bcfa66cdf8c2dee0d38e71e1f7"
+      },
+      "verified": {
+        "fingerprint": "1a5be0d65423c7ee9f3785d829c0e321d27611bcfa66cdf8c2dee0d38e71e1f7",
+        "results": [
+          {
+            "id": "private-sources",
+            "argv": [
+              "node",
+              "--input-type=module",
+              "-e",
+              "import { git } from './.lemmings/engine/files.mjs'; const paths = git('ls-files', '--cached', '--others', '--exclude-standard', '-z').split('\\0'); if (paths.some(p => /\\.(pdf|docx)$|^book-private\\//i.test(p))) { console.error('Private book source in Git'); process.exit(1) } console.log('Book source check passed')"
+            ],
+            "exit": 0,
+            "match": "Book source check passed",
+            "outputDigest": "421daef1160b0ddee94b47ef31a40a5131cf80477c2803afb021e0efebe3d994",
+            "fingerprint": "1a5be0d65423c7ee9f3785d829c0e321d27611bcfa66cdf8c2dee0d38e71e1f7"
+          },
+          {
+            "id": "sample-verification",
+            "argv": [
+              "node",
+              "scripts/check.mjs",
+              "all"
+            ],
+            "exit": 0,
+            "match": "PASS sample-verification",
+            "outputDigest": "fcfe36dbec539af6a143cea0d487688b69f41aced1f5e9376a719589e4bd7d3f",
+            "fingerprint": "1a5be0d65423c7ee9f3785d829c0e321d27611bcfa66cdf8c2dee0d38e71e1f7"
           }
         ]
       }
@@ -363,12 +452,188 @@
       "command": "finish",
       "task": "T1",
       "fingerprint": "0bba219b7b104b5ca8947aeb6df1517cdb54b75bacf3a6d1ff54f0fda4f15ef7"
+    },
+    {
+      "at": "2026-12-20T17:06:29.361Z",
+      "command": "start",
+      "task": "T2",
+      "batch": true,
+      "lessons": []
+    },
+    {
+      "at": "2026-12-20T17:10:09.576Z",
+      "command": "red",
+      "task": "T2",
+      "red": {
+        "id": "cloudflare-publish",
+        "argv": [
+          "node",
+          "scripts/check.mjs",
+          "cloudflare-publish"
+        ],
+        "exit": 1,
+        "match": "ASSERT cloudflare-publish",
+        "outputDigest": "a9f2db7f71dacf419b6f14e27d05b1055b78c9d51eba89a53b87506dc4a24f85",
+        "fingerprint": "3ca4ab7a1ac6113ab43d637a29006d47df9f0fc781d9d6e4b056078f7a38f00a",
+        "expected": "All three real-reader cases passed but the gate omitted them. No intended publish job, no Worker configuration and preflight currently rejects the one permitted main job.",
+        "tests": "0b23c1b0f160dea74a28f46d44c7be9edfcb63ef2efebfcd26f31a0992c58c56"
+      }
+    },
+    {
+      "at": "2026-12-20T17:13:38.183Z",
+      "command": "green",
+      "task": "T2",
+      "green": {
+        "id": "cloudflare-publish",
+        "argv": [
+          "node",
+          "scripts/check.mjs",
+          "cloudflare-publish"
+        ],
+        "exit": 0,
+        "match": "PASS cloudflare-publish",
+        "outputDigest": "86e759e4e6d71adf8e33a06e0d278469e06f6aa9f50d36c9fa9e6c41df8d201e",
+        "fingerprint": "bd1df32e241f0d176b4490d145db6d8da423c84d08e465cdcb7903ff83143998"
+      }
+    },
+    {
+      "at": "2026-12-20T17:16:08.445Z",
+      "command": "review",
+      "task": "T2",
+      "report": {
+        "fingerprint": "bd1df32e241f0d176b4490d145db6d8da423c84d08e465cdcb7903ff83143998",
+        "reviewer": "iris",
+        "session": "/root/iris_ci",
+        "verdict": "FAIL",
+        "observation": "Test three overlapping releases with checks finishing out of order. A stale revision can displace the current one before the publisher can check main.",
+        "evidence": {
+          "AC3": "PASS. Traced the read-only checks and real-reader browser test. The gate accepted 140 complete results and rejected all nine combinations of missing, failed or skipped reader results across the three engines. Hosted execution remains unobserved.",
+          "AC4": "FAIL. At .github/workflows/book-checks.yml lines 89–91, A can be publishing when current main C queues and older B finishes checks late. GitHub's default single pending slot lets B replace C. B then refuses as stale, leaving C unpublished. Set queue to max and assert it in tests/book-checks.test.ts line 57. Local simulations confirmed zero uploads for stale, noncommit and unavailable main, one upload on failure and bounded live retries. No external calls or deployments made."
+        }
+      }
+    },
+    {
+      "at": "2026-12-20T17:16:14.379Z",
+      "command": "retry",
+      "previous": {
+        "task": "T2",
+        "baseline": "0bba219b7b104b5ca8947aeb6df1517cdb54b75bacf3a6d1ff54f0fda4f15ef7",
+        "beforeRed": "b35cdc273dd9ef3ed2261c5c4dc10d0533842979ef0c64eb69ff9307adc54551",
+        "checks": "7365132e6644202058c74f335989c05290a8d56bf8a8d2472edce79b0dc1c3b5",
+        "revision": "c992613d140b8080fc1b423c021e12a702f624ba",
+        "batch": true,
+        "preflight": "T2. Book checks currently exercise sample browsers only and omit Cloudflare publication. A new test must expose a missing real-browser result, stale revision and untrusted deployment. Cloudflare production uses a main-only environment and an individual Worker token.",
+        "lessons": [],
+        "reviews": {},
+        "red": {
+          "id": "cloudflare-publish",
+          "argv": [
+            "node",
+            "scripts/check.mjs",
+            "cloudflare-publish"
+          ],
+          "exit": 1,
+          "match": "ASSERT cloudflare-publish",
+          "outputDigest": "a9f2db7f71dacf419b6f14e27d05b1055b78c9d51eba89a53b87506dc4a24f85",
+          "fingerprint": "3ca4ab7a1ac6113ab43d637a29006d47df9f0fc781d9d6e4b056078f7a38f00a",
+          "expected": "All three real-reader cases passed but the gate omitted them. No intended publish job, no Worker configuration and preflight currently rejects the one permitted main job.",
+          "tests": "0b23c1b0f160dea74a28f46d44c7be9edfcb63ef2efebfcd26f31a0992c58c56"
+        },
+        "green": {
+          "id": "cloudflare-publish",
+          "argv": [
+            "node",
+            "scripts/check.mjs",
+            "cloudflare-publish"
+          ],
+          "exit": 0,
+          "match": "PASS cloudflare-publish",
+          "outputDigest": "86e759e4e6d71adf8e33a06e0d278469e06f6aa9f50d36c9fa9e6c41df8d201e",
+          "fingerprint": "bd1df32e241f0d176b4490d145db6d8da423c84d08e465cdcb7903ff83143998"
+        }
+      },
+      "reason": "Blocked AC4. Reproduced with release A active, current C waiting, then old B finishing. A single pending slot drops C and B refuses. Assert the documented multi-entry queue."
+    },
+    {
+      "at": "2026-12-20T17:16:41.037Z",
+      "command": "red",
+      "task": "T2",
+      "red": {
+        "id": "cloudflare-publish",
+        "argv": [
+          "node",
+          "scripts/check.mjs",
+          "cloudflare-publish"
+        ],
+        "exit": 1,
+        "match": "ASSERT cloudflare-publish",
+        "outputDigest": "0394a9720c8cc24e8dc47a1203a0ce807d7e777e4af299e96073e44d77e62bf0",
+        "fingerprint": "bd5a88127e94b07dab04063ffb3ad0f9d3ea18b03dce9efe00cda31144f4e1ef",
+        "expected": "Expected the production group to preserve multiple pending releases. The exact workflow assertion sees no queue setting, so only one pending release survives.",
+        "tests": "60797ed59b88ebdb0d1f1fe617cc61053af932ac3cfc7972eabaed27c4d33dec"
+      }
+    },
+    {
+      "at": "2026-12-20T17:17:09.066Z",
+      "command": "green",
+      "task": "T2",
+      "green": {
+        "id": "cloudflare-publish",
+        "argv": [
+          "node",
+          "scripts/check.mjs",
+          "cloudflare-publish"
+        ],
+        "exit": 0,
+        "match": "PASS cloudflare-publish",
+        "outputDigest": "86e759e4e6d71adf8e33a06e0d278469e06f6aa9f50d36c9fa9e6c41df8d201e",
+        "fingerprint": "1a5be0d65423c7ee9f3785d829c0e321d27611bcfa66cdf8c2dee0d38e71e1f7"
+      }
+    },
+    {
+      "at": "2026-12-20T17:19:11.790Z",
+      "command": "review",
+      "task": "T2",
+      "report": {
+        "fingerprint": "1a5be0d65423c7ee9f3785d829c0e321d27611bcfa66cdf8c2dee0d38e71e1f7",
+        "reviewer": "iris",
+        "session": "/root/iris_ci2",
+        "verdict": "PASS",
+        "observation": "The revised production queue preserves waiting releases. Both simulated completion orders allowed only the current main revision to reach upload. Hosted execution and live deployment were outside this local review.",
+        "evidence": {
+          "AC3": "PASS. Traced read-only checks, the static reader browser journey and the gate. The gate accepted a complete report and rejected 12 individual omissions, failures, skips or duplicates across Chromium, Firefox and WebKit. Deployment credentials are scoped to the production publishing step.",
+          "AC4": "PASS. Confirmed queue max with cancellation disabled, the pinned Worker and site digest, and that installed Wrangler skips custom domain updates when routes are omitted. Mocked publication refused forks, PRs, other branches, unprotected refs, unavailable main and stale queued revisions. Both queue orders produced one current upload and 24 HTTPS checks. Upload interruption stopped before probes. A persistently incorrect 404 failed after three reads, while a transient failure recovered without another upload. The README describes version checks and restoration. No external calls or deployment made."
+        }
+      }
+    },
+    {
+      "at": "2026-12-20T17:19:49.140Z",
+      "command": "review",
+      "task": "T2",
+      "report": {
+        "fingerprint": "1a5be0d65423c7ee9f3785d829c0e321d27611bcfa66cdf8c2dee0d38e71e1f7",
+        "reviewer": "tess",
+        "session": "/root/tess_ci2",
+        "verdict": "PASS",
+        "observation": "Local implementation passed independent review. No external requests or actual deployment. Alex supplied the Wrangler dry run, live comparison and focused suite results. The workflow accepts matching bytes served as text/plain, so media type verification still depends on the separate HTTPS comparison.",
+        "evidence": {
+          "AC3": "Independently followed /books/ to contents, Chapter 12 and Chapter 13 at 320px without scripts in Chromium, Firefox and WebKit. All showed 21 contents links, 41 decoded and labelled pictures, no overflow, keyboard focus on main after skipping, and a real 404. The gate rejected each engine's omitted or skipped reader result in six separate probes. Deployment credentials appear only in the protected production step.",
+          "AC4": "Read the pinned Worker configuration, locked dependencies, main-only serialized workflow, checkout verification and restoration instructions. Independently recomputed the approved edition digest. A stale main caused zero simulated uploads and zero live reads. A successful rehearsal made one simulated upload and 24 HTTPS checks. Changed cover bytes, changed photo bytes, 302 redirects and a false 200 for the missing chapter each failed without repeating upload. Actual production execution remains unverified."
+        }
+      }
+    },
+    {
+      "at": "2026-12-20T17:19:55.805Z",
+      "command": "finish",
+      "task": "T2",
+      "fingerprint": "1a5be0d65423c7ee9f3785d829c0e321d27611bcfa66cdf8c2dee0d38e71e1f7"
     }
   ],
   "lessons": [],
-  "budget": 1,
+  "budget": 0,
   "rounds": {
-    "T1": 1
+    "T1": 1,
+    "T2": 1
   },
   "contract": "cf47b03ee198b35eabf74739ab8661a8836f78268635aedb9aa186a7ceff7030",
   "active": null

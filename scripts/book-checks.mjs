@@ -23,6 +23,15 @@ const coldViews = ['/', '/chapter/12/'].flatMap((path) =>
   ['390x844', '1440x900'].flatMap((size) =>
     ['on', 'off'].map((mode) => `measures ${path} at ${size} with scripts ${mode}`)))
 export const required = {
+  'cloudflare-publish': {
+    'tests/cloudflare-publish.test.ts': [
+      'pins the existing Worker and only the reviewed static directory',
+      'checks current protected main just before uploading and refuses a stale queued revision',
+      'verifies both live names, web bytes, redirects and real missing pages after upload',
+    ],
+    'tests/static-reader.spec.ts': browserProjects.map(engine =>
+      engine + ' / reads the published edition and its photographs without scripts'),
+  },
   'static-edition': {
     'tests/static-edition.test.ts': [
       'previews the exact 2205 reviewed files and eight legacy redirects by default',
@@ -55,6 +64,7 @@ export const required = {
   },
   'book-checks': {
     'tests/book-checks.test.ts': [
+      'rejects an omitted real-reader Firefox result even when all sample checks pass',
       'runs read-only sample jobs on every default-branch PR and push and always gates them',
       'requires all suites, all three engines and every reading, mobile, accessibility and budget case',
       'rejects missing, cancelled, skipped, failed, duplicated, malformed or stale job evidence',
@@ -200,7 +210,7 @@ export function verifyJobs(needs, run) {
 if (import.meta.main) {
   try {
     verifyJobs(JSON.parse(process.env.BOOK_JOBS), currentRun())
-    console.log('All required sample checks passed on the tested revision.')
+    console.log('All required book checks passed on the tested revision.')
   } catch {
     console.error('Book checks failed. Review all three job results and rerun the full workflow.')
     process.exitCode = 1
