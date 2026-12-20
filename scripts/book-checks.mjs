@@ -15,6 +15,7 @@ const accessibility = [
   'keeps the Chapter 12 heading in view after skipping at 320px with 200% type',
   'exposes named landmarks, readable contrast and selectable prose',
   'keeps controls and text unclipped from 320px through desktop and enlarged type',
+  'keeps three-digit reference and illustration numbers on the page at 320px with 200% type',
   'rotates the same chapter without reload and wraps its long caption',
   'reflows the book at 200% zoom',
 ]

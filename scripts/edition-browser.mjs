@@ -71,6 +71,31 @@ async function layout(page) {
           Math.abs(box.height - box.width * Number(node.getAttribute('height')) / Number(node.getAttribute('width'))) > 1 ||
           getComputedStyle(node).objectFit !== 'contain')) return 'picture dimensions or alternative'
     }
+    // List-item boxes exclude outside markers. Measure the printed number
+    // with each list's actual start and the browser's marker typography.
+    for (const list of document.querySelectorAll('article ol')) {
+      const probes = Array.from(list.children, (item, index) => {
+        const style = getComputedStyle(item, '::marker')
+        const probe = document.createElement('span')
+        probe.style.cssText = 'position:absolute;visibility:hidden;white-space:pre'
+        probe.style.fontSize = style.fontSize
+        probe.style.fontFamily = style.fontFamily
+        probe.style.fontVariantNumeric = style.fontVariantNumeric
+        probe.textContent = (list.start + index) + '. '
+        return probe
+      })
+      probes.forEach((probe, index) => list.children[index].append(probe))
+      const clipped = probes.some((probe) => {
+        const item = probe.parentElement
+        const style = getComputedStyle(item)
+        const size = probe.getBoundingClientRect().width
+        const left = item.getBoundingClientRect().left - (style.listStylePosition === 'outside' ? size : 0)
+        return style.display !== 'list-item' || style.listStyleType !== 'decimal' ||
+          !size || left < 0 || left + size > width
+      })
+      probes.forEach((probe) => probe.remove())
+      if (clipped) return 'list numbering'
+    }
     const footer = document.querySelector('footer')
     if (!footer?.checkVisibility({ checkOpacity: true, checkVisibilityCSS: true }) ||
         !footer.innerText.includes('except where permitted by law')) return 'reading notice'
@@ -175,6 +200,11 @@ async function appearance(page) {
   }), 'contrast')
   await page.locator('article > p').first().dblclick()
   check(await page.evaluate(() => Boolean(window.getSelection()?.toString().trim())), 'selectable text')
+  for (const path of ['/references/', '/illustrations/']) {
+    await open(page, path)
+    await page.evaluate(() => { document.documentElement.style.fontSize = '200%' })
+    await layout(page)
+  }
 }
 
 async function fallback(page) {

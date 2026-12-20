@@ -134,6 +134,41 @@ test('keeps controls and text unclipped from 320px through desktop and enlarged 
   }
 })
 
+test('keeps three-digit reference and illustration numbers on the page at 320px with 200% type', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 568 })
+  for (const path of ['/references/', '/illustrations/']) {
+    await page.goto(path)
+    const list = page.locator('article ol').last()
+    await list.evaluate((element: HTMLOListElement) => {
+      document.documentElement.style.fontSize = '200%'
+      element.start = 123
+    })
+    await checkLayout(page)
+    // Outside markers can fall off the left edge without increasing scrollWidth.
+    const marker = await list.evaluate((element: HTMLOListElement) => {
+      const item = element.querySelector('li')!
+      const style = getComputedStyle(item)
+      const number = getComputedStyle(item, '::marker')
+      const probe = document.createElement('span')
+      probe.style.cssText = 'position:absolute;visibility:hidden;white-space:pre'
+      probe.style.fontSize = number.fontSize
+      probe.style.fontFamily = number.fontFamily
+      probe.style.fontVariantNumeric = number.fontVariantNumeric
+      probe.textContent = element.start + '. '
+      item.append(probe)
+      const width = probe.getBoundingClientRect().width
+      probe.remove()
+      const box = item.getBoundingClientRect()
+      const left = style.listStylePosition === 'outside' ? box.left - width : box.left
+      return { display: style.display, type: style.listStyleType, left, right: left + width }
+    })
+    expect(marker.display).toBe('list-item')
+    expect(marker.type).toBe('decimal')
+    expect.soft(marker.left).toBeGreaterThanOrEqual(0)
+    expect.soft(marker.right).toBeLessThanOrEqual(page.viewportSize()!.width)
+  }
+})
+
 test.describe('touch', () => {
   test.use({ hasTouch: true, viewport: phone })
 

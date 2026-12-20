@@ -315,99 +315,6 @@
       }
     },
     {
-      "task": "T4",
-      "batch": true,
-      "baseline": "72c993fed82f89f2c0d16069074cb6c23f7bf384df5633f293823562cdc44a2f",
-      "beforeRed": "e2e4323de79d071d4e306b609d0159ff59fcc7fd4c72beeed551140bfd2f3d46",
-      "revision": "ab2d64eaf6da0e843b7f24fb19e4585be5647ec3",
-      "checks": "2dd6c86849f11569b98551c9777cb99c2cbfc251a4531f291f677230e5f7ded9",
-      "lessons": [],
-      "reviews": {
-        "tess": {
-          "fingerprint": "b66711d784c9414eef191083aafe8668748957bc3c3972c5708aceb47ef8d484",
-          "reviewer": "tess",
-          "session": "/root/tess_t4b",
-          "verdict": "PASS",
-          "observation": "Reserving space for the skip link prevents the heading from shifting when focus moves to main. I verified the repair in the running sample with scripts disabled. Device and zoom checks were emulated.",
-          "evidence": {
-            "AC1": "The verifier requires seven named cases per browser and rejects skips. Alex reported 21 passes with zero skips.",
-            "AC6": "I inspected portrait and landscape screenshots. The caption wrapped to five and three lines respectively. Previous still worked after blocking images and reloading.",
-            "AC7": "Chromium, Firefox and WebKit retained Chapter 12 on reload and Back from Chapter 13. Keyboard navigation recovered from a missing route to Contents in Chromium.",
-            "AC8": "At 320×568, Firefox Tab then Enter left the heading fully visible at 18px and 36px from the top with normal and doubled type. All engines showed 3px focus, retained the article through rotation and avoided horizontal overflow. Chromium text remained selectable at emulated 200% zoom."
-          }
-        },
-        "iris": {
-          "fingerprint": "b66711d784c9414eef191083aafe8668748957bc3c3972c5708aceb47ef8d484",
-          "reviewer": "iris",
-          "session": "/root/iris_t4b",
-          "verdict": "PASS",
-          "observation": "Keeping the skip link in normal flow fixes Firefox’s scroll displacement. Repeated activation preserved focus and heading visibility. The 404 exception still requires a matching local fragment.",
-          "evidence": {
-            "AC1": "PASS. Cumulative verification requires all seven named accessibility cases in each engine. I exercised the static sample with scripting disabled in Chromium, Firefox and WebKit.",
-            "AC6": "PASS. The long caption wrapped to five portrait lines and three landscape lines. Blocking sample SVGs left keyboard navigation to Chapter 13 usable.",
-            "AC7": "PASS. Touch navigation and reload reached Chapter 13. A nested unknown URL retained its query on skip and recovered to Contents.",
-            "AC8": "PASS. At 320×568 the Chapter 12 heading began 18px and 36px below the viewport top at 100% and 200% type. Focus outlines measured 3px. Rotation preserved article identity and URL without horizontal overflow. Screenshots inspected. Phone checks used emulation."
-          }
-        }
-      },
-      "red": {
-        "id": "accessible-reading",
-        "argv": [
-          "node",
-          "scripts/check.mjs",
-          "accessible-reading"
-        ],
-        "exit": 1,
-        "match": "ASSERT accessible-reading",
-        "outputDigest": "2bd395b29552d55801084f56c29ae693c9257c84a0e2e7d8edb238f7a84bdd41",
-        "fingerprint": "e3b07bfdafe75e5ed77c573412df87b97456cb4bfbcc0d1f343a38d0fbcaf736",
-        "expected": "Firefox skip navigation at 320px should leave Chapter 12 heading fully in view. Visible fraction 0 at ordinary size and 0.168 at 200 percent.",
-        "tests": "9b2aa111d643c51b83fbabde24344fa091b960f8967a426452447ca2138b6fb3"
-      },
-      "green": {
-        "id": "accessible-reading",
-        "argv": [
-          "node",
-          "scripts/check.mjs",
-          "accessible-reading"
-        ],
-        "exit": 0,
-        "match": "PASS accessible-reading",
-        "outputDigest": "a913d22480cf252aaa5fc0f3065346297c5cd86ab0be82ca15552c32430a65a4",
-        "fingerprint": "b66711d784c9414eef191083aafe8668748957bc3c3972c5708aceb47ef8d484"
-      },
-      "verified": {
-        "fingerprint": "b66711d784c9414eef191083aafe8668748957bc3c3972c5708aceb47ef8d484",
-        "results": [
-          {
-            "id": "private-sources",
-            "argv": [
-              "node",
-              "--input-type=module",
-              "-e",
-              "import { git } from './.lemmings/engine/files.mjs'; const paths = git('ls-files', '--cached', '--others', '--exclude-standard', '-z').split('\\0'); if (paths.some(p => /\\.(pdf|docx)$|^book-private\\//i.test(p))) { console.error('Private book source in Git'); process.exit(1) } console.log('Book source check passed')"
-            ],
-            "exit": 0,
-            "match": "Book source check passed",
-            "outputDigest": "421daef1160b0ddee94b47ef31a40a5131cf80477c2803afb021e0efebe3d994",
-            "fingerprint": "b66711d784c9414eef191083aafe8668748957bc3c3972c5708aceb47ef8d484"
-          },
-          {
-            "id": "sample-verification",
-            "argv": [
-              "node",
-              "scripts/check.mjs",
-              "all"
-            ],
-            "exit": 0,
-            "match": "PASS sample-verification",
-            "outputDigest": "d11ec95b59d861645bb8778939f4f71fbff49d5de4acb0d5e4a4ab9e3494a588",
-            "fingerprint": "b66711d784c9414eef191083aafe8668748957bc3c3972c5708aceb47ef8d484"
-          }
-        ]
-      }
-    },
-    {
       "task": "T5",
       "baseline": "b66711d784c9414eef191083aafe8668748957bc3c3972c5708aceb47ef8d484",
       "beforeRed": "b66711d784c9414eef191083aafe8668748957bc3c3972c5708aceb47ef8d484",
@@ -1624,6 +1531,99 @@
             "match": "PASS sample-verification",
             "outputDigest": "ef821e90e069b2f959864faafbf0798d67650e8fd30c142716628754b59fa83a",
             "fingerprint": "76a7d68e74e975c2cb15b1b63ec2572f69adcdd9ea2e40499c8b5a4ecaa4d3c6"
+          }
+        ]
+      }
+    },
+    {
+      "task": "T4",
+      "batch": true,
+      "baseline": "76a7d68e74e975c2cb15b1b63ec2572f69adcdd9ea2e40499c8b5a4ecaa4d3c6",
+      "beforeRed": "57187c28d43b8490a5d49f7e76a2108b413bc26d488ed06a8c304388c642f2c0",
+      "revision": "ab2d64eaf6da0e843b7f24fb19e4585be5647ec3",
+      "checks": "2dd6c86849f11569b98551c9777cb99c2cbfc251a4531f291f677230e5f7ded9",
+      "lessons": [],
+      "reviews": {
+        "iris": {
+          "reviewer": "iris",
+          "session": "/root/iris4c",
+          "verdict": "PASS",
+          "fingerprint": "0d0bb6e660c3841532369843851d7522e371d65c00348aa0efaea965582bd875",
+          "observation": "The previous spacing visibly cut 289 to 89 despite a 320px scroll width. The repaired sample preserves the full number and native list semantics. I used desktop browser emulation with scripting disabled. The private rebuild and physical devices were outside this review. Preview 4335 closed.",
+          "evidence": {
+            "AC1": "PASS. The independent browser gate rejected omission of the new case separately for Chromium, Firefox and WebKit.",
+            "AC6": "PASS for T4. Sample Chapter 12 retained wrapped captions, non-empty image alternatives and contain sizing through portrait, landscape and return in all three engines.",
+            "AC7": "PASS. Tapped Chapter 18 through References and Illustrations, reloaded and returned to all 21 Contents links in all three engines. Keyboard skip showed visible focus and reached main.",
+            "AC8": "PASS. At 320px with 200% type, simulated previous spacing placed 289 at −19.4px and the fix at +20.8px across engines. Inspected before and after screenshots. Measured actual 299 marker pixels on both lists at 320, 799, 800, 801 and 1440px with no clipping or sideways scroll. Rotation retained the chapter node."
+          }
+        },
+        "tess": {
+          "reviewer": "tess",
+          "session": "/root/tess4c",
+          "verdict": "PASS",
+          "fingerprint": "0d0bb6e660c3841532369843851d7522e371d65c00348aa0efaea965582bd875",
+          "observation": "The new list spacing preserves all three digits on the synthetic reader. I reproduced the original clipping with the old spacing, independently inspected screenshots and closed port 4334. Alex supplied the 24/24 result. Private rebuild and physical devices were outside this review.",
+          "evidence": {
+            "AC1": "Removing the new marker case from each engine individually caused verifyCases to reject the browser report. The static sample served both end pages without scripting.",
+            "AC6": "All three engines wrapped the Chapter 12 caption during rotation. Aborting images retained alternative text, visible prose and touch navigation to Chapter 13.",
+            "AC7": "Touch navigation followed Chapter 18 through References and Illustrations to Contents in all three engines. Back and reload restored Illustrations and its original list starts of 1 and 3.",
+            "AC8": "At 320px and 200% type, screenshots showed 289 and 290 in full in Chromium, Firefox and WebKit. The old spacing lost the first digit. Both end pages also fit at 799, 800, 801 and 1440px. Keyboard skip had a 3px outline and focused main. Rotation preserved Chapter 12, its URL, article and 44px targets."
+          }
+        }
+      },
+      "red": {
+        "id": "accessible-reading",
+        "argv": [
+          "node",
+          "scripts/check.mjs",
+          "accessible-reading"
+        ],
+        "exit": 1,
+        "match": "ASSERT accessible-reading",
+        "outputDigest": "3fad0849d7f3ce684e8da0f05035683b017caddbce07252a60a5c37165dd860a",
+        "fingerprint": "73223b1d08b524fae03c75f11b1cad553a4b9a265dbb4c45865cd4600a931f9b",
+        "expected": "Three-digit numbers must remain on the page at 320px with doubled type. Marker starts more than 19 CSS pixels beyond the left edge in Chromium, Firefox and WebKit.",
+        "tests": "4cf99609073c7c930e9f38c4742e51281aa6d23f40d13382127a9fd826f4a5e2"
+      },
+      "green": {
+        "id": "accessible-reading",
+        "argv": [
+          "node",
+          "scripts/check.mjs",
+          "accessible-reading"
+        ],
+        "exit": 0,
+        "match": "PASS accessible-reading",
+        "outputDigest": "55c825093f752d402b92b3526c91e2a39271945c5a8f8405d005a079798dbf00",
+        "fingerprint": "0d0bb6e660c3841532369843851d7522e371d65c00348aa0efaea965582bd875"
+      },
+      "verified": {
+        "fingerprint": "0d0bb6e660c3841532369843851d7522e371d65c00348aa0efaea965582bd875",
+        "results": [
+          {
+            "id": "private-sources",
+            "argv": [
+              "node",
+              "--input-type=module",
+              "-e",
+              "import { git } from './.lemmings/engine/files.mjs'; const paths = git('ls-files', '--cached', '--others', '--exclude-standard', '-z').split('\\0'); if (paths.some(p => /\\.(pdf|docx)$|^book-private\\//i.test(p))) { console.error('Private book source in Git'); process.exit(1) } console.log('Book source check passed')"
+            ],
+            "exit": 0,
+            "match": "Book source check passed",
+            "outputDigest": "421daef1160b0ddee94b47ef31a40a5131cf80477c2803afb021e0efebe3d994",
+            "fingerprint": "0d0bb6e660c3841532369843851d7522e371d65c00348aa0efaea965582bd875"
+          },
+          {
+            "id": "sample-verification",
+            "argv": [
+              "node",
+              "scripts/check.mjs",
+              "all"
+            ],
+            "exit": 0,
+            "match": "PASS sample-verification",
+            "outputDigest": "51c22e6aaf23a4442084f1cb7345b9721e0183b2f5ad26831dd51ff044371be0",
+            "fingerprint": "0d0bb6e660c3841532369843851d7522e371d65c00348aa0efaea965582bd875"
           }
         ]
       }
@@ -4201,12 +4201,214 @@
       "at": "2026-12-20T02:16:12.891Z",
       "command": "note",
       "note": "T17 integrated proof from clean 96f27b9 with the independent recovery manifest. Private build and separate reconstruction matched all 2205 files and the earlier proof. All 42 cases passed, 749155 bytes peak, 0 scripts. Loopback only final copy on port 4324 verified with no-store. Source decisions, independent private detail list and human visual inspection pending. No release directory or external writes. Ben retrospective: a repeated switch of identical files must retain the distinct prior digest. Verify recovery by reading the failed route again from the restored edition. Both same-path and copied repeats now guarded in tests/release-control.test.ts. Next check is whole feature convergence, all outstanding external outcomes remain open."
+    },
+    {
+      "at": "2026-12-20T02:21:09.543Z",
+      "command": "converge",
+      "gap": {
+        "reviewer": "tess",
+        "task": "T4",
+        "session": "/root/tess_final",
+        "verdict": "FAIL",
+        "fingerprint": "76a7d68e74e975c2cb15b1b63ec2572f69adcdd9ea2e40499c8b5a4ecaa4d3c6",
+        "observation": "Reopen T4 for clipped reference and illustration numbers. On the private reader, all three browsers lose the leading digit of three-digit list markers at 320 CSS pixels with enlarged text. Existing geometry checks pass. Independently checked script-free navigation and 24 cold visits. No files or remote state changed.",
+        "evidence": {
+          "AC1": "PASS locally. Inspected locked Astro build, Vitest and Playwright wiring. Independently checked links on generated sample HTML and confirmed its sample label. The gate expects 1 build, 43 content and 84 browser cases. My missing Firefox and skipped-result probes were refused. Alex reports 128 cumulative passes. I did not repeat the clean installation.",
+          "AC2": "BLOCKED. Read-only Actions workflow and local completeness checks exist. Git history preserves human authorship and earlier Dependabot commits. Recorded remote observations still show master, with deployment integrations unresolved. No live protected main or required Actions run has been verified.",
+          "AC3": "BLOCKED. Reviewed owner, PR, revision, check freshness, automatic merge timeline and unchanged-host guards. No real enrolment, current-head checks or merged result was observed. There is no deployment step in the workflow.",
+          "AC4": "BLOCKED. Loopback reading used no external requests. Recorded evidence covers 20 restored originals and a separate restored private Git history on one machine. Private upload and hosted HTTPS remain unverified. The owner separately retired the PDFs and Amplify app.",
+          "AC5": "BLOCKED. Independently counted 138 reference and 299 illustration entries. Source and rendered checks compare ordered blocks, emphasis, numbering and picture identities. Recorded independent extraction covers 500 pages. Individual text decisions remain outstanding. T4 also affects visible numbering.",
+          "AC6": "BLOCKED. Reviewed the placement reconstruction, thumbnail and full-picture paths and delayed-media checks. Recorded evidence covers 305 placements, 295 masks and seven front images including one overlap. Individual picture review and uncertain associations remain open.",
+          "AC7": "PASS locally. In Chromium, Firefox and WebKit with scripts disabled I followed the legacy reader into Chapter 1, observed 21 Contents links, traversed 9 to 10, reloaded and returned to 9, then followed 18 through References and Illustrations to the cover. Chapter 19 returned HTTP 404.",
+          "AC8": "FAIL T4. Open /illustrations/ or /references/ at 320×568, set document.documentElement.style.fontSize to 200%, wait for fonts and scroll entry 289 or 138 into view. Expect all three digits and the period. Chromium, Firefox and WebKit showed two digits and the period. The outside marker measures 80.23px and starts about 19.43px left of the viewport because the list item begins at x60.80. Page scrollWidth remains 320. src/styles/book.css relies on fixed browser list padding. tests/accessible-reading.spec.ts and scripts/edition-browser.mjs measure item boxes without the outside markers. Exercise three-digit end matter in the regression.",
+          "AC9": "PASS locally. Independently ran 24 cold contexts across Chromium, Firefox and WebKit on the cover and Chapter 12, both requested viewports and script modes. Peak transferred bytes were 749155, with zero script bytes, failed requests or unrelated picture requests. The transfer checker accepted 999999 and 1000000 bytes and rejected 1000001.",
+          "AC10": "BLOCKED. Independently confirmed the personal-use notice, commercial reuse and redistribution reservation and legal exceptions on the cover. README separates software terms. Release checks require matching permissions and owner approval. The real private-detail list, rights clearance and final credit review remain outstanding."
+        },
+        "applied": {},
+        "retrospective": "The earlier accessibility checks missed painted markers outside the measured list boxes. Include a three-digit marker at enlarged text size in the public fixture and examine actual marker space in the private reader. For release rehearsal, verify the previous distinct edition’s bytes at the failing route after a post-switch failure, including successful repeats from a copied directory. A rejected restricted-stage request before switching should leave the active edition untouched. It should never force rollback to an older edition or require a public recovery read."
+      }
+    },
+    {
+      "at": "2026-12-20T02:21:09.710Z",
+      "command": "retry",
+      "previous": {
+        "task": "T4",
+        "batch": true,
+        "baseline": "72c993fed82f89f2c0d16069074cb6c23f7bf384df5633f293823562cdc44a2f",
+        "beforeRed": "e2e4323de79d071d4e306b609d0159ff59fcc7fd4c72beeed551140bfd2f3d46",
+        "revision": "ab2d64eaf6da0e843b7f24fb19e4585be5647ec3",
+        "checks": "2dd6c86849f11569b98551c9777cb99c2cbfc251a4531f291f677230e5f7ded9",
+        "lessons": [],
+        "reviews": {
+          "tess": {
+            "fingerprint": "b66711d784c9414eef191083aafe8668748957bc3c3972c5708aceb47ef8d484",
+            "reviewer": "tess",
+            "session": "/root/tess_t4b",
+            "verdict": "PASS",
+            "observation": "Reserving space for the skip link prevents the heading from shifting when focus moves to main. I verified the repair in the running sample with scripts disabled. Device and zoom checks were emulated.",
+            "evidence": {
+              "AC1": "The verifier requires seven named cases per browser and rejects skips. Alex reported 21 passes with zero skips.",
+              "AC6": "I inspected portrait and landscape screenshots. The caption wrapped to five and three lines respectively. Previous still worked after blocking images and reloading.",
+              "AC7": "Chromium, Firefox and WebKit retained Chapter 12 on reload and Back from Chapter 13. Keyboard navigation recovered from a missing route to Contents in Chromium.",
+              "AC8": "At 320×568, Firefox Tab then Enter left the heading fully visible at 18px and 36px from the top with normal and doubled type. All engines showed 3px focus, retained the article through rotation and avoided horizontal overflow. Chromium text remained selectable at emulated 200% zoom."
+            }
+          },
+          "iris": {
+            "fingerprint": "b66711d784c9414eef191083aafe8668748957bc3c3972c5708aceb47ef8d484",
+            "reviewer": "iris",
+            "session": "/root/iris_t4b",
+            "verdict": "PASS",
+            "observation": "Keeping the skip link in normal flow fixes Firefox’s scroll displacement. Repeated activation preserved focus and heading visibility. The 404 exception still requires a matching local fragment.",
+            "evidence": {
+              "AC1": "PASS. Cumulative verification requires all seven named accessibility cases in each engine. I exercised the static sample with scripting disabled in Chromium, Firefox and WebKit.",
+              "AC6": "PASS. The long caption wrapped to five portrait lines and three landscape lines. Blocking sample SVGs left keyboard navigation to Chapter 13 usable.",
+              "AC7": "PASS. Touch navigation and reload reached Chapter 13. A nested unknown URL retained its query on skip and recovered to Contents.",
+              "AC8": "PASS. At 320×568 the Chapter 12 heading began 18px and 36px below the viewport top at 100% and 200% type. Focus outlines measured 3px. Rotation preserved article identity and URL without horizontal overflow. Screenshots inspected. Phone checks used emulation."
+            }
+          }
+        },
+        "red": {
+          "id": "accessible-reading",
+          "argv": [
+            "node",
+            "scripts/check.mjs",
+            "accessible-reading"
+          ],
+          "exit": 1,
+          "match": "ASSERT accessible-reading",
+          "outputDigest": "2bd395b29552d55801084f56c29ae693c9257c84a0e2e7d8edb238f7a84bdd41",
+          "fingerprint": "e3b07bfdafe75e5ed77c573412df87b97456cb4bfbcc0d1f343a38d0fbcaf736",
+          "expected": "Firefox skip navigation at 320px should leave Chapter 12 heading fully in view. Visible fraction 0 at ordinary size and 0.168 at 200 percent.",
+          "tests": "9b2aa111d643c51b83fbabde24344fa091b960f8967a426452447ca2138b6fb3"
+        },
+        "green": {
+          "id": "accessible-reading",
+          "argv": [
+            "node",
+            "scripts/check.mjs",
+            "accessible-reading"
+          ],
+          "exit": 0,
+          "match": "PASS accessible-reading",
+          "outputDigest": "a913d22480cf252aaa5fc0f3065346297c5cd86ab0be82ca15552c32430a65a4",
+          "fingerprint": "b66711d784c9414eef191083aafe8668748957bc3c3972c5708aceb47ef8d484"
+        },
+        "verified": {
+          "fingerprint": "b66711d784c9414eef191083aafe8668748957bc3c3972c5708aceb47ef8d484",
+          "results": [
+            {
+              "id": "private-sources",
+              "argv": [
+                "node",
+                "--input-type=module",
+                "-e",
+                "import { git } from './.lemmings/engine/files.mjs'; const paths = git('ls-files', '--cached', '--others', '--exclude-standard', '-z').split('\\0'); if (paths.some(p => /\\.(pdf|docx)$|^book-private\\//i.test(p))) { console.error('Private book source in Git'); process.exit(1) } console.log('Book source check passed')"
+              ],
+              "exit": 0,
+              "match": "Book source check passed",
+              "outputDigest": "421daef1160b0ddee94b47ef31a40a5131cf80477c2803afb021e0efebe3d994",
+              "fingerprint": "b66711d784c9414eef191083aafe8668748957bc3c3972c5708aceb47ef8d484"
+            },
+            {
+              "id": "sample-verification",
+              "argv": [
+                "node",
+                "scripts/check.mjs",
+                "all"
+              ],
+              "exit": 0,
+              "match": "PASS sample-verification",
+              "outputDigest": "d11ec95b59d861645bb8778939f4f71fbff49d5de4acb0d5e4a4ab9e3494a588",
+              "fingerprint": "b66711d784c9414eef191083aafe8668748957bc3c3972c5708aceb47ef8d484"
+            }
+          ]
+        }
+      },
+      "reason": "Reproduced entry 289 appearing as 89 when list markers sit outside measured boxes. Check three digits at 320px with doubled type in the public test and both end matter pages in private."
+    },
+    {
+      "at": "2026-12-20T02:23:10.171Z",
+      "command": "red",
+      "task": "T4",
+      "red": {
+        "id": "accessible-reading",
+        "argv": [
+          "node",
+          "scripts/check.mjs",
+          "accessible-reading"
+        ],
+        "exit": 1,
+        "match": "ASSERT accessible-reading",
+        "outputDigest": "3fad0849d7f3ce684e8da0f05035683b017caddbce07252a60a5c37165dd860a",
+        "fingerprint": "73223b1d08b524fae03c75f11b1cad553a4b9a265dbb4c45865cd4600a931f9b",
+        "expected": "Three-digit numbers must remain on the page at 320px with doubled type. Marker starts more than 19 CSS pixels beyond the left edge in Chromium, Firefox and WebKit.",
+        "tests": "4cf99609073c7c930e9f38c4742e51281aa6d23f40d13382127a9fd826f4a5e2"
+      }
+    },
+    {
+      "at": "2026-12-20T02:24:14.865Z",
+      "command": "green",
+      "task": "T4",
+      "green": {
+        "id": "accessible-reading",
+        "argv": [
+          "node",
+          "scripts/check.mjs",
+          "accessible-reading"
+        ],
+        "exit": 0,
+        "match": "PASS accessible-reading",
+        "outputDigest": "55c825093f752d402b92b3526c91e2a39271945c5a8f8405d005a079798dbf00",
+        "fingerprint": "0d0bb6e660c3841532369843851d7522e371d65c00348aa0efaea965582bd875"
+      }
+    },
+    {
+      "at": "2026-12-20T02:26:35.734Z",
+      "command": "review",
+      "task": "T4",
+      "report": {
+        "reviewer": "iris",
+        "session": "/root/iris4c",
+        "verdict": "PASS",
+        "fingerprint": "0d0bb6e660c3841532369843851d7522e371d65c00348aa0efaea965582bd875",
+        "observation": "The previous spacing visibly cut 289 to 89 despite a 320px scroll width. The repaired sample preserves the full number and native list semantics. I used desktop browser emulation with scripting disabled. The private rebuild and physical devices were outside this review. Preview 4335 closed.",
+        "evidence": {
+          "AC1": "PASS. The independent browser gate rejected omission of the new case separately for Chromium, Firefox and WebKit.",
+          "AC6": "PASS for T4. Sample Chapter 12 retained wrapped captions, non-empty image alternatives and contain sizing through portrait, landscape and return in all three engines.",
+          "AC7": "PASS. Tapped Chapter 18 through References and Illustrations, reloaded and returned to all 21 Contents links in all three engines. Keyboard skip showed visible focus and reached main.",
+          "AC8": "PASS. At 320px with 200% type, simulated previous spacing placed 289 at −19.4px and the fix at +20.8px across engines. Inspected before and after screenshots. Measured actual 299 marker pixels on both lists at 320, 799, 800, 801 and 1440px with no clipping or sideways scroll. Rotation retained the chapter node."
+        }
+      }
+    },
+    {
+      "at": "2026-12-20T02:26:44.279Z",
+      "command": "review",
+      "task": "T4",
+      "report": {
+        "reviewer": "tess",
+        "session": "/root/tess4c",
+        "verdict": "PASS",
+        "fingerprint": "0d0bb6e660c3841532369843851d7522e371d65c00348aa0efaea965582bd875",
+        "observation": "The new list spacing preserves all three digits on the synthetic reader. I reproduced the original clipping with the old spacing, independently inspected screenshots and closed port 4334. Alex supplied the 24/24 result. Private rebuild and physical devices were outside this review.",
+        "evidence": {
+          "AC1": "Removing the new marker case from each engine individually caused verifyCases to reject the browser report. The static sample served both end pages without scripting.",
+          "AC6": "All three engines wrapped the Chapter 12 caption during rotation. Aborting images retained alternative text, visible prose and touch navigation to Chapter 13.",
+          "AC7": "Touch navigation followed Chapter 18 through References and Illustrations to Contents in all three engines. Back and reload restored Illustrations and its original list starts of 1 and 3.",
+          "AC8": "At 320px and 200% type, screenshots showed 289 and 290 in full in Chromium, Firefox and WebKit. The old spacing lost the first digit. Both end pages also fit at 799, 800, 801 and 1440px. Keyboard skip had a 3px outline and focused main. Rotation preserved Chapter 12, its URL, article and 44px targets."
+        }
+      }
+    },
+    {
+      "at": "2026-12-20T02:26:46.909Z",
+      "command": "finish",
+      "task": "T4",
+      "fingerprint": "0d0bb6e660c3841532369843851d7522e371d65c00348aa0efaea965582bd875"
     }
   ],
   "lessons": [],
   "budget": 0,
   "rounds": {
-    "T4": 1,
+    "T4": 2,
     "T8": 1,
     "T9": 1,
     "T10": 1,
@@ -4216,5 +4418,6 @@
     "T17": 1
   },
   "contract": "1f9b30af058be02606cf846a80c6f6730743ef467dfb4be645db018a5930ee0e",
-  "active": null
+  "active": null,
+  "final": null
 }
