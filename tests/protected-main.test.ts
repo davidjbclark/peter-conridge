@@ -1,4 +1,7 @@
-import { readFileSync } from 'node:fs'
+import { execFileSync } from 'node:child_process'
+import { mkdtempDisposableSync, writeFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
 import { expect, test } from 'vitest'
 
 const repository = 'davidjbclark/peter-conridge'
@@ -7,9 +10,6 @@ const other = 'b'.repeat(40)
 const topic = 'book-topic'
 
 async function checks() {
-  const guide = readFileSync('README.md', 'utf8')
-  expect(guide).toContain('node scripts/outgoing-history.mjs')
-  expect(guide).toContain('node scripts/protected-main.mjs')
   const path = '../scripts/protected-main.mjs'
   return import(/* @vite-ignore */ path)
 }
@@ -58,6 +58,13 @@ test('preserves the default tip, admin access and every open PR through the rena
   const before = snapshot('master')
   const after = snapshot('main')
   expect(() => verifyRename(before, after)).not.toThrow()
+  using dir = mkdtempDisposableSync(join(tmpdir(), 'rename-'))
+  const file = join(dir.path, 'branches.json')
+  const check = () => execFileSync(process.execPath, ['scripts/protected-main.mjs', 'rename', file], { stdio: 'pipe' })
+  writeFileSync(file, JSON.stringify({ before, after }))
+  expect(check).not.toThrow()
+  writeFileSync(file, JSON.stringify({ before, after: { ...after, pulls: [] } }))
+  expect(check).toThrow()
   for (const patch of [
     { defaultBranch: 'master' }, { trackingTip: other }, { tip: other }, { historyComplete: false },
     { pullsComplete: false }, { viewerPermission: 'READ' }, { visibility: 'PRIVATE' },

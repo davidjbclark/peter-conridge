@@ -1,6 +1,6 @@
 import { execFileSync } from 'node:child_process'
 import { cpSync, existsSync, mkdirSync, mkdtempDisposableSync, readFileSync, unlinkSync, writeFileSync } from 'node:fs'
-import { dirname, join } from 'node:path'
+import { dirname, join, resolve } from 'node:path'
 import { expect, test } from 'vitest'
 
 const origin = 'https://github.com/davidjbclark/peter-conridge.git'
@@ -100,15 +100,18 @@ test('inspects all merge parents, renamed files and disguised source bytes', asy
 test('binds a clean review to the exact outgoing commit, trusted base and public topic destination', async () => {
   const inspect = await inspector()
   fixture(({ root, git, put, commit, target }) => {
-    expect(inspect(root, target)).toMatchObject({
-      remote: origin, refspec: target.head + ':refs/heads/' + branch, commits: 1,
-    })
+    const plan = { remote: origin, refspec: target.head + ':refs/heads/' + branch, commits: 1 }
+    expect(inspect(root, target)).toMatchObject(plan)
+    const args = [resolve('scripts/outgoing-history.mjs'), target.base, target.head, branch]
+    const check = () => execFileSync(process.execPath, args, { cwd: root, encoding: 'utf8', stdio: 'pipe' })
+    expect(JSON.parse(check())).toEqual(plan)
     for (const patch of [{ branch: 'main' }, { branch: 'other' }, { head: target.base },
       { base: target.head }, { base: '0'.repeat(40) }, { base: 'HEAD' }]) {
       expect(() => inspect(root, { ...target, ...patch })).toThrow()
     }
     put('notes.dat', pdf)
     expect(() => inspect(root, target)).toThrow()
+    expect(check).toThrow()
     git('add', 'notes.dat')
     expect(() => inspect(root, target)).toThrow()
     unlinkSync(join(root, 'notes.dat'))
