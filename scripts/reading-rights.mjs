@@ -7,6 +7,19 @@ import { load } from 'cheerio'
 const notice = 'Free to read here for personal use. The respective rights holders reserve all other rights, ' +
   'including commercial use and redistribution, except where permitted by law.'
 
+function checkFooter($) {
+  const footer = $('main ~ footer')
+  if (footer.length !== 1 || footer.text().trim().replace(/\s+/g, ' ') !== notice) {
+    throw new Error('Missing or changed personal reading notice')
+  }
+}
+
+// A draft can be checked for wording while its private list is pending.
+export function checkNotice($) {
+  $('script, style, template, [hidden], [aria-hidden="true"]').remove()
+  checkFooter($)
+}
+
 function compact(value) {
   return value.normalize('NFKC').toLowerCase().replace(/[\s\0\p{Default_Ignorable_Code_Point}]/gu, '')
 }
@@ -83,8 +96,7 @@ export function checkReadingRights(root, privateDetails) {
       $('[aria-hidden="true"]').remove()
       inspect($.root().text())
       if (pending.delete(path)) {
-        const footer = $('main ~ footer')
-        if (footer.length !== 1 || footer.text().trim().replace(/\s+/g, ' ') !== notice) throw incomplete
+        try { checkFooter($) } catch { throw incomplete }
       }
     }
   }

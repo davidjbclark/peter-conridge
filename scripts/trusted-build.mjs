@@ -25,20 +25,20 @@ function canonical(path) {
   return resolve(path)
 }
 
-function outsideCheckouts(path) {
+export function outsideCheckouts(path) {
   for (let dir = canonical(path); dir !== dirname(dir); dir = dirname(dir)) {
     requireInput(!stat(join(dir, '.git')))
   }
 }
 
-function readEvidence(path) {
+export function readEvidence(path) {
   canonical(path)
   outsideCheckouts(dirname(path))
   requireInput(stat(path).isFile() && stat(path).nlink === 1)
   return JSON.parse(readFileSync(path, 'utf8').replace(/^\uFEFF/, ''))
 }
 
-function clean(root, revision) {
+export function clean(root, revision) {
   requireInput(typeof revision === 'string' && /^[a-f0-9]{40}$/.test(revision) &&
     realpathSync(read(root, 'rev-parse', '--show-toplevel')) === root &&
     read(root, 'rev-parse', 'HEAD') === revision &&
@@ -110,7 +110,7 @@ function templates(work, code) {
   symlinkSync(realpathSync(join(project, 'node_modules/astro')), join(work, 'node_modules/astro'), 'junction')
 }
 
-async function render(work, { book, record, expected, checkout }) {
+export async function render(work, { book, record, expected, checkout }) {
   templates(work, record.code)
   const images = []
   for (let i = 0; i < book.images.length; i += 4) {
@@ -118,11 +118,13 @@ async function render(work, { book, record, expected, checkout }) {
       const path = 'image-masters/' + image.id + '.png'
       const bytes = readFileSync(canonical(join(checkout, path)))
       requireInput(sha256(bytes) === expected.get(path))
-      const { files, photo } = await preparePhoto(image, bytes)
-      for (const [name, data] of files) put(work, 'public/plates/' + name, data)
-      return photo
+      return preparePhoto(image, bytes)
     }))
-    images.push(...batch)
+    // No outstanding worker may write into scratch after a sibling fails.
+    for (const { files, photo } of batch) {
+      for (const [name, data] of files) put(work, 'public/plates/' + name, data)
+      images.push(photo)
+    }
   }
   const label = record.kind === 'proof' ? 'Private proof' : ''
   put(work, 'reader.json', JSON.stringify({ ...book, label, images }))

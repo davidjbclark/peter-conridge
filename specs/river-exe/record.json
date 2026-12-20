@@ -1425,6 +1425,107 @@
           }
         ]
       }
+    },
+    {
+      "task": "T16",
+      "batch": true,
+      "baseline": "ec3975c90de30bbb70ec9d407ed31680e6a79b1739a9392eb9eabd721100c750",
+      "beforeRed": "8066835d6e4b3f9cee8d603c9f3c41b0438b925e1d2206630c40920e6d7a6575",
+      "revision": "3273d5b644bcc148b3f50962789debe11a408cf2",
+      "checks": "2dd6c86849f11569b98551c9777cb99c2cbfc251a4531f291f677230e5f7ded9",
+      "lessons": [],
+      "reviews": {
+        "tess": {
+          "reviewer": "tess",
+          "session": "/root/tess16c",
+          "verdict": "PASS",
+          "fingerprint": "f0e1fb115a933e807c25873a854698c1bef8396a7ea73d4b9b7b58c58240d033",
+          "observation": "T16 rebuilds from pinned sources, compares rendered structure and bytes, and requires 42 fresh browser cases before sealing a reviewed edition. Independent synthetic probes passed. Alex reported 3/3 tests and 42/42 on the T15 dry run. Same-revision private CLI verification and human inspections remain outstanding.",
+          "evidence": {
+            "AC1": "Sample links passed. The digest and receipt rejected the sample. Omitting each of 42 expected browser records individually blocked verification.",
+            "AC4": "Reviewed file allowlist, byte comparison, local routing and release copy checks. A complete synthetic evidence set could not seal sample output.",
+            "AC5": "Positive article control passed. Changed words, hidden prose, reversed lists, altered numbering and extra text inside lists, quotes and figures were rejected.",
+            "AC6": "Rejected swapped and mixed cover sources, wrong alt text, wrong figure source and changed credit. Missing picture inspection blocked receipt.",
+            "AC7": "In all three engines with scripts on and off, /books led to Contents, Chapter 12 linked to 13 and Back restored 12.",
+            "AC8": "At 720×450 with pixel ratio 2 and through 320, 390, 844 and 390 CSS pixels, all six sample runs retained the same article without horizontal overflow. Zoom was emulated. Missing zoom evidence failed.",
+            "AC9": "Independent transfer checks accepted both limits and one byte below, rejected either limit plus one. Stale or skipped checks failed.",
+            "AC10": "The sample notice passed and altered legal wording failed. Missing disclosure confirmation and stale visual evidence blocked receipt. Real rights and release approval remain separate."
+          }
+        },
+        "iris": {
+          "reviewer": "iris",
+          "session": "/root/iris16c",
+          "verdict": "PASS",
+          "fingerprint": "f0e1fb115a933e807c25873a854698c1bef8396a7ea73d4b9b7b58c58240d033",
+          "observation": "The verifier rebuilds from pinned inputs, compares manuscript structure and file bytes, then requires fresh browser and inspection evidence before renaming a verified copy into place. Synthetic probes passed. Alex reports a separate 42-case real draft dry run. The same-commit private CLI run and human reviews remain outstanding. No publication decision is implied.",
+          "evidence": {
+            "AC1": "The sample output was rejected. Removing any one of 42 browser rows, skipping a case or reusing an earlier run prevented a receipt.",
+            "AC4": "Traced the output allowlist, fresh rebuild, source and copy digest comparisons, private reports and final rename. The synthetic preview returned private, no-store. No external host was tested.",
+            "AC5": "An in-memory valid section passed. Changed list start, reversed numbering, item value overrides, hidden paragraph, inert ancestor, hidden emphasis, invisible citation and extra prose inside lists, quotations and figures were rejected.",
+            "AC6": "The valid synthetic frontispiece passed. Substituting the whole picture, WebP source or JPEG fallback independently failed. The browser path tests delayed and failed pictures and a fallback. Actual placement review remains pending.",
+            "AC7": "With scripting disabled, Chromium, Firefox and WebKit resolved the legacy reader URL to Chapter 1 and followed Next to Chapter 2. Traced the real reader journey through all sections, history, redirects and 404 recovery.",
+            "AC8": "All three engines passed the synthetic 720 by 450 CSS viewport at density 2 on cover, contents, Chapter 12 and the legacy reader destination without horizontal overflow. This is zoom emulation. Missing zoom or incomplete visual evidence blocked a receipt.",
+            "AC9": "The transfer checker accepted exactly 1,000,000 bytes and rejected one byte over and an unrelated image. The receipt rejected 50,001 script bytes. The browser matrix requires both scripting settings, widths and paths per engine.",
+            "AC10": "Removing the legal exception from the sample notice failed. Missing disclosure confirmation or stale visual evidence blocked a receipt. Public permissions and owner approval remain separate."
+          }
+        }
+      },
+      "red": {
+        "id": "edition-proof",
+        "argv": [
+          "node",
+          "scripts/check.mjs",
+          "edition-proof"
+        ],
+        "exit": 1,
+        "match": "ASSERT edition-proof",
+        "outputDigest": "20f3b025744711d7d27498dced67630ad1d574de0d05d8308cb156eb80d79a59",
+        "fingerprint": "9fbe1b65bf9a1f46a23761b87e0b1d826477ea40fba72d46799a55aaf18a4fe0",
+        "expected": "Hidden prose and extra content in figure, quote and list still accepted. Each must fail semantic comparison.",
+        "tests": "8991d893ae77ced6a231075745ea073a196eb04725731076e0a8863b0f1ebe32"
+      },
+      "green": {
+        "id": "edition-proof",
+        "argv": [
+          "node",
+          "scripts/check.mjs",
+          "edition-proof"
+        ],
+        "exit": 0,
+        "match": "PASS edition-proof",
+        "outputDigest": "f80862f552610a9ce0c7a4d14dfe3d6242c0b0fbfbdb0a408d3eb673d60de607",
+        "fingerprint": "f0e1fb115a933e807c25873a854698c1bef8396a7ea73d4b9b7b58c58240d033"
+      },
+      "verified": {
+        "fingerprint": "f0e1fb115a933e807c25873a854698c1bef8396a7ea73d4b9b7b58c58240d033",
+        "results": [
+          {
+            "id": "private-sources",
+            "argv": [
+              "node",
+              "--input-type=module",
+              "-e",
+              "import { git } from './.lemmings/engine/files.mjs'; const paths = git('ls-files', '--cached', '--others', '--exclude-standard', '-z').split('\\0'); if (paths.some(p => /\\.(pdf|docx)$|^book-private\\//i.test(p))) { console.error('Private book source in Git'); process.exit(1) } console.log('Book source check passed')"
+            ],
+            "exit": 0,
+            "match": "Book source check passed",
+            "outputDigest": "421daef1160b0ddee94b47ef31a40a5131cf80477c2803afb021e0efebe3d994",
+            "fingerprint": "f0e1fb115a933e807c25873a854698c1bef8396a7ea73d4b9b7b58c58240d033"
+          },
+          {
+            "id": "sample-verification",
+            "argv": [
+              "node",
+              "scripts/check.mjs",
+              "all"
+            ],
+            "exit": 0,
+            "match": "PASS sample-verification",
+            "outputDigest": "65c59239d357853f94678ca6edfa90ff4e0ea79b063831d871432cb79a3dfef2",
+            "fingerprint": "f0e1fb115a933e807c25873a854698c1bef8396a7ea73d4b9b7b58c58240d033"
+          }
+        ]
+      }
     }
   ],
   "history": [
@@ -3467,17 +3568,330 @@
       "command": "finish",
       "task": "T15",
       "fingerprint": "5309817cefc3d1c1287053305e25340ab097514df92202eb33be9d9cc4d7bb44"
+    },
+    {
+      "at": "2026-12-20T01:34:52.587Z",
+      "command": "start",
+      "task": "T16",
+      "batch": true,
+      "lessons": []
+    },
+    {
+      "at": "2026-12-20T01:36:27.704Z",
+      "command": "note",
+      "note": "T15 real proof rebuilt from the clean code revision 3273d5b and recovered content manifest outside both checkouts. Loopback only with no-store. Independent comparisons matched 1113 ordered blocks, 437 list entries and 311 pictures. 2156 referenced JPEG and WebP variants within scaled master pixel comparison thresholds, no EXIF or location metadata found. All 24 cold runs passed across three engines, 390 and 1440, scripting on and off. Peak 749155 bytes in Chapter 12, down from 5824911. No scripts. 330 viewport checks over 22 pages plus Contents visits passed without overflow at 320 to 1440 including rotation. Private phone and desktop screenshots inspected. Reviewed input and owner release outstanding. Retest via T16 from clean commit."
+    },
+    {
+      "at": "2026-12-20T01:37:35.712Z",
+      "command": "red",
+      "task": "T16",
+      "red": {
+        "id": "edition-proof",
+        "argv": [
+          "node",
+          "scripts/check.mjs",
+          "edition-proof"
+        ],
+        "exit": 1,
+        "match": "ASSERT edition-proof",
+        "outputDigest": "8ee1e35d4e8f2b1c31f171bb15e99c51f837dc7bc1fcf600407703f12a81de86",
+        "fingerprint": "61eaa843f17cdcc0484bb36d5d469da6f81e2572c60c7da8a581802c02f80603",
+        "expected": "A line change, swapped figures and exchanged JPEG bytes preserving counts all pass existing link checks, as does sample substitution. Require independent identity, not just found links.",
+        "tests": "a5b3d6910b8209d724605c3fe50653d96feecfbcae3d78a2dfe0d04a7a97e6c8"
+      }
+    },
+    {
+      "at": "2026-12-20T01:47:39.563Z",
+      "command": "green",
+      "task": "T16",
+      "green": {
+        "id": "edition-proof",
+        "argv": [
+          "node",
+          "scripts/check.mjs",
+          "edition-proof"
+        ],
+        "exit": 0,
+        "match": "PASS edition-proof",
+        "outputDigest": "f80862f552610a9ce0c7a4d14dfe3d6242c0b0fbfbdb0a408d3eb673d60de607",
+        "fingerprint": "26399a50ceecf0001521b49593e46e043807c815bacf213c7856dece2890a867"
+      }
+    },
+    {
+      "at": "2026-12-20T01:49:32.195Z",
+      "command": "review",
+      "task": "T16",
+      "report": {
+        "reviewer": "tess",
+        "session": "/root/tess16",
+        "verdict": "FAIL",
+        "fingerprint": "26399a50ceecf0001521b49593e46e043807c815bacf213c7856dece2890a867",
+        "observation": "Reviewed the full change and inspected the synthetic preview in Chromium. Alex supplied 3/3 tests and 39 dry-run cases. The clean private CLI and actual source reviews remain unverified. Two corrections are needed before acceptance.",
+        "evidence": {
+          "AC1": "The verifier compares a freshly rendered private stage and rejects sample markers. The three new cases are registered.",
+          "AC4": "The digest restricts file types and checks all file bytes. The loopback browser blocks external and PDF requests. No publishing path was added.",
+          "AC5": "FAIL in scripts/rendered-edition.mjs compareSection. An ol starting at 1 with two items passed with reversed or with value=99 on its first li. Chromium read 1,0 and 99,100 instead of 1,2. Reject these numbering overrides independently of the renderer and repeat both mutations.",
+          "AC6": "Section comparison checks ordered figure IDs, candidate prefixes, alternatives, dimensions, captions and credits. All eight sample Chapter 12 images had alternatives.",
+          "AC7": "Followed cover to Contents to Chapter 12 with scripts off. The browser utility exercises all section routes, history, legacy links and 404 recovery.",
+          "AC8": "FAIL in scripts/edition-browser.mjs appearance and runEngine. Changing Chapter 12 font size to 200% omits T4 desktop zoom. Repeat layout on /, /contents/ and /chapter/12/ at 720×450 with deviceScaleFactor 2 in each engine with scripts off. Keep the separate 320px enlarged-type check and require fresh evidence for zoom.",
+          "AC9": "The cold matrix covers both routes, widths and script modes per engine. The verifier independently requires the complete matrix and enforces both limits.",
+          "AC10": "The sample footer retained personal reading, reserved rights and legal exceptions. Private disclosure checks and reviewed visual evidence are required for a receipt. A falsey JSON visual record can currently omit the pending flag, though receipt validation still blocks release."
+        }
+      }
+    },
+    {
+      "at": "2026-12-20T01:49:33.210Z",
+      "command": "note",
+      "note": "Iris /root/iris16 also reproduced item overrides and an ignored baseline frontispiece. Alex confirmed both. Include cover identity, numbering overrides, 200 percent desktop zoom and stale visual evidence in retry."
+    },
+    {
+      "at": "2026-12-20T01:49:33.269Z",
+      "command": "retry",
+      "previous": {
+        "task": "T16",
+        "baseline": "5309817cefc3d1c1287053305e25340ab097514df92202eb33be9d9cc4d7bb44",
+        "beforeRed": "5309817cefc3d1c1287053305e25340ab097514df92202eb33be9d9cc4d7bb44",
+        "checks": "2dd6c86849f11569b98551c9777cb99c2cbfc251a4531f291f677230e5f7ded9",
+        "revision": "3273d5b644bcc148b3f50962789debe11a408cf2",
+        "batch": true,
+        "preflight": "T16. The local illustrated proof at T15 is marked private. checkLinks accepts modified prose or a swap of two valid figures. Compare independently with the source and bind fresh reader checks to the staged files. Keep approvals and publication held. No lessons.",
+        "lessons": [],
+        "reviews": {},
+        "red": {
+          "id": "edition-proof",
+          "argv": [
+            "node",
+            "scripts/check.mjs",
+            "edition-proof"
+          ],
+          "exit": 1,
+          "match": "ASSERT edition-proof",
+          "outputDigest": "8ee1e35d4e8f2b1c31f171bb15e99c51f837dc7bc1fcf600407703f12a81de86",
+          "fingerprint": "61eaa843f17cdcc0484bb36d5d469da6f81e2572c60c7da8a581802c02f80603",
+          "expected": "A line change, swapped figures and exchanged JPEG bytes preserving counts all pass existing link checks, as does sample substitution. Require independent identity, not just found links.",
+          "tests": "a5b3d6910b8209d724605c3fe50653d96feecfbcae3d78a2dfe0d04a7a97e6c8"
+        },
+        "green": {
+          "id": "edition-proof",
+          "argv": [
+            "node",
+            "scripts/check.mjs",
+            "edition-proof"
+          ],
+          "exit": 0,
+          "match": "PASS edition-proof",
+          "outputDigest": "f80862f552610a9ce0c7a4d14dfe3d6242c0b0fbfbdb0a408d3eb673d60de607",
+          "fingerprint": "26399a50ceecf0001521b49593e46e043807c815bacf213c7856dece2890a867"
+        }
+      },
+      "reason": "Reject independent cover and list numbering changes. Match T4 desktop zoom and retain pending evidence for invalid visual input."
+    },
+    {
+      "at": "2026-12-20T01:50:26.775Z",
+      "command": "red",
+      "task": "T16",
+      "red": {
+        "id": "edition-proof",
+        "argv": [
+          "node",
+          "scripts/check.mjs",
+          "edition-proof"
+        ],
+        "exit": 1,
+        "match": "ASSERT edition-proof",
+        "outputDigest": "7aaf0b0f7722d18af8e55d3991c0e42a1ad4a943b79e9796b11471a5fc77758e",
+        "fingerprint": "c7e3a951c3e3dc1d699399eebc0027b69278f696ff239c420914a118263143da",
+        "expected": "Reversed lists, numbering overrides and six wrong frontispiece values were accepted. Missing desktop zoom checks did not block a receipt.",
+        "tests": "41896eb7e87018ff74cfc8512153147f1ef244c9ebb7cecbbb48f6589c4d879f"
+      }
+    },
+    {
+      "at": "2026-12-20T01:51:42.528Z",
+      "command": "green",
+      "task": "T16",
+      "green": {
+        "id": "edition-proof",
+        "argv": [
+          "node",
+          "scripts/check.mjs",
+          "edition-proof"
+        ],
+        "exit": 0,
+        "match": "PASS edition-proof",
+        "outputDigest": "f80862f552610a9ce0c7a4d14dfe3d6242c0b0fbfbdb0a408d3eb673d60de607",
+        "fingerprint": "ec3975c90de30bbb70ec9d407ed31680e6a79b1739a9392eb9eabd721100c750"
+      }
+    },
+    {
+      "at": "2026-12-20T01:53:34.480Z",
+      "command": "review",
+      "task": "T16",
+      "report": {
+        "reviewer": "iris",
+        "session": "/root/iris16b",
+        "verdict": "FAIL",
+        "fingerprint": "ec3975c90de30bbb70ec9d407ed31680e6a79b1739a9392eb9eabd721100c750",
+        "observation": "A fresh rebuild catches staged tampering but reproduces renderer defects. The independent article comparison accepts hidden source text and additional visible words in three block types.",
+        "evidence": {
+          "AC1": "PASS. The sample directory failed siteDigest. A complete synthetic evidence set still failed on sample output.",
+          "AC4": "PASS for local safeguards. The verifier rebuilds outside checkouts, compares all file hashes, restricts requests to loopback and promotes only a fresh verified copy. No private release or external host tested.",
+          "AC5": "FAIL. In scripts/rendered-edition.mjs compareSection accepted <p hidden id=\"line\">A line.</p> for a visible source paragraph. It also accepted Extra before the first li in an ol and before the p in a blockquote. scripts/edition-browser.mjs layout skips nodes without boxes. Changed punctuation, reversed lists and li value overrides correctly failed.",
+          "AC6": "FAIL. compareSection accepted Extra before picture inside a figure with no source caption. The independent cover check correctly rejected a complete change from river to another valid image.",
+          "AC7": "PASS by inspection of journey, redirects, direct loads, history and end sections. No additional browser run.",
+          "AC8": "PASS for zoom evidence. The private check matches T4's 720 by 450 viewport at density 2. Omitting only WebKit zoom rejected the synthetic evidence. Hidden content gap recorded under AC5.",
+          "AC9": "PASS. The complete set at both limits reached the separate sample refusal. A total of 1000001 bytes failed evidence validation. Each engine uses fresh contexts for both script settings and sizes.",
+          "AC10": "PASS for evidence checks. Null, false and empty visual records all failed before digest validation. Disclosure checks and a reviewed stage remain mandatory for release. Actual approvals remain outstanding."
+        }
+      }
+    },
+    {
+      "at": "2026-12-20T01:53:35.239Z",
+      "command": "note",
+      "note": "Tess /root/tess16b independently confirmed hidden prose, extra words and duplicate captions in semantic comparison. Alex reproduced a hidden paragraph and stray quotation text. Actual stage compared independently without this defect."
+    },
+    {
+      "at": "2026-12-20T01:53:35.292Z",
+      "command": "retry",
+      "previous": {
+        "task": "T16",
+        "batch": true,
+        "baseline": "26399a50ceecf0001521b49593e46e043807c815bacf213c7856dece2890a867",
+        "beforeRed": "3341a8604bfced850c089a446af1cec4477eae2236d4ae730584ef9317a15992",
+        "revision": "3273d5b644bcc148b3f50962789debe11a408cf2",
+        "checks": "2dd6c86849f11569b98551c9777cb99c2cbfc251a4531f291f677230e5f7ded9",
+        "lessons": [],
+        "reviews": {},
+        "red": {
+          "id": "edition-proof",
+          "argv": [
+            "node",
+            "scripts/check.mjs",
+            "edition-proof"
+          ],
+          "exit": 1,
+          "match": "ASSERT edition-proof",
+          "outputDigest": "7aaf0b0f7722d18af8e55d3991c0e42a1ad4a943b79e9796b11471a5fc77758e",
+          "fingerprint": "c7e3a951c3e3dc1d699399eebc0027b69278f696ff239c420914a118263143da",
+          "expected": "Reversed lists, numbering overrides and six wrong frontispiece values were accepted. Missing desktop zoom checks did not block a receipt.",
+          "tests": "41896eb7e87018ff74cfc8512153147f1ef244c9ebb7cecbbb48f6589c4d879f"
+        },
+        "green": {
+          "id": "edition-proof",
+          "argv": [
+            "node",
+            "scripts/check.mjs",
+            "edition-proof"
+          ],
+          "exit": 0,
+          "match": "PASS edition-proof",
+          "outputDigest": "f80862f552610a9ce0c7a4d14dfe3d6242c0b0fbfbdb0a408d3eb673d60de607",
+          "fingerprint": "ec3975c90de30bbb70ec9d407ed31680e6a79b1739a9392eb9eabd721100c750"
+        }
+      },
+      "reason": "Close the common cause across all reader blocks. Require visible prose, exact element roles and no omitted or additional text within the reading flow."
+    },
+    {
+      "at": "2026-12-20T01:54:09.585Z",
+      "command": "red",
+      "task": "T16",
+      "red": {
+        "id": "edition-proof",
+        "argv": [
+          "node",
+          "scripts/check.mjs",
+          "edition-proof"
+        ],
+        "exit": 1,
+        "match": "ASSERT edition-proof",
+        "outputDigest": "20f3b025744711d7d27498dced67630ad1d574de0d05d8308cb156eb80d79a59",
+        "fingerprint": "9fbe1b65bf9a1f46a23761b87e0b1d826477ea40fba72d46799a55aaf18a4fe0",
+        "expected": "Hidden prose and extra content in figure, quote and list still accepted. Each must fail semantic comparison.",
+        "tests": "8991d893ae77ced6a231075745ea073a196eb04725731076e0a8863b0f1ebe32"
+      }
+    },
+    {
+      "at": "2026-12-20T01:55:27.397Z",
+      "command": "green",
+      "task": "T16",
+      "green": {
+        "id": "edition-proof",
+        "argv": [
+          "node",
+          "scripts/check.mjs",
+          "edition-proof"
+        ],
+        "exit": 0,
+        "match": "PASS edition-proof",
+        "outputDigest": "f80862f552610a9ce0c7a4d14dfe3d6242c0b0fbfbdb0a408d3eb673d60de607",
+        "fingerprint": "f0e1fb115a933e807c25873a854698c1bef8396a7ea73d4b9b7b58c58240d033"
+      }
+    },
+    {
+      "at": "2026-12-20T01:57:42.411Z",
+      "command": "review",
+      "task": "T16",
+      "report": {
+        "reviewer": "tess",
+        "session": "/root/tess16c",
+        "verdict": "PASS",
+        "fingerprint": "f0e1fb115a933e807c25873a854698c1bef8396a7ea73d4b9b7b58c58240d033",
+        "observation": "T16 rebuilds from pinned sources, compares rendered structure and bytes, and requires 42 fresh browser cases before sealing a reviewed edition. Independent synthetic probes passed. Alex reported 3/3 tests and 42/42 on the T15 dry run. Same-revision private CLI verification and human inspections remain outstanding.",
+        "evidence": {
+          "AC1": "Sample links passed. The digest and receipt rejected the sample. Omitting each of 42 expected browser records individually blocked verification.",
+          "AC4": "Reviewed file allowlist, byte comparison, local routing and release copy checks. A complete synthetic evidence set could not seal sample output.",
+          "AC5": "Positive article control passed. Changed words, hidden prose, reversed lists, altered numbering and extra text inside lists, quotes and figures were rejected.",
+          "AC6": "Rejected swapped and mixed cover sources, wrong alt text, wrong figure source and changed credit. Missing picture inspection blocked receipt.",
+          "AC7": "In all three engines with scripts on and off, /books led to Contents, Chapter 12 linked to 13 and Back restored 12.",
+          "AC8": "At 720×450 with pixel ratio 2 and through 320, 390, 844 and 390 CSS pixels, all six sample runs retained the same article without horizontal overflow. Zoom was emulated. Missing zoom evidence failed.",
+          "AC9": "Independent transfer checks accepted both limits and one byte below, rejected either limit plus one. Stale or skipped checks failed.",
+          "AC10": "The sample notice passed and altered legal wording failed. Missing disclosure confirmation and stale visual evidence blocked receipt. Real rights and release approval remain separate."
+        }
+      }
+    },
+    {
+      "at": "2026-12-20T01:57:54.581Z",
+      "command": "review",
+      "task": "T16",
+      "report": {
+        "reviewer": "iris",
+        "session": "/root/iris16c",
+        "verdict": "PASS",
+        "fingerprint": "f0e1fb115a933e807c25873a854698c1bef8396a7ea73d4b9b7b58c58240d033",
+        "observation": "The verifier rebuilds from pinned inputs, compares manuscript structure and file bytes, then requires fresh browser and inspection evidence before renaming a verified copy into place. Synthetic probes passed. Alex reports a separate 42-case real draft dry run. The same-commit private CLI run and human reviews remain outstanding. No publication decision is implied.",
+        "evidence": {
+          "AC1": "The sample output was rejected. Removing any one of 42 browser rows, skipping a case or reusing an earlier run prevented a receipt.",
+          "AC4": "Traced the output allowlist, fresh rebuild, source and copy digest comparisons, private reports and final rename. The synthetic preview returned private, no-store. No external host was tested.",
+          "AC5": "An in-memory valid section passed. Changed list start, reversed numbering, item value overrides, hidden paragraph, inert ancestor, hidden emphasis, invisible citation and extra prose inside lists, quotations and figures were rejected.",
+          "AC6": "The valid synthetic frontispiece passed. Substituting the whole picture, WebP source or JPEG fallback independently failed. The browser path tests delayed and failed pictures and a fallback. Actual placement review remains pending.",
+          "AC7": "With scripting disabled, Chromium, Firefox and WebKit resolved the legacy reader URL to Chapter 1 and followed Next to Chapter 2. Traced the real reader journey through all sections, history, redirects and 404 recovery.",
+          "AC8": "All three engines passed the synthetic 720 by 450 CSS viewport at density 2 on cover, contents, Chapter 12 and the legacy reader destination without horizontal overflow. This is zoom emulation. Missing zoom or incomplete visual evidence blocked a receipt.",
+          "AC9": "The transfer checker accepted exactly 1,000,000 bytes and rejected one byte over and an unrelated image. The receipt rejected 50,001 script bytes. The browser matrix requires both scripting settings, widths and paths per engine.",
+          "AC10": "Removing the legal exception from the sample notice failed. Missing disclosure confirmation or stale visual evidence blocked a receipt. Public permissions and owner approval remain separate."
+        }
+      }
+    },
+    {
+      "at": "2026-12-20T01:57:57.211Z",
+      "command": "finish",
+      "task": "T16",
+      "fingerprint": "f0e1fb115a933e807c25873a854698c1bef8396a7ea73d4b9b7b58c58240d033"
+    },
+    {
+      "at": "2026-12-20T01:59:36.981Z",
+      "command": "note",
+      "note": "T16 dry run against the actual T15 proof. All 42 browser cases passed including zoom, touch, contrast, JPEG fallback and 24 cold transfers. Both script modes covered 311 pictures at five viewport widths in each of three engines with no overflow. The independent comparator accepts the real edition and rejects hidden or added words and numbering errors. Rebuild and verify from a clean revision for integrated proof before convergence. Editorial, permission and remote checks remain open."
     }
   ],
   "lessons": [],
-  "budget": 2,
+  "budget": 1,
   "rounds": {
     "T4": 1,
     "T8": 1,
     "T9": 1,
     "T10": 1,
     "T12": 1,
-    "T14": 1
+    "T14": 1,
+    "T16": 2
   },
   "contract": "1f9b30af058be02606cf846a80c6f6730743ef467dfb4be645db018a5930ee0e",
   "active": null

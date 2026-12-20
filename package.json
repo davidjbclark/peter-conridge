@@ -11,6 +11,7 @@
     "build": "astro build && node scripts/check-links.mjs",
     "build:book": "node scripts/trusted-build.mjs book",
     "build:proof": "node scripts/trusted-build.mjs proof",
+    "verify:book": "node scripts/edition-proof.mjs",
     "preview": "node scripts/preview.mjs",
     "preview:proof": "node scripts/preview.mjs --private",
     "typecheck": "astro check",

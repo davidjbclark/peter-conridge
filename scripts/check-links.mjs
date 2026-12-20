@@ -2,8 +2,9 @@ import { readFileSync } from 'node:fs'
 import { load } from 'cheerio'
 import { readRoutes } from './routes.mjs'
 import { checkHints, checkTransfers, pagePictures } from './transfer-budget.mjs'
+import { compareCover, compareSection, siteDigest } from './rendered-edition.mjs'
 
-export function checkLinks(root, view) {
+export function checkLinks(root, view, baseline) {
   const { files, redirects } = readRoutes(root)
   const pages = new Map()
   for (const [path, file] of files) {
@@ -36,6 +37,17 @@ export function checkLinks(root, view) {
           throw new Error(`Missing anchor in ${path}: ${link}`)
         }
       }
+    }
+  }
+  if (baseline) {
+    if (baseline.frontispiece !== undefined) compareCover(pages.get('/'), baseline)
+    for (const section of baseline.sections) {
+      const $ = pages.get('/' + section.id.replace('chapter-', 'chapter/') + '/')
+      if (!$) throw new Error('Missing rendered section')
+      compareSection($, section, baseline.images)
+    }
+    if (baseline.reference && siteDigest(root) !== siteDigest(baseline.reference)) {
+      throw new Error('Edition output changed')
     }
   }
   return totals

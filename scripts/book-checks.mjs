@@ -129,6 +129,13 @@ export const required = {
       'stages a fresh private proof and a separate reviewed edition after an interrupted render',
     ],
   },
+  'edition-proof': {
+    'tests/edition-proof.test.ts': [
+      'compares ordered text, emphasis, verse, list numbering, citations and picture placements',
+      'rejects swapped image bytes, metadata, unexpected files and changed routing on a staged copy',
+      'issues a private receipt only for reviewed unchanged bytes and complete fresh real reader evidence',
+    ],
+  },
 }
 
 const suites = Object.values(required).flatMap(Object.entries)

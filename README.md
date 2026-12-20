@@ -354,3 +354,41 @@ Both modes leave the rendered files in `site/` with a private
 stage. After interruption, disregard any leftover `.reader-*` work
 directories and retry with a new output path. Keep all stages private
 until the separate edition checks, rights and release decision are complete.
+
+## Verify the staged edition
+
+Install the three local Playwright browsers as for the sample. Use the
+same clean revisions and private JSON request that produced the stage.
+
+```sh
+npm run --silent verify:book -- REQUEST
+```
+
+The verifier repeats the source checks and rebuilds in private scratch
+space. It compares the ordered text, emphasis, lists, figures and credits
+against the independent source record. It also compares the complete file
+inventory and actual bytes with the fresh build. Chromium, Firefox and
+WebKit then exercise the site over loopback with fresh cold measurements
+for both script settings. Any change to the site invalidates the result.
+
+A new `verification-*.json` report beside `stage.json` records both
+revisions, the site digest, browser results and pending inspections.
+Use these reports privately. A proof can be inspected while reviews are
+pending. It cannot produce a release. Rebuild with `build:book` once
+the source reviews are complete.
+
+For a reviewed stage, inspect the cover, chapters and all picture
+placements on narrow and wide screens against the originals. After the
+inspection, add the following fields to the same request. Use absolute
+paths outside all checkouts and keep the evidence outside the site.
+
+| Field | Required evidence |
+| --- | --- |
+| `privateDetails` | Path to a private JSON array of nonempty strings to exclude from the site. Check for other disclosures by hand. |
+| `visual` | Path to a separate JSON record containing `code`, `content` and `digest` from the inspected report, the named `reviewer` and individual confirmations `cover`, `chapters` and `pictures`. Set each to true only after inspection. |
+| `release` | A new directory outside the stage and checkouts. Omit this field to run verification alone. |
+
+Run verification again. It performs new checks on the same bytes. For a
+successful release request, the new directory contains a static `site/`
+and a private `receipt.json`. Keep the receipt separate from host files.
+These commands never publish. Rights and owner approval remain separate.
