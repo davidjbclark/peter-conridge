@@ -1327,6 +1327,104 @@
           }
         ]
       }
+    },
+    {
+      "task": "T15",
+      "baseline": "498c1ca46ec982025c837cd307ad37277752628191066e3b9fb2fb5cb3213ac0",
+      "beforeRed": "498c1ca46ec982025c837cd307ad37277752628191066e3b9fb2fb5cb3213ac0",
+      "checks": "2dd6c86849f11569b98551c9777cb99c2cbfc251a4531f291f677230e5f7ded9",
+      "revision": "ee0f20251486cca52e1d009833543d0406a40d39",
+      "batch": true,
+      "preflight": "T15. checkLinks accepted a missing phone-sized cover candidate when only srcset pointed to it. Reject this stale stage and any substituted sample or dirty source. No lessons. Separate draft proof path on loopback only. Approval for a real release absent.",
+      "lessons": [],
+      "reviews": {
+        "tess": {
+          "reviewer": "tess",
+          "session": "/root/tess15",
+          "verdict": "PASS",
+          "fingerprint": "5309817cefc3d1c1287053305e25340ab097514df92202eb33be9d9cc4d7bb44",
+          "observation": "T15 stages the checked edition from pinned Astro templates in a disposable sibling, rechecks clean revisions and renames a complete directory into a new location. The CLI never promotes a release. Alex supplied the 3/3 passing runner result. I reviewed the full change and ran synthetic probes only. Preview checks stage kind and routes. T16 must independently verify the staged files. Real manuscript, live CI and release remain unverified here.",
+          "evidence": {
+            "AC1": "Chromium with scripting off at 390px returned five labelled sample pages with HTTP 200 and one h1 each. The private schema refused the sample, and the gate rejected omitted and skipped trusted-build cases.",
+            "AC3": "The sample command stays separate from both staging commands. Missing book input exited 1. The build has no deployment operation. The supplied suite covers interrupted rendering, retry and refusal to overwrite an earlier stage.",
+            "AC4": "Read the checks for independent manifest hashes, separate checkouts, canonical paths, linked files and clean revisions. A missing proof request exited 1 without echoing its path. Private preview refused a non-loopback host.",
+            "AC5": "An in-memory 21-section edition retained an opening picture, original heading, paragraph, illustration and continuation in order. Reversing the sections, dropping the heading or attaching a figure to another chapter failed validation. The reviewed path requests both sets of source approvals.",
+            "AC6": "Withholding each of three responsive cover or detail candidates in memory made checkLinks fail. Restoring them passed. The schema refused an external source, a relative escape and executable alt text. All inspected sample images loaded with alternatives.",
+            "AC10": "The five inspected pages retained personal reading permission, reserved rights and legal exceptions. The private proof uses a distinct label. The supplied tests exercise a credited picture, unreviewed proof and refusal of an unreviewed book. Publication approval remains separate."
+          }
+        },
+        "iris": {
+          "reviewer": "iris",
+          "session": "/root/iris15",
+          "verdict": "PASS",
+          "fingerprint": "5309817cefc3d1c1287053305e25340ab097514df92202eb33be9d9cc4d7bb44",
+          "observation": "T15 staging passes within the local synthetic scope. Only a successful render and final clean revision checks reach the stage rename. An in-memory corrupt PNG probe showed Promise.all can reject before another worker finishes six picture files. Those writes can recreate private scratch files after cleanup. They cannot create a completed stage or release. Waiting for all image workers before cleanup would avoid this residue. Real manuscript checks, live controls and release approval remain outside this review.",
+          "evidence": {
+            "AC1": "Checked the sample links and loaded the sample in Chromium at 390 px with scripting off. Its label persisted through navigation and refresh. The private validator rejected sample.json and the CLI refused missing and sample requests.",
+            "AC3": "Inspected the workflow and package scripts. Public checks retain the sample build. The trusted commands only stage files and provide no publish or merge path. Live GitHub behaviour was not exercised.",
+            "AC4": "Traced explicit Git revisions, complete private tree and manifest comparison, link checks, fresh sibling staging, final cleanliness checks and rename. The CLI refused invalid inputs with generic diagnostics and refused non-loopback private preview. The supplied green suite covers interruption, retry and refusal to replace a prior stage.",
+            "AC5": "The schema accepted a synthetic 21-section edition with opening artwork and a second introduction heading. It rejected reordered sections, a missing source heading and active markup. Traced reviewed mode through source reconstruction and individual text decisions.",
+            "AC6": "The validator refused external image data, invalid figure IDs and a forward passage reference. Sample Chapters 1 and 12 had one h1, no broken images and no horizontal overflow in the browser probe. The render checks each master digest and each generated link candidate.",
+            "AC10": "Blank reviewers were refused. Proof and reviewed labels are distinct, neither path creates a release, and the personal reading notice appeared on the introduction and both sampled chapters. Publication rights remain unverified."
+          }
+        }
+      },
+      "red": {
+        "id": "trusted-build",
+        "argv": [
+          "node",
+          "scripts/check.mjs",
+          "trusted-build"
+        ],
+        "exit": 1,
+        "match": "ASSERT trusted-build",
+        "outputDigest": "94ff72338976a5b5a950a2e85072c1a00d414eeb09e6db6f33967d121f4806fb",
+        "fingerprint": "dcc51e6eaf8903a87dc76baa02f6641f1c282a3e059c9f05ee708e97d0f468c5",
+        "expected": "With one required file missing at a time, checkLinks accepts river-360.webp, landing-small.webp and landing-720.webp despite live srcset references.",
+        "tests": "c1632387a4bfd3a381e0874ecaf88a893eb059f432f7e49c705068a64dd3d73c"
+      },
+      "green": {
+        "id": "trusted-build",
+        "argv": [
+          "node",
+          "scripts/check.mjs",
+          "trusted-build"
+        ],
+        "exit": 0,
+        "match": "PASS trusted-build",
+        "outputDigest": "fa73ddabd1fe22c6e7901783d1b4331af271a9c6d9bb5cb7e4a06a5e45426918",
+        "fingerprint": "5309817cefc3d1c1287053305e25340ab097514df92202eb33be9d9cc4d7bb44"
+      },
+      "verified": {
+        "fingerprint": "5309817cefc3d1c1287053305e25340ab097514df92202eb33be9d9cc4d7bb44",
+        "results": [
+          {
+            "id": "private-sources",
+            "argv": [
+              "node",
+              "--input-type=module",
+              "-e",
+              "import { git } from './.lemmings/engine/files.mjs'; const paths = git('ls-files', '--cached', '--others', '--exclude-standard', '-z').split('\\0'); if (paths.some(p => /\\.(pdf|docx)$|^book-private\\//i.test(p))) { console.error('Private book source in Git'); process.exit(1) } console.log('Book source check passed')"
+            ],
+            "exit": 0,
+            "match": "Book source check passed",
+            "outputDigest": "421daef1160b0ddee94b47ef31a40a5131cf80477c2803afb021e0efebe3d994",
+            "fingerprint": "5309817cefc3d1c1287053305e25340ab097514df92202eb33be9d9cc4d7bb44"
+          },
+          {
+            "id": "sample-verification",
+            "argv": [
+              "node",
+              "scripts/check.mjs",
+              "all"
+            ],
+            "exit": 0,
+            "match": "PASS sample-verification",
+            "outputDigest": "4a372085b868b038c48efd6f0017d5fac0162eed24482965b61cd40a0f778641",
+            "fingerprint": "5309817cefc3d1c1287053305e25340ab097514df92202eb33be9d9cc4d7bb44"
+          }
+        ]
+      }
     }
   ],
   "history": [
@@ -3280,10 +3378,99 @@
       "command": "finish",
       "task": "T14",
       "fingerprint": "498c1ca46ec982025c837cd307ad37277752628191066e3b9fb2fb5cb3213ac0"
+    },
+    {
+      "at": "2026-12-20T01:20:29.470Z",
+      "command": "start",
+      "task": "T15",
+      "batch": true,
+      "lessons": []
+    },
+    {
+      "at": "2026-12-20T01:23:24.364Z",
+      "command": "red",
+      "task": "T15",
+      "red": {
+        "id": "trusted-build",
+        "argv": [
+          "node",
+          "scripts/check.mjs",
+          "trusted-build"
+        ],
+        "exit": 1,
+        "match": "ASSERT trusted-build",
+        "outputDigest": "94ff72338976a5b5a950a2e85072c1a00d414eeb09e6db6f33967d121f4806fb",
+        "fingerprint": "dcc51e6eaf8903a87dc76baa02f6641f1c282a3e059c9f05ee708e97d0f468c5",
+        "expected": "With one required file missing at a time, checkLinks accepts river-360.webp, landing-small.webp and landing-720.webp despite live srcset references.",
+        "tests": "c1632387a4bfd3a381e0874ecaf88a893eb059f432f7e49c705068a64dd3d73c"
+      }
+    },
+    {
+      "at": "2026-12-20T01:29:10.098Z",
+      "command": "green",
+      "task": "T15",
+      "green": {
+        "id": "trusted-build",
+        "argv": [
+          "node",
+          "scripts/check.mjs",
+          "trusted-build"
+        ],
+        "exit": 0,
+        "match": "PASS trusted-build",
+        "outputDigest": "fa73ddabd1fe22c6e7901783d1b4331af271a9c6d9bb5cb7e4a06a5e45426918",
+        "fingerprint": "5309817cefc3d1c1287053305e25340ab097514df92202eb33be9d9cc4d7bb44"
+      }
+    },
+    {
+      "at": "2026-12-20T01:31:15.292Z",
+      "command": "review",
+      "task": "T15",
+      "report": {
+        "reviewer": "tess",
+        "session": "/root/tess15",
+        "verdict": "PASS",
+        "fingerprint": "5309817cefc3d1c1287053305e25340ab097514df92202eb33be9d9cc4d7bb44",
+        "observation": "T15 stages the checked edition from pinned Astro templates in a disposable sibling, rechecks clean revisions and renames a complete directory into a new location. The CLI never promotes a release. Alex supplied the 3/3 passing runner result. I reviewed the full change and ran synthetic probes only. Preview checks stage kind and routes. T16 must independently verify the staged files. Real manuscript, live CI and release remain unverified here.",
+        "evidence": {
+          "AC1": "Chromium with scripting off at 390px returned five labelled sample pages with HTTP 200 and one h1 each. The private schema refused the sample, and the gate rejected omitted and skipped trusted-build cases.",
+          "AC3": "The sample command stays separate from both staging commands. Missing book input exited 1. The build has no deployment operation. The supplied suite covers interrupted rendering, retry and refusal to overwrite an earlier stage.",
+          "AC4": "Read the checks for independent manifest hashes, separate checkouts, canonical paths, linked files and clean revisions. A missing proof request exited 1 without echoing its path. Private preview refused a non-loopback host.",
+          "AC5": "An in-memory 21-section edition retained an opening picture, original heading, paragraph, illustration and continuation in order. Reversing the sections, dropping the heading or attaching a figure to another chapter failed validation. The reviewed path requests both sets of source approvals.",
+          "AC6": "Withholding each of three responsive cover or detail candidates in memory made checkLinks fail. Restoring them passed. The schema refused an external source, a relative escape and executable alt text. All inspected sample images loaded with alternatives.",
+          "AC10": "The five inspected pages retained personal reading permission, reserved rights and legal exceptions. The private proof uses a distinct label. The supplied tests exercise a credited picture, unreviewed proof and refusal of an unreviewed book. Publication approval remains separate."
+        }
+      }
+    },
+    {
+      "at": "2026-12-20T01:31:45.978Z",
+      "command": "review",
+      "task": "T15",
+      "report": {
+        "reviewer": "iris",
+        "session": "/root/iris15",
+        "verdict": "PASS",
+        "fingerprint": "5309817cefc3d1c1287053305e25340ab097514df92202eb33be9d9cc4d7bb44",
+        "observation": "T15 staging passes within the local synthetic scope. Only a successful render and final clean revision checks reach the stage rename. An in-memory corrupt PNG probe showed Promise.all can reject before another worker finishes six picture files. Those writes can recreate private scratch files after cleanup. They cannot create a completed stage or release. Waiting for all image workers before cleanup would avoid this residue. Real manuscript checks, live controls and release approval remain outside this review.",
+        "evidence": {
+          "AC1": "Checked the sample links and loaded the sample in Chromium at 390 px with scripting off. Its label persisted through navigation and refresh. The private validator rejected sample.json and the CLI refused missing and sample requests.",
+          "AC3": "Inspected the workflow and package scripts. Public checks retain the sample build. The trusted commands only stage files and provide no publish or merge path. Live GitHub behaviour was not exercised.",
+          "AC4": "Traced explicit Git revisions, complete private tree and manifest comparison, link checks, fresh sibling staging, final cleanliness checks and rename. The CLI refused invalid inputs with generic diagnostics and refused non-loopback private preview. The supplied green suite covers interruption, retry and refusal to replace a prior stage.",
+          "AC5": "The schema accepted a synthetic 21-section edition with opening artwork and a second introduction heading. It rejected reordered sections, a missing source heading and active markup. Traced reviewed mode through source reconstruction and individual text decisions.",
+          "AC6": "The validator refused external image data, invalid figure IDs and a forward passage reference. Sample Chapters 1 and 12 had one h1, no broken images and no horizontal overflow in the browser probe. The render checks each master digest and each generated link candidate.",
+          "AC10": "Blank reviewers were refused. Proof and reviewed labels are distinct, neither path creates a release, and the personal reading notice appeared on the introduction and both sampled chapters. Publication rights remain unverified."
+        }
+      }
+    },
+    {
+      "at": "2026-12-20T01:31:49.961Z",
+      "command": "finish",
+      "task": "T15",
+      "fingerprint": "5309817cefc3d1c1287053305e25340ab097514df92202eb33be9d9cc4d7bb44"
     }
   ],
   "lessons": [],
-  "budget": 3,
+  "budget": 2,
   "rounds": {
     "T4": 1,
     "T8": 1,

@@ -1,7 +1,7 @@
-import { createReadStream } from 'node:fs'
+import { createReadStream, readFileSync } from 'node:fs'
 import { readFile, stat } from 'node:fs/promises'
 import { createServer } from 'node:http'
-import { extname } from 'node:path'
+import { extname, join } from 'node:path'
 import { parseArgs } from 'node:util'
 import { gzipSync } from 'node:zlib'
 import { readRoutes } from './routes.mjs'
@@ -10,6 +10,7 @@ const { values } = parseArgs({
   options: {
     host: { type: 'string', default: '127.0.0.1' },
     port: { type: 'string', default: '4321' },
+    private: { type: 'string' },
   },
 })
 const types = {
@@ -23,8 +24,21 @@ const types = {
   '.png': 'image/png',
   '.woff2': 'font/woff2',
 }
-const { files, redirects } = readRoutes('build/preview')
+function preview() {
+  if (values.private === undefined) return readRoutes('build/preview')
+  try {
+    if (values.host !== '127.0.0.1') throw new Error()
+    const stage = JSON.parse(readFileSync(join(values.private, 'stage.json'), 'utf8'))
+    if (!['book', 'proof'].includes(stage.kind)) throw new Error()
+    return readRoutes(join(values.private, 'site'))
+  } catch {
+    throw new Error('Private preview requires a complete local stage and loopback address')
+  }
+}
+
+const { files, redirects } = preview()
 const server = createServer(async (request, response) => {
+  if (values.private !== undefined) response.setHeader('Cache-Control', 'private, no-store')
   const path = request.url.split('?')[0]
   if (redirects.has(path)) {
     response.writeHead(301, { Location: redirects.get(path) }).end()
@@ -52,5 +66,6 @@ const server = createServer(async (request, response) => {
   }
 })
 server.listen(Number(values.port), values.host, () => {
-  console.log(`Sample preview at http://${values.host}:${server.address().port}/`)
+  const label = values.private === undefined ? 'Sample preview' : 'Private preview'
+  console.log(`${label} at http://${values.host}:${server.address().port}/`)
 })

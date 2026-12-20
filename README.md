@@ -313,3 +313,44 @@ in `pictureApprovals`. Leave unresolved entries pending. Run
 `node scripts/image-placements.mjs reviewed PICTURES INVENTORY OBSERVATIONS`
 to require both sets of review records. Neither check grants publication
 permission.
+
+## Stage the book privately
+
+Use a clean code checkout at the chosen commit with the locked dependencies
+installed. Keep the private checkout, request and evidence on restricted
+local storage. Choose a **new** output path outside every checkout, under
+an existing private directory. Both staging commands read the source
+checkout and build in a disposable sibling of that output path.
+
+Prepare a private JSON request. Use absolute paths without symbolic links.
+
+| Field | Value |
+| --- | --- |
+| `edition`, `author` | `The Meeting of the Waters` and `Peter Conridge` |
+| `code`, `content` | Full 40-character Git commit IDs of the code and private sources |
+| `checkout` | Clean private source checkout |
+| `files` | Independent inventory of every tracked content file, each with its relative `path` and lowercase `sha256`, as in the recovery check |
+| `inventory`, `observations` | Paths to the original inventory and independent picture observations used in conversion |
+| `output` | Path for this stage only |
+| `review` | Required for a reviewed build. Record the confirmed `code` and `content` revisions with the named `reviewer`. |
+
+For a local reading copy while individual reviews are outstanding, replace
+REQUEST with the private request file and OUTPUT with its chosen directory.
+
+```sh
+npm run --silent build:proof -- REQUEST
+npm run --silent preview:proof -- OUTPUT --port 4323
+```
+
+Open `http://127.0.0.1:4323/` on the same machine. The server binds only
+to loopback. Stop it with Ctrl+C. This copy carries a **Private proof**
+label and cannot qualify for release. It still requires the draft
+reconciliation, matching file inventory and exact clean revisions.
+
+After both reviews and the full source comparison, use a fresh request
+and output directory for `npm run --silent build:book -- REQUEST`.
+Both modes leave the rendered files in `site/` with a private
+`stage.json` alongside them. A failed build cannot replace an earlier
+stage. After interruption, disregard any leftover `.reader-*` work
+directories and retry with a new output path. Keep all stages private
+until the separate edition checks, rights and release decision are complete.

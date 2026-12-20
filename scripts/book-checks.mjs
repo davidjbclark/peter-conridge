@@ -122,6 +122,13 @@ export const required = {
       'refuses disclosures in prose, metadata, alternatives, filenames and output bytes without echoing them',
     ],
   },
+  'trusted-build': {
+    'tests/trusted-build.test.ts': [
+      'rejects missing responsive cover candidates and requires pinned clean independent inputs',
+      'refuses missing detail variants, sample substitution, unsafe assets and executable manuscript data',
+      'stages a fresh private proof and a separate reviewed edition after an interrupted render',
+    ],
+  },
 }
 
 const suites = Object.values(required).flatMap(Object.entries)

@@ -15,6 +15,9 @@ export function checkLinks(root, view) {
   for (const [path, $] of pages) {
     const base = new URL(path, 'https://preview.invalid')
     const pictures = pagePictures($, base)
+    for (const candidate of pictures) {
+      if (!files.has(candidate)) throw new Error('Missing picture candidate')
+    }
     checkHints($, base, pictures)
     if (view?.path === path) totals = checkTransfers($, pictures, view)
     for (const node of $('[href], [src]')) {

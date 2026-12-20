@@ -1,7 +1,7 @@
 ---
 import Page from '../components/Page.astro'
 import Photo from '../components/Photo.astro'
-import { images, sections } from '../book'
+import { edition, images, sections } from '../book'
 
 export function getStaticPaths() {
   return sections.map(({ href }, index) => ({
@@ -17,7 +17,9 @@ const next = sections[index + 1]
 // Keep any opening plates before the title in both reading and visual order.
 const opening = section.blocks.findIndex((block) => block.type !== 'figure')
 const title = { type: 'title' as const, text: section.title }
-const blocks = [...section.blocks.slice(0, opening), title, ...section.blocks.slice(opening)]
+const blocks = edition.sample
+  ? [...section.blocks.slice(0, opening), title, ...section.blocks.slice(opening)]
+  : section.blocks
 ---
 <Page title={section.title}>
   <article id={section.id}>
@@ -26,6 +28,7 @@ const blocks = [...section.blocks.slice(0, opening), title, ...section.blocks.sl
       const { id } = block
       switch (block.type) {
         case 'heading':
+          if (position === opening) return <h1 id={id}>{block.text}</h1>
           return <h2 id={id}>{block.text}</h2>
         case 'paragraph':
           return <p id={id}>{block.runs.map((run) => typeof run === 'string' ? run : <em>{run.em}</em>)}</p>

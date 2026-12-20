@@ -1,5 +1,6 @@
 ---
 import '../styles/book.css'
+import { edition } from '../book'
 
 interface Props {
   title?: string
@@ -13,14 +14,14 @@ const book = 'The Meeting of the Waters'
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="robots" content="noindex,nofollow" />
-    <title>{[title, book, 'Peter Conridge', 'Sample edition'].filter(Boolean).join(' · ')}</title>
+    {edition.label && <meta name="robots" content="noindex,nofollow" />}
+    <title>{[title, book, 'Peter Conridge', edition.label].filter(Boolean).join(' · ')}</title>
   </head>
   <body>
     <div class:list={['page', { spread: !title }]}>
       <!-- Explicit tab stops keep links reachable in WebKit with link tabbing off. -->
       <a class="skip" href="#Reading" tabindex="0">Skip to content</a>
-      <p class="edition">Sample edition <span>Invented text and pictures</span></p>
+      {edition.label && <p class="edition">{edition.label} {edition.sample && <span>Invented text and pictures</span>}</p>}
       {title && (
         <nav class="running" aria-label="Book">
           <a href="/" tabindex="0">{book}</a>
