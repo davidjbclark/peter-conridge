@@ -1,0 +1,84 @@
+{
+  "id": "cloudflare-reader",
+  "kind": "feature",
+  "risk": "high",
+  "tags": [
+    "book",
+    "ci",
+    "hosting",
+    "rights"
+  ],
+  "source": "Owner request on 20 December 2026. “im not seeing the benefit of storing the real book and sample separately. i think just put all content in the main public github repo and use github actions to deploy it to cloudflare.” Owner selected “Use the exact finished static website instead of editable source”. This supersedes the sample-only publication and hosting constraints in river-exe for the reviewed website.",
+  "requirements": {
+    "outcome": "A clean clone includes the complete static edition that is live on Cloudflare. GitHub Actions checks the edition and publishes that same directory after protected main passes.",
+    "exclusions": [
+      "Keep original PDFs, full-resolution masters, editable manuscripts, credentials, private review and recovery material outside public history and deployment. Leave the existing backup intact.",
+      "Do not deploy synthetic fixtures, build an editable edition, alter the book or change rights notices. No new hosting provider or paid feature."
+    ],
+    "questions": [],
+    "criteria": [
+      {
+        "id": "AC1",
+        "given": "The reviewed release and a clean public clone",
+        "when": "A maintainer follows the README and previews the default site without private inputs",
+        "then": "All 2,205 reviewed paths and bytes match the initial edition, including all chapters, notes, web images, credits, fonts, notices and eight old redirects.",
+        "effects": "Only the reviewed web edition becomes public. Existing synthetic examples may remain as internal test fixtures."
+      },
+      {
+        "id": "AC2",
+        "given": "A proposed update or outgoing history, including files removed in a later commit",
+        "when": "A new or changed website file is checked",
+        "then": "Verify web paths and bytes against the approved edition and reject missing, substituted, extra or linked files. Reject unreviewed binaries and private sources throughout outgoing commits.",
+        "effects": "A refused change cannot publish. Keep the working release available. Keep the protection against private data elsewhere in the repository."
+      },
+      {
+        "id": "AC3",
+        "given": "A push or pull request and the existing protected Book checks",
+        "when": "GitHub verifies the revision",
+        "then": "Run the existing checks and verify the actual static reader, navigation, photographs and access in Chromium, Firefox and WebKit. Fail on missing, failed or skipped checks.",
+        "effects": "PR and fork checks receive no deployment credentials. Existing branch protection and unrelated integrations stay unchanged."
+      },
+      {
+        "id": "AC4",
+        "given": "A successful check of the current protected main revision",
+        "when": "The authorised GitHub Actions job deploys",
+        "then": "Deploy exactly the verified static directory to the existing Cloudflare Worker. Never deploy PRs, forks, other branches, stale or incomplete revisions, or any other directory.",
+        "effects": "Serialize releases. Restrict credentials to publishing. Verify both live HTTPS names, a chapter, a photograph, legacy redirects and missing pages. Record failures and keep the last good edition available for restoration."
+      }
+    ]
+  },
+  "design": {
+    "owner": "Alex coordinates verification and release. Ben owns reader and workflow changes.",
+    "decision": "Track site/ as the website with exact Git bytes. Pin its approved inventory outside the upload directory, verify exact paths, formats and bytes throughout outgoing history, and make the default local preview read it. Preserve the sample as a test fixture. Run existing checks plus real site verification before the protected Book checks gate. Use an isolated main-only publishing job, an environment restricted to protected main and a dedicated Cloudflare Workers Scripts Write credential. Pin dependencies, disable checkout credential persistence, compare current main again immediately before upload, and deploy site/ only. Keep the two custom domains on the existing Worker. Test the published URLs. The initial snapshot is the previously verified public version and supplies a rollback copy. Keep the reviewed site SHA-256 digest independent of generated file lists, anchored to the known public edition. Require a separate owner review before any change to this anchor. Bind each allowed site snapshot to that anchor, check the actual clean checkout again immediately before upload, and reject a replacement picture even when its inventory was regenerated. Use a single production concurrency group without interrupting an in-progress deployment. Hold it from the fresh main comparison through the upload, live checks and any rollback.",
+    "failure": "Missing credentials or evidence, unknown triggers, failed checks and a superseding main block release. A failed upload or live verification must remain visible. Recheck the current version before reverting a changed release. Never roll back a refusal or a newer deployment."
+  },
+  "tasks": [
+    {
+      "id": "T1",
+      "summary": "Publish the reviewed static tree in Git, inspect outgoing content and make it the default preview. Configure the internal sample server explicitly so existing tests do not use the live edition.",
+      "criteria": [
+        "AC1",
+        "AC2"
+      ],
+      "check": "static-edition",
+      "tests": [
+        "tests/static-edition.test.ts"
+      ]
+    },
+    {
+      "id": "T2",
+      "summary": "Verify the real reader in GitHub Actions and publish only the checked protected main revision to Cloudflare. Include each engine’s real-reader browser result in the gate. Prove that omitting just the real-reader Firefox result fails. Test a stale main queued behind an earlier deployment.",
+      "criteria": [
+        "AC3",
+        "AC4"
+      ],
+      "check": "cloudflare-publish",
+      "tests": [
+        "tests/cloudflare-publish.test.ts",
+        "tests/book-checks.test.ts",
+        "tests/protected-main.test.ts",
+        "tests/static-reader.spec.ts"
+      ]
+    }
+  ]
+}

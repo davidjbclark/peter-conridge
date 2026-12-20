@@ -1,0 +1,91 @@
+{
+  "id": "cloudflare-reader",
+  "stage": "planning",
+  "approvals": {
+    "requirements": {
+      "at": "2026-12-20T16:39:49.494Z",
+      "hash": "9c5f4c68abe42fb0cb2f5c14c4e4f22360c9179a83e60fcedc230b9da5055068",
+      "phase": "requirements",
+      "by": "Owner requested the complete public edition and Actions deployment and selected the exact static website, excluding original PDFs, masters and review material, on 20 December 2026."
+    },
+    "design": {
+      "at": "2026-12-20T16:43:42.142Z",
+      "hash": "1400e8b336a06d38d9fb4f111b6d9b2995cc230093e2b48082eb54eb16da2012",
+      "phase": "design",
+      "by": "Owner 20 December 2026 approved static site under site/, three browser checks, deployment only after protected main passes, and main-only production environment. Approve both steps through protected merge and deployment."
+    },
+    "tasks": {
+      "at": "2026-12-20T16:43:42.255Z",
+      "hash": "cf47b03ee198b35eabf74739ab8661a8836f78268635aedb9aa186a7ceff7030",
+      "phase": "tasks",
+      "by": "Owner 20 December 2026 approved both specific tasks through PR, protected merge and deployment."
+    }
+  },
+  "planReviews": {
+    "design": {
+      "at": "2026-12-20T16:41:59.044Z",
+      "hash": "1400e8b336a06d38d9fb4f111b6d9b2995cc230093e2b48082eb54eb16da2012",
+      "phase": "design",
+      "by": "Tess /root/tess_static_plan rechecked the fixed design. PASS. An independent site digest prevents self-approving image changes. Serialize through live checks and rollback, checking current main inside the lock."
+    },
+    "tasks": {
+      "at": "2026-12-20T16:43:42.199Z",
+      "hash": "cf47b03ee198b35eabf74739ab8661a8836f78268635aedb9aa186a7ceff7030",
+      "phase": "tasks",
+      "by": "Tess /root/tess_static_plan PASS after correction. T1 separate explicit fixture server. T2 real static-reader Playwright tests, negative Firefox gate and stale main checks."
+    }
+  },
+  "done": [],
+  "history": [
+    {
+      "at": "2026-12-20T16:39:49.494Z",
+      "command": "approve",
+      "hash": "9c5f4c68abe42fb0cb2f5c14c4e4f22360c9179a83e60fcedc230b9da5055068",
+      "phase": "requirements",
+      "by": "Owner requested the complete public edition and Actions deployment and selected the exact static website, excluding original PDFs, masters and review material, on 20 December 2026."
+    },
+    {
+      "at": "2026-12-20T16:41:59.044Z",
+      "command": "plan-review",
+      "hash": "1400e8b336a06d38d9fb4f111b6d9b2995cc230093e2b48082eb54eb16da2012",
+      "phase": "design",
+      "by": "Tess /root/tess_static_plan rechecked the fixed design. PASS. An independent site digest prevents self-approving image changes. Serialize through live checks and rollback, checking current main inside the lock."
+    },
+    {
+      "at": "2026-12-20T16:43:42.142Z",
+      "command": "approve",
+      "hash": "1400e8b336a06d38d9fb4f111b6d9b2995cc230093e2b48082eb54eb16da2012",
+      "phase": "design",
+      "by": "Owner 20 December 2026 approved static site under site/, three browser checks, deployment only after protected main passes, and main-only production environment. Approve both steps through protected merge and deployment."
+    },
+    {
+      "at": "2026-12-20T16:43:42.199Z",
+      "command": "plan-review",
+      "hash": "cf47b03ee198b35eabf74739ab8661a8836f78268635aedb9aa186a7ceff7030",
+      "phase": "tasks",
+      "by": "Tess /root/tess_static_plan PASS after correction. T1 separate explicit fixture server. T2 real static-reader Playwright tests, negative Firefox gate and stale main checks."
+    },
+    {
+      "at": "2026-12-20T16:43:42.255Z",
+      "command": "approve",
+      "hash": "cf47b03ee198b35eabf74739ab8661a8836f78268635aedb9aa186a7ceff7030",
+      "phase": "tasks",
+      "by": "Owner 20 December 2026 approved both specific tasks through PR, protected merge and deployment."
+    },
+    {
+      "at": "2026-12-20T16:43:42.321Z",
+      "command": "batch",
+      "limit": 2,
+      "authorisation": "Owner explicit reply to testing through merge without stopping at failing tests: Approve both steps through protected merge and deployment"
+    },
+    {
+      "at": "2026-12-20T16:44:03.500Z",
+      "command": "note",
+      "note": "Hosting verified on 20 December 2026. Both names passed 2222 cases. Begin T1 by registering static-edition and cloudflare-publish in project checks before start. Both tasks explicitly approved through PR and protected merge."
+    }
+  ],
+  "lessons": [],
+  "budget": 2,
+  "rounds": {},
+  "contract": "cf47b03ee198b35eabf74739ab8661a8836f78268635aedb9aa186a7ceff7030"
+}

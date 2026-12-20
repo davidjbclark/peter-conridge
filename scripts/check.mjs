@@ -138,7 +138,8 @@ function check(name) {
   if (requested === 'all') {
     return Object.entries(required[name]).flatMap(([file, titles]) => checkFile(file, titles))
   }
-  const { tasks } = JSON.parse(readFileSync('specs/river-exe/spec.json', 'utf8'))
+  const tasks = ['river-exe', 'cloudflare-reader'].flatMap(id =>
+    JSON.parse(readFileSync(`specs/${id}/spec.json`, 'utf8')).tasks)
   const files = tasks.find((task) => task.check === name)?.tests
   if (!files?.length) throw new Error('Unknown or empty check')
   for (const file of files) {
