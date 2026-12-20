@@ -94,10 +94,9 @@ for the separate private conversion and release process.
 
 ## Before a public push, rename or merge
 
-**Hold all three operations.** The last inspection found an inactive AWS hook
-and no GitHub deployment workflow or Pages site. External deployments through
-installed integrations including Netlify and Travis CI remain unverified.
-An HTTP error from a hook does not establish that deploying is disabled.
+**Hold each operation until its checks pass.** Confirm the installed apps
+on this repository as well as the deployment settings. An HTTP error from
+a hook does not establish that deploying is disabled.
 
 Use fresh observations from the owner's authenticated `gh` account. Keep
 sanitised JSON evidence outside the repository. The following commands only
@@ -140,8 +139,15 @@ check local inputs. They do not grant approval or change GitHub.
    zero required approvals and no bypass, direct pushes, force pushes or
    deletion. Read back the default and protection settings. Run
    `node scripts/protected-main.mjs protection FILE` with repository,
-   defaultBranch, branch and protection. Keep the PR in draft while any
-   control is missing. Use the owner's `gh` account for all PR writes.
+   defaultBranch, branch and protection. If the REST response omits
+   `bypass_pull_request_allowances`, include the GraphQL `data.repository`
+   object as `graph` in both the protection and automatic merge evidence.
+   Query `nameWithOwner`, `defaultBranchRef.name` and the default ref's
+   `branchProtectionRule` with its `pattern` and
+   `bypassPullRequestAllowances(first: 100) { totalCount nodes { id } pageInfo { hasNextPage } }`.
+   Verify the rule is for this repository's `main` and the list is empty.
+   Missing or conflicting evidence keeps the PR in draft. Use the owner's
+   `gh` account for all PR writes.
 
 See [synthetic evidence shapes](tests/protected-main.test.ts) and run
 `node scripts/check.mjs protected-main` to exercise these checks locally.
@@ -206,7 +212,7 @@ Run these read-only checks locally. The public workflow uses invented inputs.
   restored PDFs. Use an independent JSON array of name, bytes, pages and
   SHA-256 (`sha256`) for all 20 files. Page counts come from that inventory.
   Keep the archive independently recoverable off the working computer.
-- **Hold private pushes** pending the installed app access review. Before
+- **Hold private pushes** until the installed apps have been reviewed. Before
   each push, verify the private repository ID against the owner's original
   approval, refresh tracking and inspect all access. Set `accessComplete`
   only after checking collaborators, installed apps, webhooks, deploy keys

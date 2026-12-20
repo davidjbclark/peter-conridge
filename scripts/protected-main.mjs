@@ -55,7 +55,26 @@ export function verifyRename(before, after) {
   }
 }
 
-export function verifyProtection({ repository: repo, defaultBranch, branch, protection }) {
+function verifyBypassList(reviews, graph) {
+  // A missing REST list is not proof of an empty list. Require an explicit
+  // answer from the matching default branch rule, and check both if supplied.
+  const hasRest = Object.hasOwn(reviews, 'bypass_pull_request_allowances')
+  if (hasRest) {
+    const bypass = reviews.bypass_pull_request_allowances
+    requireEvidence(['users', 'teams', 'apps'].every((key) =>
+      Array.isArray(bypass?.[key]) && !bypass[key].length), 'Missing or nonempty REST bypass list')
+  }
+  if (!hasRest || graph !== undefined) {
+    const ref = graph?.defaultBranchRef
+    const rule = ref?.branchProtectionRule
+    const list = rule?.bypassPullRequestAllowances
+    requireEvidence(graph?.nameWithOwner === repository && ref?.name === 'main' && rule?.pattern === 'main' &&
+      list?.totalCount === 0 && Array.isArray(list.nodes) && list.nodes.length === 0 &&
+      list.pageInfo?.hasNextPage === false, 'Missing or nonempty GraphQL bypass list')
+  }
+}
+
+export function verifyProtection({ repository: repo, defaultBranch, branch, protection, graph }) {
   requireEvidence(repo === repository && defaultBranch === 'main' && branch === 'main' &&
     protection?.enforce_admins?.enabled === true && protection.allow_force_pushes?.enabled === false &&
     protection.allow_deletions?.enabled === false, 'Missing main protection')
@@ -63,10 +82,9 @@ export function verifyProtection({ repository: repo, defaultBranch, branch, prot
   requireEvidence(status?.strict === true && Array.isArray(status.checks) && status.checks.some(
     (check) => check.context === 'Book checks' && check.app_id === 15368), 'Missing strict Actions check')
   const reviews = protection.required_pull_request_reviews
-  const bypass = reviews?.bypass_pull_request_allowances
   requireEvidence(reviews?.required_approving_review_count === 0 && !reviews.require_code_owner_reviews &&
-    !reviews.require_last_push_approval && ['users', 'teams', 'apps'].every((key) =>
-      Array.isArray(bypass?.[key]) && !bypass[key].length), 'Missing PR rule or unexpected review bypass')
+    !reviews.require_last_push_approval, 'Missing or unexpected PR review requirement')
+  verifyBypassList(reviews, graph)
 }
 
 // Read operator evidence only. No remote operations and no raw evidence in logs.
