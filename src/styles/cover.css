@@ -22,12 +22,12 @@ body:has(.spread) {
 .spread main {
   display: grid;
   align-content: center;
-  padding-block: 8cqw;
+  padding-block: 5cqw;
 }
 
 .spread .edition, .spread footer {
   margin: 0;
-  padding: 0.75rem 16cqw;
+  padding: 0.75rem 8cqw;
 }
 
 .ribbon {

@@ -121,7 +121,7 @@
         { "id": "morning", "type": "figure", "image": "landing", "caption": "The first sketch, made before breakfast. The landing looks quite level from the lane, but from here you can see how the boards fall away on the left where the last post has settled into the mud." },
         { "id": "willow-note", "type": "paragraph", "runs": ["Nell insisted on putting the paper boat back into the picture. She left a white triangle where the water ought to be."] },
         { "id": "boat-sketch", "type": "figure", "image": "willow", "caption": "A sliver of paper under the willow." },
-        { "id": "outward", "type": "figure", "image": "bridge", "caption": "The bridge on our outward walk." },
+        { "id": "outward", "type": "figure", "image": "bridge", "caption": "The bridge on our outward walk.", "credit": "Drawing by Nell." },
         { "id": "reed-note", "type": "paragraph", "runs": ["We made the next drawing lying on our stomachs. A reed head close to the nose is quite as big as a tree on the far bank."] },
         { "id": "water-level", "type": "figure", "image": "reeds" },
         { "id": "paintbox", "type": "figure", "image": "cottage", "caption": "The painter’s steps, counted from the water." },

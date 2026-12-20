@@ -20,7 +20,7 @@ const book = 'The Meeting of the Waters'
     <div class:list={['page', { spread: !title }]}>
       <!-- Explicit tab stops keep links reachable in WebKit with link tabbing off. -->
       <a class="skip" href="#Reading" tabindex="0">Skip to content</a>
-      <p class="edition">Sample edition</p>
+      <p class="edition">Sample edition <span>Invented text and pictures</span></p>
       {title && (
         <nav class="running" aria-label="Book">
           <a href="/" tabindex="0">{book}</a>
@@ -37,7 +37,10 @@ const book = 'The Meeting of the Waters'
       <main id="Reading" tabindex="-1">
         <slot />
       </main>
-      <footer>All passages and illustrations in this sample are invented.</footer>
+      <footer>
+        Free to read here for personal use. The respective rights holders reserve all other rights,
+        including commercial use and redistribution, except where permitted by law.
+      </footer>
     </div>
   </body>
 </html>

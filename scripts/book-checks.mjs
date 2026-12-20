@@ -115,6 +115,13 @@ export const required = {
       `${project} / reserves space and keeps reading links usable during and after image failure`,
     ]),
   },
+  'reading-rights': {
+    'tests/reading-rights.test.ts': [
+      'shows free personal reading terms and legal exceptions on the cover and all 21 sample sections',
+      'retains original credits with the right picture and separates software terms',
+      'refuses disclosures in prose, metadata, alternatives, filenames and output bytes without echoing them',
+    ],
+  },
 }
 
 const suites = Object.values(required).flatMap(Object.entries)

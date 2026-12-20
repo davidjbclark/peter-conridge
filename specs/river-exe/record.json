@@ -1234,6 +1234,99 @@
           }
         ]
       }
+    },
+    {
+      "task": "T14",
+      "batch": true,
+      "baseline": "e400a71ab8a6948b8873d444598c04b5b4d1349be08ce03bb3ca690a03a20428",
+      "beforeRed": "196c604c032aba565b72b2e381a735cb707a5db669d1bb413a777b4031b081b3",
+      "revision": "830aad4dd0c5fd478376540976ea4cfd9dcf5564",
+      "checks": "2dd6c86849f11569b98551c9777cb99c2cbfc251a4531f291f677230e5f7ded9",
+      "lessons": [],
+      "reviews": {
+        "iris": {
+          "reviewer": "iris",
+          "session": "/root/iris14b",
+          "verdict": "PASS",
+          "fingerprint": "498c1ca46ec982025c837cd307ad37277752628191066e3b9fb2fb5cb3213ac0",
+          "observation": "The shared notice and placement-specific credits work in the synthetic reader. The checker rejected ordinary encoded URLs and split disclosures without echoing the details. Real-edition verification and release approval remain separate.",
+          "evidence": {
+            "AC4": "No private sources in the change. Chromium with scripting disabled made no external or PDF requests over 44 page visits. Missing input and empty detail lists failed closed. Port 4335 closed.",
+            "AC5": "Chapter 1 attribution and References sketchbook entry remained readable at 320 and 1440 pixels. The section comparison still checks the entire credit-bearing block.",
+            "AC6": "Chapter 12 showed Drawing by Nell only on the outward bridge figure. The repeated drawing retained its own caption and matching alternative at both widths.",
+            "AC10": "The cover and all 21 sections displayed personal reading terms, reserved rights and legal exceptions at both widths. README separates software terms. In-memory probes refused percent and plus encoded queries, hidden and aria-hidden asides, word joiners, metadata and alt entities with a generic error. Clean retry passed."
+          }
+        },
+        "tess": {
+          "reviewer": "tess",
+          "session": "/root/tess14b",
+          "verdict": "PASS",
+          "fingerprint": "498c1ca46ec982025c837cd307ad37277752628191066e3b9fb2fb5cb3213ac0",
+          "observation": "Reviewed the diff and running synthetic preview independently. Alex supplied the 3/3 runner result. Real edition checks remain pending. For T16, inspect rendered prose across pictures, since a CSS-hidden View larger picture link can interrupt a phrase in the static scan.",
+          "evidence": {
+            "AC4": "The changed sample and tests contain invented details. Independent disclosure probes returned generic errors without echoing the phrase.",
+            "AC5": "Fresh HTML reads confirmed the ferryman citation and both sketchbook references.",
+            "AC6": "At 320px with scripts off, Chapter 12 showed Nell’s credit on the outward bridge only and kept the return caption distinct.",
+            "AC10": "Chromium showed the notice on the cover, contents and all 21 sections. README separates software terms. Scanner rejected a hidden annotation, word joiner, URL escapes, plus encoding, metadata entities and alt text. No release approval inferred."
+          }
+        }
+      },
+      "red": {
+        "id": "reading-rights",
+        "argv": [
+          "node",
+          "scripts/check.mjs",
+          "reading-rights"
+        ],
+        "exit": 1,
+        "match": "ASSERT reading-rights",
+        "outputDigest": "4b0a75a7a9cb72414a00d02b62d77eafdb54cdea85518b06d9e1cae8915f1f08",
+        "fingerprint": "c986420fff911eca3acf924cac48fc7d5dea0ec6ace7b7d58bef45e32d5e758f",
+        "expected": "Expected refusal. Actual checker accepts the listed detail interrupted by a word joiner, a hidden annotation, and percent encoded in a URL.",
+        "tests": "df70ae686cde62fca0a1506a0a7aad91fbfa10de7b51675aaa24792653b84e89"
+      },
+      "green": {
+        "id": "reading-rights",
+        "argv": [
+          "node",
+          "scripts/check.mjs",
+          "reading-rights"
+        ],
+        "exit": 0,
+        "match": "PASS reading-rights",
+        "outputDigest": "a525f70555de1cb92d97cd1e8e8bb35931d6f6b4f4f5b61d9ba561c3a391d47b",
+        "fingerprint": "498c1ca46ec982025c837cd307ad37277752628191066e3b9fb2fb5cb3213ac0"
+      },
+      "verified": {
+        "fingerprint": "498c1ca46ec982025c837cd307ad37277752628191066e3b9fb2fb5cb3213ac0",
+        "results": [
+          {
+            "id": "private-sources",
+            "argv": [
+              "node",
+              "--input-type=module",
+              "-e",
+              "import { git } from './.lemmings/engine/files.mjs'; const paths = git('ls-files', '--cached', '--others', '--exclude-standard', '-z').split('\\0'); if (paths.some(p => /\\.(pdf|docx)$|^book-private\\//i.test(p))) { console.error('Private book source in Git'); process.exit(1) } console.log('Book source check passed')"
+            ],
+            "exit": 0,
+            "match": "Book source check passed",
+            "outputDigest": "421daef1160b0ddee94b47ef31a40a5131cf80477c2803afb021e0efebe3d994",
+            "fingerprint": "498c1ca46ec982025c837cd307ad37277752628191066e3b9fb2fb5cb3213ac0"
+          },
+          {
+            "id": "sample-verification",
+            "argv": [
+              "node",
+              "scripts/check.mjs",
+              "all"
+            ],
+            "exit": 0,
+            "match": "PASS sample-verification",
+            "outputDigest": "4f1317c3ddf9c3baf8ec57c800a40f22623bb7f5458721bd620df492b79e6054",
+            "fingerprint": "498c1ca46ec982025c837cd307ad37277752628191066e3b9fb2fb5cb3213ac0"
+          }
+        ]
+      }
     }
   ],
   "history": [
@@ -2987,16 +3080,217 @@
       "command": "finish",
       "task": "T13",
       "fingerprint": "9752ee3f83e6dc12c62096ddac84a250a9a2c7b0ebbaea3d918b8c570308b639"
+    },
+    {
+      "at": "2026-12-20T01:10:17.962Z",
+      "command": "start",
+      "task": "T14",
+      "batch": true,
+      "lessons": []
+    },
+    {
+      "at": "2026-12-20T01:11:44.533Z",
+      "command": "red",
+      "task": "T14",
+      "red": {
+        "id": "reading-rights",
+        "argv": [
+          "node",
+          "scripts/check.mjs",
+          "reading-rights"
+        ],
+        "exit": 1,
+        "match": "ASSERT reading-rights",
+        "outputDigest": "1a87ebd16b633e37d222f66093593f17d69029a5238295cc846321103258d9ad",
+        "fingerprint": "f38f73a85c72656d91a7deb71b3da95328342e7b3a7021fc1df73380809660b4",
+        "expected": "All three cases fail. The cover and Chapter 12 only display the sample label, and the synthetic illustration has no credit.",
+        "tests": "576c2bcfef2aeecc4f31bd36a466095d62f53579985b4eb524fa1eff4624304d"
+      }
+    },
+    {
+      "at": "2026-12-20T01:13:45.316Z",
+      "command": "green",
+      "task": "T14",
+      "green": {
+        "id": "reading-rights",
+        "argv": [
+          "node",
+          "scripts/check.mjs",
+          "reading-rights"
+        ],
+        "exit": 0,
+        "match": "PASS reading-rights",
+        "outputDigest": "a525f70555de1cb92d97cd1e8e8bb35931d6f6b4f4f5b61d9ba561c3a391d47b",
+        "fingerprint": "e400a71ab8a6948b8873d444598c04b5b4d1349be08ce03bb3ca690a03a20428"
+      }
+    },
+    {
+      "at": "2026-12-20T01:15:39.830Z",
+      "command": "review",
+      "task": "T14",
+      "report": {
+        "reviewer": "tess",
+        "session": "/root/tess14",
+        "verdict": "PASS",
+        "fingerprint": "e400a71ab8a6948b8873d444598c04b5b4d1349be08ce03bb3ca690a03a20428",
+        "observation": "Reviewed the frozen diff and both untracked files independently. Chromium with JavaScript disabled loaded 22 synthetic pages at 320 and 1440 px. Inspected the rendered notice and credit, then confirmed port 4334 closed. Alex reported three passing tests. Real edition checks and release approval remain outstanding.",
+        "evidence": {
+          "AC4": "All 44 page visits requested only local assets. The scanner refused sample text, mixed-case filenames, alt text and metadata with generic diagnostics. Empty and null entries failed closed.",
+          "AC5": "Chapter 1 retained the ferryman attribution and References retained the sketchbook entry at both widths. The chapter 12 caption and separate credit were present in output.",
+          "AC6": "The two bridge placements shared the same alt text. The outward figure displayed Drawing by Nell. on a separate line, while the return figure omitted this placement-specific credit.",
+          "AC10": "The cover and every section showed the entire personal reading notice with respective holders, commercial use, redistribution and legal exceptions at both widths without horizontal overflow. README distinguishes software terms. All three test cases are required by the content job. The scanner requires supplied details and does not replace private visual review."
+        }
+      }
+    },
+    {
+      "at": "2026-12-20T01:15:40.893Z",
+      "command": "retry",
+      "previous": {
+        "task": "T14",
+        "baseline": "9752ee3f83e6dc12c62096ddac84a250a9a2c7b0ebbaea3d918b8c570308b639",
+        "beforeRed": "9752ee3f83e6dc12c62096ddac84a250a9a2c7b0ebbaea3d918b8c570308b639",
+        "checks": "2dd6c86849f11569b98551c9777cb99c2cbfc251a4531f291f677230e5f7ded9",
+        "revision": "830aad4dd0c5fd478376540976ea4cfd9dcf5564",
+        "batch": true,
+        "preflight": "T14. Current footer labels the sample but omits personal reading terms. Keep existing credits and probe private details in visible text, alt, metadata and files. No applicable lessons.",
+        "lessons": [],
+        "reviews": {
+          "tess": {
+            "reviewer": "tess",
+            "session": "/root/tess14",
+            "verdict": "PASS",
+            "fingerprint": "e400a71ab8a6948b8873d444598c04b5b4d1349be08ce03bb3ca690a03a20428",
+            "observation": "Reviewed the frozen diff and both untracked files independently. Chromium with JavaScript disabled loaded 22 synthetic pages at 320 and 1440 px. Inspected the rendered notice and credit, then confirmed port 4334 closed. Alex reported three passing tests. Real edition checks and release approval remain outstanding.",
+            "evidence": {
+              "AC4": "All 44 page visits requested only local assets. The scanner refused sample text, mixed-case filenames, alt text and metadata with generic diagnostics. Empty and null entries failed closed.",
+              "AC5": "Chapter 1 retained the ferryman attribution and References retained the sketchbook entry at both widths. The chapter 12 caption and separate credit were present in output.",
+              "AC6": "The two bridge placements shared the same alt text. The outward figure displayed Drawing by Nell. on a separate line, while the return figure omitted this placement-specific credit.",
+              "AC10": "The cover and every section showed the entire personal reading notice with respective holders, commercial use, redistribution and legal exceptions at both widths without horizontal overflow. README distinguishes software terms. All three test cases are required by the content job. The scanner requires supplied details and does not replace private visual review."
+            }
+          }
+        },
+        "red": {
+          "id": "reading-rights",
+          "argv": [
+            "node",
+            "scripts/check.mjs",
+            "reading-rights"
+          ],
+          "exit": 1,
+          "match": "ASSERT reading-rights",
+          "outputDigest": "1a87ebd16b633e37d222f66093593f17d69029a5238295cc846321103258d9ad",
+          "fingerprint": "f38f73a85c72656d91a7deb71b3da95328342e7b3a7021fc1df73380809660b4",
+          "expected": "All three cases fail. The cover and Chapter 12 only display the sample label, and the synthetic illustration has no credit.",
+          "tests": "576c2bcfef2aeecc4f31bd36a466095d62f53579985b4eb524fa1eff4624304d"
+        },
+        "green": {
+          "id": "reading-rights",
+          "argv": [
+            "node",
+            "scripts/check.mjs",
+            "reading-rights"
+          ],
+          "exit": 0,
+          "match": "PASS reading-rights",
+          "outputDigest": "a525f70555de1cb92d97cd1e8e8bb35931d6f6b4f4f5b61d9ba561c3a391d47b",
+          "fingerprint": "e400a71ab8a6948b8873d444598c04b5b4d1349be08ce03bb3ca690a03a20428"
+        }
+      },
+      "reason": "Additional privacy check. Alex reproduced an exact visible listed phrase accepted with a word joiner or hidden inline annotation. Iris also found a percent encoded URL. Reject those details in addition to plain and HTML encoded input."
+    },
+    {
+      "at": "2026-12-20T01:16:04.465Z",
+      "command": "note",
+      "note": "Iris first T14 review /root/iris14 passed on the earlier tree and identified the encoded URL and CSS limits. Stored locally but not counted after a shell quoting error and retry. Verify improved privacy checks with two fresh reviews. T16 must inspect rendered notice visibility."
+    },
+    {
+      "at": "2026-12-20T01:16:11.190Z",
+      "command": "red",
+      "task": "T14",
+      "red": {
+        "id": "reading-rights",
+        "argv": [
+          "node",
+          "scripts/check.mjs",
+          "reading-rights"
+        ],
+        "exit": 1,
+        "match": "ASSERT reading-rights",
+        "outputDigest": "4b0a75a7a9cb72414a00d02b62d77eafdb54cdea85518b06d9e1cae8915f1f08",
+        "fingerprint": "c986420fff911eca3acf924cac48fc7d5dea0ec6ace7b7d58bef45e32d5e758f",
+        "expected": "Expected refusal. Actual checker accepts the listed detail interrupted by a word joiner, a hidden annotation, and percent encoded in a URL.",
+        "tests": "df70ae686cde62fca0a1506a0a7aad91fbfa10de7b51675aaa24792653b84e89"
+      }
+    },
+    {
+      "at": "2026-12-20T01:17:12.129Z",
+      "command": "green",
+      "task": "T14",
+      "green": {
+        "id": "reading-rights",
+        "argv": [
+          "node",
+          "scripts/check.mjs",
+          "reading-rights"
+        ],
+        "exit": 0,
+        "match": "PASS reading-rights",
+        "outputDigest": "a525f70555de1cb92d97cd1e8e8bb35931d6f6b4f4f5b61d9ba561c3a391d47b",
+        "fingerprint": "498c1ca46ec982025c837cd307ad37277752628191066e3b9fb2fb5cb3213ac0"
+      }
+    },
+    {
+      "at": "2026-12-20T01:19:03.707Z",
+      "command": "review",
+      "task": "T14",
+      "report": {
+        "reviewer": "iris",
+        "session": "/root/iris14b",
+        "verdict": "PASS",
+        "fingerprint": "498c1ca46ec982025c837cd307ad37277752628191066e3b9fb2fb5cb3213ac0",
+        "observation": "The shared notice and placement-specific credits work in the synthetic reader. The checker rejected ordinary encoded URLs and split disclosures without echoing the details. Real-edition verification and release approval remain separate.",
+        "evidence": {
+          "AC4": "No private sources in the change. Chromium with scripting disabled made no external or PDF requests over 44 page visits. Missing input and empty detail lists failed closed. Port 4335 closed.",
+          "AC5": "Chapter 1 attribution and References sketchbook entry remained readable at 320 and 1440 pixels. The section comparison still checks the entire credit-bearing block.",
+          "AC6": "Chapter 12 showed Drawing by Nell only on the outward bridge figure. The repeated drawing retained its own caption and matching alternative at both widths.",
+          "AC10": "The cover and all 21 sections displayed personal reading terms, reserved rights and legal exceptions at both widths. README separates software terms. In-memory probes refused percent and plus encoded queries, hidden and aria-hidden asides, word joiners, metadata and alt entities with a generic error. Clean retry passed."
+        }
+      }
+    },
+    {
+      "at": "2026-12-20T01:19:04.457Z",
+      "command": "review",
+      "task": "T14",
+      "report": {
+        "reviewer": "tess",
+        "session": "/root/tess14b",
+        "verdict": "PASS",
+        "fingerprint": "498c1ca46ec982025c837cd307ad37277752628191066e3b9fb2fb5cb3213ac0",
+        "observation": "Reviewed the diff and running synthetic preview independently. Alex supplied the 3/3 runner result. Real edition checks remain pending. For T16, inspect rendered prose across pictures, since a CSS-hidden View larger picture link can interrupt a phrase in the static scan.",
+        "evidence": {
+          "AC4": "The changed sample and tests contain invented details. Independent disclosure probes returned generic errors without echoing the phrase.",
+          "AC5": "Fresh HTML reads confirmed the ferryman citation and both sketchbook references.",
+          "AC6": "At 320px with scripts off, Chapter 12 showed Nell’s credit on the outward bridge only and kept the return caption distinct.",
+          "AC10": "Chromium showed the notice on the cover, contents and all 21 sections. README separates software terms. Scanner rejected a hidden annotation, word joiner, URL escapes, plus encoding, metadata entities and alt text. No release approval inferred."
+        }
+      }
+    },
+    {
+      "at": "2026-12-20T01:19:07.276Z",
+      "command": "finish",
+      "task": "T14",
+      "fingerprint": "498c1ca46ec982025c837cd307ad37277752628191066e3b9fb2fb5cb3213ac0"
     }
   ],
   "lessons": [],
-  "budget": 4,
+  "budget": 3,
   "rounds": {
     "T4": 1,
     "T8": 1,
     "T9": 1,
     "T10": 1,
-    "T12": 1
+    "T12": 1,
+    "T14": 1
   },
   "contract": "1f9b30af058be02606cf846a80c6f6730743ef467dfb4be645db018a5930ee0e",
   "active": null

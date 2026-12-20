@@ -6,6 +6,24 @@ illustrations tell an invented story about a paper boat. The build needs
 no credentials, book files or cloud access.
 Keep originals and converted book material outside this checkout.
 
+## Reading and software terms
+
+The proposed web edition is free to read here for personal use. The
+respective rights holders reserve all other rights, including commercial
+use and redistribution, except where permitted by law. Keep the original
+credits with the work. Check permissions for the text, photographs and
+third-party material before publishing. Private verification can continue
+while permissions and the owner's release decision are outstanding.
+
+This reading notice covers the book. It grants no software licence for
+the site’s code. Dependencies and fonts retain their own terms.
+
+Run `node scripts/check.mjs reading-rights` to test the sample notice,
+credits and disclosure checks with invented details. For the real edition,
+keep the list of private details outside both repositories and CI. The
+check can spot listed details in output paths, file contents, HTML text
+and attributes. Review the rendered edition for other disclosures as well.
+
 ## Build and read the sample
 
 Use Node.js 26.13.0 (pinned in `.nvmrc`) and npm 11.20.0. From the repository root,

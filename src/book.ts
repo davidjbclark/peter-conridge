@@ -17,7 +17,7 @@ const block = z.discriminatedUnion('type', [
   z.strictObject({ id, type: z.literal('paragraph'), runs: z.array(run).min(1) }),
   z.strictObject({ id, type: z.literal('verse'), lines: z.array(text).min(1) }),
   z.strictObject({ id, type: z.literal('quote'), text, cite: text }),
-  z.strictObject({ id, type: z.literal('figure'), image: id, caption: text.optional() }),
+  z.strictObject({ id, type: z.literal('figure'), image: id, caption: text.optional(), credit: text.optional() }),
   z.strictObject({ id, type: z.literal('list'), start: z.int().positive(), items: z.array(text).min(1) }),
 ])
 const book = z.strictObject({

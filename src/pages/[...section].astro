@@ -44,7 +44,10 @@ const blocks = [...section.blocks.slice(0, opening), title, ...section.blocks.sl
           const image = images.get(block.image)!
           return <figure id={id}>
             <Photo image={image} opening={position < opening} />
-            {block.caption && <figcaption>{block.caption}</figcaption>}
+            {(block.caption || block.credit) && <figcaption>
+              {block.caption}
+              {block.credit && <span class="credit">{block.credit}</span>}
+            </figcaption>}
           </figure>
         }
       }
