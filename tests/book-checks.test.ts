@@ -19,7 +19,8 @@ test('runs read-only sample jobs on every default-branch PR and push and always 
   expect(flow.on).toEqual({ pull_request: { branches }, push: { branches } })
   expect(flow.permissions).toEqual({ contents: 'read' })
   expect(flow.env).toEqual({ ASTRO_TELEMETRY_DISABLED: '1' })
-  expect(Object.keys(flow.jobs).sort()).toEqual([...jobs, 'gate'].sort())
+  const { publish, ...checks } = flow.jobs
+  expect(Object.keys(checks).sort()).toEqual([...jobs, 'gate'].sort())
   const setup = [
     { uses: 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1', with: { 'persist-credentials': false } },
     {
@@ -46,7 +47,23 @@ test('runs read-only sample jobs on every default-branch PR and push and always 
       env: { BOOK_JOBS: '${{ toJSON(needs) }}' },
     }],
   })
-  expect(JSON.stringify(flow)).not.toMatch(/secrets\.|upload-artifact|build:book|deploy|id-token|private/i)
+  expect(JSON.stringify({ ...flow, jobs: checks })).not.toMatch(/secrets\.|upload-artifact|build:book|deploy|id-token|private/i)
+  expect(publish).toEqual({
+    'runs-on': 'ubuntu-24.04',
+    needs: 'gate',
+    if: "github.event_name == 'push' && github.repository == 'davidjbclark/peter-conridge' && " +
+      "github.ref == 'refs/heads/main' && github.ref_protected && needs.gate.result == 'success'",
+    environment: 'production',
+    concurrency: { group: 'cloudflare-production', 'cancel-in-progress': false, queue: 'max' },
+    steps: [...setup, { run: 'npm ci --prefix deploy --ignore-scripts' }, {
+      run: 'node scripts/cloudflare-publish.mjs',
+      env: {
+        GH_TOKEN: '${{ github.token }}',
+        CLOUDFLARE_ACCOUNT_ID: '${{ vars.CLOUDFLARE_ACCOUNT_ID }}',
+        CLOUDFLARE_API_TOKEN: '${{ secrets.CLOUDFLARE_API_TOKEN }}',
+      },
+    }],
+  })
 })
 
 type Case = { file: string, title: string, status: string }
@@ -70,6 +87,17 @@ async function gate() {
   expect(() => verifyJobs(needs, run)).not.toThrow()
   return { requiredJobs, needs, verifyJobs }
 }
+
+test('rejects an omitted real-reader Firefox result even when all sample checks pass', async () => {
+  const { needs, verifyJobs } = await gate()
+  const report = JSON.parse(needs.browsers.outputs.report)
+  const actual = (report.cases as Case[]).filter(({ file }) => file === 'tests/static-reader.spec.ts')
+  expect(actual.map(({ title }) => title).sort()).toEqual(['chromium', 'firefox', 'webkit'].map((engine) =>
+    engine + ' / reads the published edition and its photographs without scripts'))
+  report.cases = report.cases.filter((row: Case) => !actual.includes(row) || !row.title.startsWith('firefox / '))
+  needs.browsers.outputs.report = JSON.stringify(report)
+  expect(() => verifyJobs(needs, run)).toThrow()
+})
 
 test('requires all suites, all three engines and every reading, mobile, accessibility and budget case', async () => {
   const { requiredJobs, needs, verifyJobs } = await gate()

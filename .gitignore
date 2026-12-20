@@ -1,5 +1,7 @@
 # dependencies
 /node_modules
+/deploy/node_modules/
+/.wrangler/
 /.pnp
 .pnp.js
 

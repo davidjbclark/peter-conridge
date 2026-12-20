@@ -1,0 +1,708 @@
+{
+  "id": "cloudflare-reader",
+  "stage": "complete",
+  "approvals": {
+    "requirements": {
+      "at": "2026-12-20T16:39:49.494Z",
+      "hash": "9c5f4c68abe42fb0cb2f5c14c4e4f22360c9179a83e60fcedc230b9da5055068",
+      "phase": "requirements",
+      "by": "Owner requested the complete public edition and Actions deployment and selected the exact static website, excluding original PDFs, masters and review material, on 20 December 2026."
+    },
+    "design": {
+      "at": "2026-12-20T16:43:42.142Z",
+      "hash": "1400e8b336a06d38d9fb4f111b6d9b2995cc230093e2b48082eb54eb16da2012",
+      "phase": "design",
+      "by": "Owner 20 December 2026 approved static site under site/, three browser checks, deployment only after protected main passes, and main-only production environment. Approve both steps through protected merge and deployment."
+    },
+    "tasks": {
+      "at": "2026-12-20T16:43:42.255Z",
+      "hash": "cf47b03ee198b35eabf74739ab8661a8836f78268635aedb9aa186a7ceff7030",
+      "phase": "tasks",
+      "by": "Owner 20 December 2026 approved both specific tasks through PR, protected merge and deployment."
+    }
+  },
+  "planReviews": {
+    "design": {
+      "at": "2026-12-20T16:41:59.044Z",
+      "hash": "1400e8b336a06d38d9fb4f111b6d9b2995cc230093e2b48082eb54eb16da2012",
+      "phase": "design",
+      "by": "Tess /root/tess_static_plan rechecked the fixed design. PASS. An independent site digest prevents self-approving image changes. Serialize through live checks and rollback, checking current main inside the lock."
+    },
+    "tasks": {
+      "at": "2026-12-20T16:43:42.199Z",
+      "hash": "cf47b03ee198b35eabf74739ab8661a8836f78268635aedb9aa186a7ceff7030",
+      "phase": "tasks",
+      "by": "Tess /root/tess_static_plan PASS after correction. T1 separate explicit fixture server. T2 real static-reader Playwright tests, negative Firefox gate and stale main checks."
+    }
+  },
+  "done": [
+    {
+      "task": "T1",
+      "batch": true,
+      "baseline": "09a2ac7e2e32c5313c687100cd036518e50f4e1f0c426bc5bf28586168f57465",
+      "beforeRed": "65217c7d7e30984f8e3c806fc8a7521102e1b0a5328429801e685beb213d6fed",
+      "revision": "c7ed7300c2011db2c4ba16e2b8d2d94b0e1b67c0",
+      "checks": "7365132e6644202058c74f335989c05290a8d56bf8a8d2472edce79b0dc1c3b5",
+      "lessons": [],
+      "reviews": {
+        "iris": {
+          "fingerprint": "0bba219b7b104b5ca8947aeb6df1517cdb54b75bacf3a6d1ff54f0fda4f15ef7",
+          "reviewer": "iris",
+          "session": "/root/iris_static2",
+          "verdict": "PASS",
+          "observation": "T1 keeps the static edition separate from the sample and checks both the checkout and outgoing Git bytes. The corrected parent lookup covers forks from older published ancestors. Preview verification runs at startup. Deployment and final revalidation remain T2.",
+          "evidence": {
+            "AC1": "PASS. Independently computed the owner-confirmed digest across 2,205 files. The default loopback preview matched all 2,204 served files, eight redirects and two missing-path checks. Verified 24 HTML pages, 311 images, intact links and no sample or proof markers.",
+            "AC2": "PASS. Traced the real Git regression and independently exercised inspectOutgoing with in-memory Git responses. Unchanged and pre-import histories passed. Deletion from an excluded published parent, restored substitutions, Git bytes differing from disk, extra files, links, an outside binary and a private path were refused. Alex separately confirmed the regression against disposable Git history."
+          }
+        },
+        "tess": {
+          "fingerprint": "0bba219b7b104b5ca8947aeb6df1517cdb54b75bacf3a6d1ff54f0fda4f15ef7",
+          "reviewer": "tess",
+          "session": "/root/tess_static2",
+          "verdict": "PASS",
+          "observation": "The default preview verifies site/ at startup. Playwright explicitly selects the sample. I checked the working tree and fresh loopback servers independently. Alex supplied the live comparison and real Git regression result. I did not publish or test production.",
+          "evidence": {
+            "AC1": "Recomputed the approved digest over 2,205 files and 169,604,709 bytes. All 2,204 downloadable responses matched disk, and all eight redirects passed GET and HEAD. Chromium at 320px with scripts disabled showed no broken images, overflow or remote requests on seven routes. The separate sample retained its marker.",
+            "AC2": "In-memory filesystem probes rejected missing, substituted, extra, hard-linked and symbolic-linked files. Simulated Git responses with real site blobs accepted the intact merge and rejected a deletion from an older published ancestor, a picture substitution, an extra file, a case alias, an unrelated binary and a private path even when the merge restored the approved tree. The runner recorded PASS for both required cases and the fingerprint remained current."
+          }
+        }
+      },
+      "red": {
+        "id": "static-edition",
+        "argv": [
+          "node",
+          "scripts/check.mjs",
+          "static-edition"
+        ],
+        "exit": 1,
+        "match": "ASSERT static-edition",
+        "outputDigest": "5e0fd4978dc8c389f376958f93b635dcace2bb178ad1428925b5aabcbfb42fb2",
+        "fingerprint": "23539f43d14a81940139f47af115f6d4ec0e9c6c5dd4d649b78d9e6fc49a4857",
+        "expected": "The merged topic restores all 2205 paths, but an earlier full-site deletion from an excluded published ancestor is wrongly accepted. The focused regression must refuse it.",
+        "tests": "56c5b74b3de3edc962b65e6bbe48a7f745be6fe31a4f2a9f4afe8241bb56b09c"
+      },
+      "green": {
+        "id": "static-edition",
+        "argv": [
+          "node",
+          "scripts/check.mjs",
+          "static-edition"
+        ],
+        "exit": 0,
+        "match": "PASS static-edition",
+        "outputDigest": "4907d00eca447a5b5a0b9a5268431cdb1462b781002c9da9fc37f03319682409",
+        "fingerprint": "0bba219b7b104b5ca8947aeb6df1517cdb54b75bacf3a6d1ff54f0fda4f15ef7"
+      },
+      "verified": {
+        "fingerprint": "0bba219b7b104b5ca8947aeb6df1517cdb54b75bacf3a6d1ff54f0fda4f15ef7",
+        "results": [
+          {
+            "id": "private-sources",
+            "argv": [
+              "node",
+              "--input-type=module",
+              "-e",
+              "import { git } from './.lemmings/engine/files.mjs'; const paths = git('ls-files', '--cached', '--others', '--exclude-standard', '-z').split('\\0'); if (paths.some(p => /\\.(pdf|docx)$|^book-private\\//i.test(p))) { console.error('Private book source in Git'); process.exit(1) } console.log('Book source check passed')"
+            ],
+            "exit": 0,
+            "match": "Book source check passed",
+            "outputDigest": "421daef1160b0ddee94b47ef31a40a5131cf80477c2803afb021e0efebe3d994",
+            "fingerprint": "0bba219b7b104b5ca8947aeb6df1517cdb54b75bacf3a6d1ff54f0fda4f15ef7"
+          },
+          {
+            "id": "sample-verification",
+            "argv": [
+              "node",
+              "scripts/check.mjs",
+              "all"
+            ],
+            "exit": 0,
+            "match": "PASS sample-verification",
+            "outputDigest": "9ec08dd5a79e7e8fa03c3a3f1e75ada5dd8a74ee8eb99bb5afcf35c76e59b705",
+            "fingerprint": "0bba219b7b104b5ca8947aeb6df1517cdb54b75bacf3a6d1ff54f0fda4f15ef7"
+          }
+        ]
+      }
+    },
+    {
+      "task": "T2",
+      "batch": true,
+      "baseline": "bd1df32e241f0d176b4490d145db6d8da423c84d08e465cdcb7903ff83143998",
+      "beforeRed": "be691fbd7a660e74015320055cdbd2a6942859a314ac30faac8490bebb53b9d7",
+      "revision": "c992613d140b8080fc1b423c021e12a702f624ba",
+      "checks": "7365132e6644202058c74f335989c05290a8d56bf8a8d2472edce79b0dc1c3b5",
+      "lessons": [],
+      "reviews": {
+        "iris": {
+          "fingerprint": "1a5be0d65423c7ee9f3785d829c0e321d27611bcfa66cdf8c2dee0d38e71e1f7",
+          "reviewer": "iris",
+          "session": "/root/iris_ci2",
+          "verdict": "PASS",
+          "observation": "The revised production queue preserves waiting releases. Both simulated completion orders allowed only the current main revision to reach upload. Hosted execution and live deployment were outside this local review.",
+          "evidence": {
+            "AC3": "PASS. Traced read-only checks, the static reader browser journey and the gate. The gate accepted a complete report and rejected 12 individual omissions, failures, skips or duplicates across Chromium, Firefox and WebKit. Deployment credentials are scoped to the production publishing step.",
+            "AC4": "PASS. Confirmed queue max with cancellation disabled, the pinned Worker and site digest, and that installed Wrangler skips custom domain updates when routes are omitted. Mocked publication refused forks, PRs, other branches, unprotected refs, unavailable main and stale queued revisions. Both queue orders produced one current upload and 24 HTTPS checks. Upload interruption stopped before probes. A persistently incorrect 404 failed after three reads, while a transient failure recovered without another upload. The README describes version checks and restoration. No external calls or deployment made."
+          }
+        },
+        "tess": {
+          "fingerprint": "1a5be0d65423c7ee9f3785d829c0e321d27611bcfa66cdf8c2dee0d38e71e1f7",
+          "reviewer": "tess",
+          "session": "/root/tess_ci2",
+          "verdict": "PASS",
+          "observation": "Local implementation passed independent review. No external requests or actual deployment. Alex supplied the Wrangler dry run, live comparison and focused suite results. The workflow accepts matching bytes served as text/plain, so media type verification still depends on the separate HTTPS comparison.",
+          "evidence": {
+            "AC3": "Independently followed /books/ to contents, Chapter 12 and Chapter 13 at 320px without scripts in Chromium, Firefox and WebKit. All showed 21 contents links, 41 decoded and labelled pictures, no overflow, keyboard focus on main after skipping, and a real 404. The gate rejected each engine's omitted or skipped reader result in six separate probes. Deployment credentials appear only in the protected production step.",
+            "AC4": "Read the pinned Worker configuration, locked dependencies, main-only serialized workflow, checkout verification and restoration instructions. Independently recomputed the approved edition digest. A stale main caused zero simulated uploads and zero live reads. A successful rehearsal made one simulated upload and 24 HTTPS checks. Changed cover bytes, changed photo bytes, 302 redirects and a false 200 for the missing chapter each failed without repeating upload. Actual production execution remains unverified."
+          }
+        }
+      },
+      "red": {
+        "id": "cloudflare-publish",
+        "argv": [
+          "node",
+          "scripts/check.mjs",
+          "cloudflare-publish"
+        ],
+        "exit": 1,
+        "match": "ASSERT cloudflare-publish",
+        "outputDigest": "0394a9720c8cc24e8dc47a1203a0ce807d7e777e4af299e96073e44d77e62bf0",
+        "fingerprint": "bd5a88127e94b07dab04063ffb3ad0f9d3ea18b03dce9efe00cda31144f4e1ef",
+        "expected": "Expected the production group to preserve multiple pending releases. The exact workflow assertion sees no queue setting, so only one pending release survives.",
+        "tests": "60797ed59b88ebdb0d1f1fe617cc61053af932ac3cfc7972eabaed27c4d33dec"
+      },
+      "green": {
+        "id": "cloudflare-publish",
+        "argv": [
+          "node",
+          "scripts/check.mjs",
+          "cloudflare-publish"
+        ],
+        "exit": 0,
+        "match": "PASS cloudflare-publish",
+        "outputDigest": "86e759e4e6d71adf8e33a06e0d278469e06f6aa9f50d36c9fa9e6c41df8d201e",
+        "fingerprint": "1a5be0d65423c7ee9f3785d829c0e321d27611bcfa66cdf8c2dee0d38e71e1f7"
+      },
+      "verified": {
+        "fingerprint": "1a5be0d65423c7ee9f3785d829c0e321d27611bcfa66cdf8c2dee0d38e71e1f7",
+        "results": [
+          {
+            "id": "private-sources",
+            "argv": [
+              "node",
+              "--input-type=module",
+              "-e",
+              "import { git } from './.lemmings/engine/files.mjs'; const paths = git('ls-files', '--cached', '--others', '--exclude-standard', '-z').split('\\0'); if (paths.some(p => /\\.(pdf|docx)$|^book-private\\//i.test(p))) { console.error('Private book source in Git'); process.exit(1) } console.log('Book source check passed')"
+            ],
+            "exit": 0,
+            "match": "Book source check passed",
+            "outputDigest": "421daef1160b0ddee94b47ef31a40a5131cf80477c2803afb021e0efebe3d994",
+            "fingerprint": "1a5be0d65423c7ee9f3785d829c0e321d27611bcfa66cdf8c2dee0d38e71e1f7"
+          },
+          {
+            "id": "sample-verification",
+            "argv": [
+              "node",
+              "scripts/check.mjs",
+              "all"
+            ],
+            "exit": 0,
+            "match": "PASS sample-verification",
+            "outputDigest": "fcfe36dbec539af6a143cea0d487688b69f41aced1f5e9376a719589e4bd7d3f",
+            "fingerprint": "1a5be0d65423c7ee9f3785d829c0e321d27611bcfa66cdf8c2dee0d38e71e1f7"
+          }
+        ]
+      }
+    }
+  ],
+  "history": [
+    {
+      "at": "2026-12-20T16:39:49.494Z",
+      "command": "approve",
+      "hash": "9c5f4c68abe42fb0cb2f5c14c4e4f22360c9179a83e60fcedc230b9da5055068",
+      "phase": "requirements",
+      "by": "Owner requested the complete public edition and Actions deployment and selected the exact static website, excluding original PDFs, masters and review material, on 20 December 2026."
+    },
+    {
+      "at": "2026-12-20T16:41:59.044Z",
+      "command": "plan-review",
+      "hash": "1400e8b336a06d38d9fb4f111b6d9b2995cc230093e2b48082eb54eb16da2012",
+      "phase": "design",
+      "by": "Tess /root/tess_static_plan rechecked the fixed design. PASS. An independent site digest prevents self-approving image changes. Serialize through live checks and rollback, checking current main inside the lock."
+    },
+    {
+      "at": "2026-12-20T16:43:42.142Z",
+      "command": "approve",
+      "hash": "1400e8b336a06d38d9fb4f111b6d9b2995cc230093e2b48082eb54eb16da2012",
+      "phase": "design",
+      "by": "Owner 20 December 2026 approved static site under site/, three browser checks, deployment only after protected main passes, and main-only production environment. Approve both steps through protected merge and deployment."
+    },
+    {
+      "at": "2026-12-20T16:43:42.199Z",
+      "command": "plan-review",
+      "hash": "cf47b03ee198b35eabf74739ab8661a8836f78268635aedb9aa186a7ceff7030",
+      "phase": "tasks",
+      "by": "Tess /root/tess_static_plan PASS after correction. T1 separate explicit fixture server. T2 real static-reader Playwright tests, negative Firefox gate and stale main checks."
+    },
+    {
+      "at": "2026-12-20T16:43:42.255Z",
+      "command": "approve",
+      "hash": "cf47b03ee198b35eabf74739ab8661a8836f78268635aedb9aa186a7ceff7030",
+      "phase": "tasks",
+      "by": "Owner 20 December 2026 approved both specific tasks through PR, protected merge and deployment."
+    },
+    {
+      "at": "2026-12-20T16:43:42.321Z",
+      "command": "batch",
+      "limit": 2,
+      "authorisation": "Owner explicit reply to testing through merge without stopping at failing tests: Approve both steps through protected merge and deployment"
+    },
+    {
+      "at": "2026-12-20T16:44:03.500Z",
+      "command": "note",
+      "note": "Hosting verified on 20 December 2026. Both names passed 2222 cases. Begin T1 by registering static-edition and cloudflare-publish in project checks before start. Both tasks explicitly approved through PR and protected merge."
+    },
+    {
+      "at": "2026-12-20T16:45:49.326Z",
+      "command": "start",
+      "task": "T1",
+      "batch": true,
+      "lessons": []
+    },
+    {
+      "at": "2026-12-20T16:47:51.039Z",
+      "command": "red",
+      "task": "T1",
+      "red": {
+        "id": "static-edition",
+        "argv": [
+          "node",
+          "scripts/check.mjs",
+          "static-edition"
+        ],
+        "exit": 1,
+        "match": "ASSERT static-edition",
+        "outputDigest": "6ddf1783c628ee1a8aa1ae3100cbedb1a17c8f5c90a30da26bc15ab0b2c8854c",
+        "fingerprint": "fdc30fdc1205f03e96dd4763d5ce58cf1d063b1962e2e31cc842811997dfb9ea",
+        "expected": "Both focused cases failed. The served cover is a sample and a removed unreviewed site/notes.txt was accepted from history.",
+        "tests": "eabb5f94f87db1adc05a996b0ea0c8a4c2892bd2ee21ae732ed1fa060622ea9f"
+      }
+    },
+    {
+      "at": "2026-12-20T16:52:32.343Z",
+      "command": "green",
+      "task": "T1",
+      "green": {
+        "id": "static-edition",
+        "argv": [
+          "node",
+          "scripts/check.mjs",
+          "static-edition"
+        ],
+        "exit": 0,
+        "match": "PASS static-edition",
+        "outputDigest": "4907d00eca447a5b5a0b9a5268431cdb1462b781002c9da9fc37f03319682409",
+        "fingerprint": "09a2ac7e2e32c5313c687100cd036518e50f4e1f0c426bc5bf28586168f57465"
+      }
+    },
+    {
+      "at": "2026-12-20T16:56:37.305Z",
+      "command": "review",
+      "task": "T1",
+      "report": {
+        "fingerprint": "09a2ac7e2e32c5313c687100cd036518e50f4e1f0c426bc5bf28586168f57465",
+        "reviewer": "tess",
+        "session": "/root/tess_static",
+        "verdict": "PASS",
+        "observation": "The default preview verifies site/ before listening and uses only Node built-ins. Playwright explicitly requests the sample. The outgoing check compares each imported snapshot with its predecessors and verifies Git blob bytes against the approved inventory. No applicable lessons were recorded. I reviewed the working tree before commit. Alex supplied the independent release identity. I did not access the live site or publish anything.",
+        "evidence": {
+          "AC1": "I started scripts/preview.mjs on a fresh loopback port and compared every downloadable response with a fresh file read. All 2,204 matched across 169,604,331 bytes. All eight redirects returned 301 and reached working destinations. Missing URLs and /_redirects returned 404. The independent digest of all 2,205 files including _redirects was bbbc621facbd51ab84886e305ad4934757d8e0eec2a2756472bddbebd8621964, matching the approved value supplied by Alex. checkLinks('site') passed and Git reported text conversion disabled for representative site files.",
+          "AC2": "I simulated a missing photo, a different valid WebP, changed redirect bytes, hard and symbolic links, and an extra file in memory. verifySite refused all six and a fresh read of the unchanged edition passed. I traced the prior private-source checks, Git mode rejection, imported snapshot comparison, deletion checks and independent Git blob digest. The runner recorded both focused cases passing, including reverted changes in disposable Git histories. I did not independently recreate those repositories."
+        }
+      }
+    },
+    {
+      "at": "2026-12-20T16:57:56.488Z",
+      "command": "review",
+      "task": "T1",
+      "report": {
+        "fingerprint": "09a2ac7e2e32c5313c687100cd036518e50f4e1f0c426bc5bf28586168f57465",
+        "reviewer": "iris",
+        "session": "/root/iris_static",
+        "verdict": "FAIL",
+        "observation": "The default preview matched the approved edition. The outgoing history guard overlooks a complete deletion of site/ when a branch starts from an older published main commit and restores the edition before merging the latest main.",
+        "evidence": {
+          "AC1": "PASS. Node 26.13.0 verified the approved digest bbbc621facbd51ab84886e305ad4934757d8e0eec2a2756472bddbebd8621964. I started the default preview on loopback and compared all 2,204 downloadable responses byte for byte with disk, totaling 169,604,331 bytes. All eight redirects returned the expected 301 and location. The remaining file, _redirects, returned 404 as intended. Link checks passed and verifySite rejected the sample.",
+          "AC2": "FAIL. In scripts/outgoing-history.mjs, inspectOutgoing seeds published with only base. Reproduce with published main A, newer main B retaining site/, branch D from A deleting site/, E restoring it, then F merging B into E. Set origin/main to B and inspect F. The outgoing parent list is D A, E D, F E B. A is excluded from traversal and absent from published, so the empty snapshot at D passes. An in-memory Git response fixture using the real 2,205 files returned three accepted commits. Changing D's parent to B correctly refused the deletion. Check the site presence of excluded boundary parents when a snapshot is empty, caching results to preserve legitimate pre-import history. Other probes refused substituted images, extra paths, linked files, unapproved fonts, private paths and deletions directly after the base."
+        }
+      }
+    },
+    {
+      "at": "2026-12-20T16:58:10.387Z",
+      "command": "retry",
+      "previous": {
+        "task": "T1",
+        "baseline": "89997f3663ae5c66f742be2e74e8b3dd4fb376c42e3ff64c7f35771c63ca880b",
+        "beforeRed": "89997f3663ae5c66f742be2e74e8b3dd4fb376c42e3ff64c7f35771c63ca880b",
+        "checks": "7365132e6644202058c74f335989c05290a8d56bf8a8d2472edce79b0dc1c3b5",
+        "revision": "c7ed7300c2011db2c4ba16e2b8d2d94b0e1b67c0",
+        "batch": true,
+        "preflight": "T1. Current preview runs the sample and outgoing shape refuses approved web photos. Require exact release proof even if a photo and inventory are replaced together. Runner checks registered, authenticated upstream matches local base and main protection is active.",
+        "lessons": [],
+        "reviews": {},
+        "red": {
+          "id": "static-edition",
+          "argv": [
+            "node",
+            "scripts/check.mjs",
+            "static-edition"
+          ],
+          "exit": 1,
+          "match": "ASSERT static-edition",
+          "outputDigest": "6ddf1783c628ee1a8aa1ae3100cbedb1a17c8f5c90a30da26bc15ab0b2c8854c",
+          "fingerprint": "fdc30fdc1205f03e96dd4763d5ce58cf1d063b1962e2e31cc842811997dfb9ea",
+          "expected": "Both focused cases failed. The served cover is a sample and a removed unreviewed site/notes.txt was accepted from history.",
+          "tests": "eabb5f94f87db1adc05a996b0ea0c8a4c2892bd2ee21ae732ed1fa060622ea9f"
+        },
+        "green": {
+          "id": "static-edition",
+          "argv": [
+            "node",
+            "scripts/check.mjs",
+            "static-edition"
+          ],
+          "exit": 0,
+          "match": "PASS static-edition",
+          "outputDigest": "4907d00eca447a5b5a0b9a5268431cdb1462b781002c9da9fc37f03319682409",
+          "fingerprint": "09a2ac7e2e32c5313c687100cd036518e50f4e1f0c426bc5bf28586168f57465"
+        }
+      },
+      "reason": "Iris AC2 reproduced by Alex with a disposable real Git fixture. The side branch from an excluded older published ancestor hid complete removal of site before restoring it in the merge."
+    },
+    {
+      "at": "2026-12-20T16:58:42.628Z",
+      "command": "red",
+      "task": "T1",
+      "red": {
+        "id": "static-edition",
+        "argv": [
+          "node",
+          "scripts/check.mjs",
+          "static-edition"
+        ],
+        "exit": 1,
+        "match": "ASSERT static-edition",
+        "outputDigest": "5e0fd4978dc8c389f376958f93b635dcace2bb178ad1428925b5aabcbfb42fb2",
+        "fingerprint": "23539f43d14a81940139f47af115f6d4ec0e9c6c5dd4d649b78d9e6fc49a4857",
+        "expected": "The merged topic restores all 2205 paths, but an earlier full-site deletion from an excluded published ancestor is wrongly accepted. The focused regression must refuse it.",
+        "tests": "56c5b74b3de3edc962b65e6bbe48a7f745be6fe31a4f2a9f4afe8241bb56b09c"
+      }
+    },
+    {
+      "at": "2026-12-20T16:59:52.577Z",
+      "command": "green",
+      "task": "T1",
+      "green": {
+        "id": "static-edition",
+        "argv": [
+          "node",
+          "scripts/check.mjs",
+          "static-edition"
+        ],
+        "exit": 0,
+        "match": "PASS static-edition",
+        "outputDigest": "4907d00eca447a5b5a0b9a5268431cdb1462b781002c9da9fc37f03319682409",
+        "fingerprint": "0bba219b7b104b5ca8947aeb6df1517cdb54b75bacf3a6d1ff54f0fda4f15ef7"
+      }
+    },
+    {
+      "at": "2026-12-20T17:02:40.850Z",
+      "command": "review",
+      "task": "T1",
+      "report": {
+        "fingerprint": "0bba219b7b104b5ca8947aeb6df1517cdb54b75bacf3a6d1ff54f0fda4f15ef7",
+        "reviewer": "iris",
+        "session": "/root/iris_static2",
+        "verdict": "PASS",
+        "observation": "T1 keeps the static edition separate from the sample and checks both the checkout and outgoing Git bytes. The corrected parent lookup covers forks from older published ancestors. Preview verification runs at startup. Deployment and final revalidation remain T2.",
+        "evidence": {
+          "AC1": "PASS. Independently computed the owner-confirmed digest across 2,205 files. The default loopback preview matched all 2,204 served files, eight redirects and two missing-path checks. Verified 24 HTML pages, 311 images, intact links and no sample or proof markers.",
+          "AC2": "PASS. Traced the real Git regression and independently exercised inspectOutgoing with in-memory Git responses. Unchanged and pre-import histories passed. Deletion from an excluded published parent, restored substitutions, Git bytes differing from disk, extra files, links, an outside binary and a private path were refused. Alex separately confirmed the regression against disposable Git history."
+        }
+      }
+    },
+    {
+      "at": "2026-12-20T17:03:01.392Z",
+      "command": "review",
+      "task": "T1",
+      "report": {
+        "fingerprint": "0bba219b7b104b5ca8947aeb6df1517cdb54b75bacf3a6d1ff54f0fda4f15ef7",
+        "reviewer": "tess",
+        "session": "/root/tess_static2",
+        "verdict": "PASS",
+        "observation": "The default preview verifies site/ at startup. Playwright explicitly selects the sample. I checked the working tree and fresh loopback servers independently. Alex supplied the live comparison and real Git regression result. I did not publish or test production.",
+        "evidence": {
+          "AC1": "Recomputed the approved digest over 2,205 files and 169,604,709 bytes. All 2,204 downloadable responses matched disk, and all eight redirects passed GET and HEAD. Chromium at 320px with scripts disabled showed no broken images, overflow or remote requests on seven routes. The separate sample retained its marker.",
+          "AC2": "In-memory filesystem probes rejected missing, substituted, extra, hard-linked and symbolic-linked files. Simulated Git responses with real site blobs accepted the intact merge and rejected a deletion from an older published ancestor, a picture substitution, an extra file, a case alias, an unrelated binary and a private path even when the merge restored the approved tree. The runner recorded PASS for both required cases and the fingerprint remained current."
+        }
+      }
+    },
+    {
+      "at": "2026-12-20T17:03:08.151Z",
+      "command": "finish",
+      "task": "T1",
+      "fingerprint": "0bba219b7b104b5ca8947aeb6df1517cdb54b75bacf3a6d1ff54f0fda4f15ef7"
+    },
+    {
+      "at": "2026-12-20T17:06:29.361Z",
+      "command": "start",
+      "task": "T2",
+      "batch": true,
+      "lessons": []
+    },
+    {
+      "at": "2026-12-20T17:10:09.576Z",
+      "command": "red",
+      "task": "T2",
+      "red": {
+        "id": "cloudflare-publish",
+        "argv": [
+          "node",
+          "scripts/check.mjs",
+          "cloudflare-publish"
+        ],
+        "exit": 1,
+        "match": "ASSERT cloudflare-publish",
+        "outputDigest": "a9f2db7f71dacf419b6f14e27d05b1055b78c9d51eba89a53b87506dc4a24f85",
+        "fingerprint": "3ca4ab7a1ac6113ab43d637a29006d47df9f0fc781d9d6e4b056078f7a38f00a",
+        "expected": "All three real-reader cases passed but the gate omitted them. No intended publish job, no Worker configuration and preflight currently rejects the one permitted main job.",
+        "tests": "0b23c1b0f160dea74a28f46d44c7be9edfcb63ef2efebfcd26f31a0992c58c56"
+      }
+    },
+    {
+      "at": "2026-12-20T17:13:38.183Z",
+      "command": "green",
+      "task": "T2",
+      "green": {
+        "id": "cloudflare-publish",
+        "argv": [
+          "node",
+          "scripts/check.mjs",
+          "cloudflare-publish"
+        ],
+        "exit": 0,
+        "match": "PASS cloudflare-publish",
+        "outputDigest": "86e759e4e6d71adf8e33a06e0d278469e06f6aa9f50d36c9fa9e6c41df8d201e",
+        "fingerprint": "bd1df32e241f0d176b4490d145db6d8da423c84d08e465cdcb7903ff83143998"
+      }
+    },
+    {
+      "at": "2026-12-20T17:16:08.445Z",
+      "command": "review",
+      "task": "T2",
+      "report": {
+        "fingerprint": "bd1df32e241f0d176b4490d145db6d8da423c84d08e465cdcb7903ff83143998",
+        "reviewer": "iris",
+        "session": "/root/iris_ci",
+        "verdict": "FAIL",
+        "observation": "Test three overlapping releases with checks finishing out of order. A stale revision can displace the current one before the publisher can check main.",
+        "evidence": {
+          "AC3": "PASS. Traced the read-only checks and real-reader browser test. The gate accepted 140 complete results and rejected all nine combinations of missing, failed or skipped reader results across the three engines. Hosted execution remains unobserved.",
+          "AC4": "FAIL. At .github/workflows/book-checks.yml lines 89–91, A can be publishing when current main C queues and older B finishes checks late. GitHub's default single pending slot lets B replace C. B then refuses as stale, leaving C unpublished. Set queue to max and assert it in tests/book-checks.test.ts line 57. Local simulations confirmed zero uploads for stale, noncommit and unavailable main, one upload on failure and bounded live retries. No external calls or deployments made."
+        }
+      }
+    },
+    {
+      "at": "2026-12-20T17:16:14.379Z",
+      "command": "retry",
+      "previous": {
+        "task": "T2",
+        "baseline": "0bba219b7b104b5ca8947aeb6df1517cdb54b75bacf3a6d1ff54f0fda4f15ef7",
+        "beforeRed": "b35cdc273dd9ef3ed2261c5c4dc10d0533842979ef0c64eb69ff9307adc54551",
+        "checks": "7365132e6644202058c74f335989c05290a8d56bf8a8d2472edce79b0dc1c3b5",
+        "revision": "c992613d140b8080fc1b423c021e12a702f624ba",
+        "batch": true,
+        "preflight": "T2. Book checks currently exercise sample browsers only and omit Cloudflare publication. A new test must expose a missing real-browser result, stale revision and untrusted deployment. Cloudflare production uses a main-only environment and an individual Worker token.",
+        "lessons": [],
+        "reviews": {},
+        "red": {
+          "id": "cloudflare-publish",
+          "argv": [
+            "node",
+            "scripts/check.mjs",
+            "cloudflare-publish"
+          ],
+          "exit": 1,
+          "match": "ASSERT cloudflare-publish",
+          "outputDigest": "a9f2db7f71dacf419b6f14e27d05b1055b78c9d51eba89a53b87506dc4a24f85",
+          "fingerprint": "3ca4ab7a1ac6113ab43d637a29006d47df9f0fc781d9d6e4b056078f7a38f00a",
+          "expected": "All three real-reader cases passed but the gate omitted them. No intended publish job, no Worker configuration and preflight currently rejects the one permitted main job.",
+          "tests": "0b23c1b0f160dea74a28f46d44c7be9edfcb63ef2efebfcd26f31a0992c58c56"
+        },
+        "green": {
+          "id": "cloudflare-publish",
+          "argv": [
+            "node",
+            "scripts/check.mjs",
+            "cloudflare-publish"
+          ],
+          "exit": 0,
+          "match": "PASS cloudflare-publish",
+          "outputDigest": "86e759e4e6d71adf8e33a06e0d278469e06f6aa9f50d36c9fa9e6c41df8d201e",
+          "fingerprint": "bd1df32e241f0d176b4490d145db6d8da423c84d08e465cdcb7903ff83143998"
+        }
+      },
+      "reason": "Blocked AC4. Reproduced with release A active, current C waiting, then old B finishing. A single pending slot drops C and B refuses. Assert the documented multi-entry queue."
+    },
+    {
+      "at": "2026-12-20T17:16:41.037Z",
+      "command": "red",
+      "task": "T2",
+      "red": {
+        "id": "cloudflare-publish",
+        "argv": [
+          "node",
+          "scripts/check.mjs",
+          "cloudflare-publish"
+        ],
+        "exit": 1,
+        "match": "ASSERT cloudflare-publish",
+        "outputDigest": "0394a9720c8cc24e8dc47a1203a0ce807d7e777e4af299e96073e44d77e62bf0",
+        "fingerprint": "bd5a88127e94b07dab04063ffb3ad0f9d3ea18b03dce9efe00cda31144f4e1ef",
+        "expected": "Expected the production group to preserve multiple pending releases. The exact workflow assertion sees no queue setting, so only one pending release survives.",
+        "tests": "60797ed59b88ebdb0d1f1fe617cc61053af932ac3cfc7972eabaed27c4d33dec"
+      }
+    },
+    {
+      "at": "2026-12-20T17:17:09.066Z",
+      "command": "green",
+      "task": "T2",
+      "green": {
+        "id": "cloudflare-publish",
+        "argv": [
+          "node",
+          "scripts/check.mjs",
+          "cloudflare-publish"
+        ],
+        "exit": 0,
+        "match": "PASS cloudflare-publish",
+        "outputDigest": "86e759e4e6d71adf8e33a06e0d278469e06f6aa9f50d36c9fa9e6c41df8d201e",
+        "fingerprint": "1a5be0d65423c7ee9f3785d829c0e321d27611bcfa66cdf8c2dee0d38e71e1f7"
+      }
+    },
+    {
+      "at": "2026-12-20T17:19:11.790Z",
+      "command": "review",
+      "task": "T2",
+      "report": {
+        "fingerprint": "1a5be0d65423c7ee9f3785d829c0e321d27611bcfa66cdf8c2dee0d38e71e1f7",
+        "reviewer": "iris",
+        "session": "/root/iris_ci2",
+        "verdict": "PASS",
+        "observation": "The revised production queue preserves waiting releases. Both simulated completion orders allowed only the current main revision to reach upload. Hosted execution and live deployment were outside this local review.",
+        "evidence": {
+          "AC3": "PASS. Traced read-only checks, the static reader browser journey and the gate. The gate accepted a complete report and rejected 12 individual omissions, failures, skips or duplicates across Chromium, Firefox and WebKit. Deployment credentials are scoped to the production publishing step.",
+          "AC4": "PASS. Confirmed queue max with cancellation disabled, the pinned Worker and site digest, and that installed Wrangler skips custom domain updates when routes are omitted. Mocked publication refused forks, PRs, other branches, unprotected refs, unavailable main and stale queued revisions. Both queue orders produced one current upload and 24 HTTPS checks. Upload interruption stopped before probes. A persistently incorrect 404 failed after three reads, while a transient failure recovered without another upload. The README describes version checks and restoration. No external calls or deployment made."
+        }
+      }
+    },
+    {
+      "at": "2026-12-20T17:19:49.140Z",
+      "command": "review",
+      "task": "T2",
+      "report": {
+        "fingerprint": "1a5be0d65423c7ee9f3785d829c0e321d27611bcfa66cdf8c2dee0d38e71e1f7",
+        "reviewer": "tess",
+        "session": "/root/tess_ci2",
+        "verdict": "PASS",
+        "observation": "Local implementation passed independent review. No external requests or actual deployment. Alex supplied the Wrangler dry run, live comparison and focused suite results. The workflow accepts matching bytes served as text/plain, so media type verification still depends on the separate HTTPS comparison.",
+        "evidence": {
+          "AC3": "Independently followed /books/ to contents, Chapter 12 and Chapter 13 at 320px without scripts in Chromium, Firefox and WebKit. All showed 21 contents links, 41 decoded and labelled pictures, no overflow, keyboard focus on main after skipping, and a real 404. The gate rejected each engine's omitted or skipped reader result in six separate probes. Deployment credentials appear only in the protected production step.",
+          "AC4": "Read the pinned Worker configuration, locked dependencies, main-only serialized workflow, checkout verification and restoration instructions. Independently recomputed the approved edition digest. A stale main caused zero simulated uploads and zero live reads. A successful rehearsal made one simulated upload and 24 HTTPS checks. Changed cover bytes, changed photo bytes, 302 redirects and a false 200 for the missing chapter each failed without repeating upload. Actual production execution remains unverified."
+        }
+      }
+    },
+    {
+      "at": "2026-12-20T17:19:55.805Z",
+      "command": "finish",
+      "task": "T2",
+      "fingerprint": "1a5be0d65423c7ee9f3785d829c0e321d27611bcfa66cdf8c2dee0d38e71e1f7"
+    },
+    {
+      "at": "2026-12-20T17:23:31.711Z",
+      "command": "converge",
+      "final": {
+        "fingerprint": "1a5be0d65423c7ee9f3785d829c0e321d27611bcfa66cdf8c2dee0d38e71e1f7",
+        "session": "/root/tess_integrated",
+        "verdict": "PASS",
+        "observation": "Local convergence passed at 8e49607. Alex reported 140 checks with no failures or skips. I used loopback and simulated uploads. Actual GitHub Actions publication remains unverified.",
+        "evidence": {
+          "AC1": "Compared 2,205 Git blobs with disk and the approved digest. All 2,204 served files matched byte for byte, all eight redirects passed and four missing URLs returned the reviewed 404.",
+          "AC2": "Re-read the clean checkout and ran outgoing-history against 4ad2441. All three commits passed. Inspected per-commit blob and parent checks, linked-file rejection and the restored-deletion regression.",
+          "AC3": "At 320px with scripts disabled, Chromium, Firefox and WebKit followed /books to chapter 18 and references. Keyboard skip worked after load, all eight photos rendered and no overflow occurred. The gate rejected all nine missing, skipped or failed real-reader result variants.",
+          "AC4": "Simulated publication refused stale main, unprotected main, master, PR and fork before upload. Both hostnames passed 24 loopback checks. Substituting an incorrect 404 body on www failed after bounded retries without another upload. Inspected production serialization, credential scope and restoration instructions."
+        },
+        "applied": {},
+        "lessonSet": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      }
+    },
+    {
+      "at": "2026-12-20T17:23:34.326Z",
+      "command": "retro",
+      "retro": {
+        "at": "2026-12-20T17:23:34.326Z",
+        "observation": "A clean checkout concealed a temporary site deletion on a branch forked from a published ancestor. A separate release rehearsal showed that a delayed check for an old revision could displace the waiting current revision.",
+        "cause": "The history walk excluded the fork point. GitHub's default concurrency queue allowed only one pending release, so a stale job could evict the current one before the revision check ran.",
+        "change": "Read the parent tree at the history boundary. Preserve pending releases in the production queue and compare the current main revision immediately before upload. Keep regressions for both cases.",
+        "lesson": "preserve-waiting-releases"
+      }
+    }
+  ],
+  "lessons": [
+    {
+      "key": "preserve-waiting-releases",
+      "source": "cloudflare-reader",
+      "at": "2026-12-20T17:23:34.326Z",
+      "tags": [
+        "book",
+        "ci",
+        "hosting",
+        "rights"
+      ],
+      "rule": "Keep waiting production releases when checks can finish out of order. Compare each queued revision with current main after it acquires the publishing slot.",
+      "guard": "tests/book-checks.test.ts",
+      "probe": "Run node scripts/check.mjs cloudflare-publish. With one release active, queue current main and then an older revision. Only the current revision may upload.",
+      "retireWhen": "Retire when the release service guarantees that a delayed stale job cannot replace a waiting current revision and verifies freshness before publishing.",
+      "guardHash": "f1f6097e7fd0a6eeb5461ff97e00d7b387895d8b5bde8267e484946c09e1271c",
+      "evidence": "1a5be0d65423c7ee9f3785d829c0e321d27611bcfa66cdf8c2dee0d38e71e1f7"
+    }
+  ],
+  "budget": 0,
+  "rounds": {
+    "T1": 1,
+    "T2": 1
+  },
+  "contract": "cf47b03ee198b35eabf74739ab8661a8836f78268635aedb9aa186a7ceff7030",
+  "active": null,
+  "final": {
+    "fingerprint": "1a5be0d65423c7ee9f3785d829c0e321d27611bcfa66cdf8c2dee0d38e71e1f7",
+    "session": "/root/tess_integrated",
+    "verdict": "PASS",
+    "observation": "Local convergence passed at 8e49607. Alex reported 140 checks with no failures or skips. I used loopback and simulated uploads. Actual GitHub Actions publication remains unverified.",
+    "evidence": {
+      "AC1": "Compared 2,205 Git blobs with disk and the approved digest. All 2,204 served files matched byte for byte, all eight redirects passed and four missing URLs returned the reviewed 404.",
+      "AC2": "Re-read the clean checkout and ran outgoing-history against 4ad2441. All three commits passed. Inspected per-commit blob and parent checks, linked-file rejection and the restored-deletion regression.",
+      "AC3": "At 320px with scripts disabled, Chromium, Firefox and WebKit followed /books to chapter 18 and references. Keyboard skip worked after load, all eight photos rendered and no overflow occurred. The gate rejected all nine missing, skipped or failed real-reader result variants.",
+      "AC4": "Simulated publication refused stale main, unprotected main, master, PR and fork before upload. Both hostnames passed 24 loopback checks. Substituting an incorrect 404 body on www failed after bounded retries without another upload. Inspected production serialization, credential scope and restoration instructions."
+    },
+    "applied": {},
+    "lessonSet": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  "retro": {
+    "at": "2026-12-20T17:23:34.326Z",
+    "observation": "A clean checkout concealed a temporary site deletion on a branch forked from a published ancestor. A separate release rehearsal showed that a delayed check for an old revision could displace the waiting current revision.",
+    "cause": "The history walk excluded the fork point. GitHub's default concurrency queue allowed only one pending release, so a stale job could evict the current one before the revision check ran.",
+    "change": "Read the parent tree at the history boundary. Preserve pending releases in the production queue and compare the current main revision immediately before upload. Keep regressions for both cases.",
+    "lesson": "preserve-waiting-releases"
+  }
+}

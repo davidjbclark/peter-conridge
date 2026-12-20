@@ -5,6 +5,7 @@ import { extname, join } from 'node:path'
 import { parseArgs } from 'node:util'
 import { gzipSync } from 'node:zlib'
 import { readRoutes } from './routes.mjs'
+import { verifySite } from './static-edition.mjs'
 
 const types = {
   '.html': 'text/html; charset=utf-8',
@@ -55,13 +56,18 @@ if (import.meta.main) {
     options: {
       host: { type: 'string', default: '127.0.0.1' },
       port: { type: 'string', default: '4321' },
+      sample: { type: 'boolean' },
       private: { type: 'string' },
     },
   })
   function preview() {
-    if (values.private === undefined) return createPreview('build/preview', false)
+    if (values.private === undefined) {
+      if (values.sample) return createPreview('build/preview', false)
+      verifySite()
+      return createPreview('site', false)
+    }
     try {
-      if (values.host !== '127.0.0.1') throw new Error()
+      if (values.sample || values.host !== '127.0.0.1') throw new Error()
       const stage = JSON.parse(readFileSync(join(values.private, 'stage.json'), 'utf8'))
       if (!['book', 'proof'].includes(stage.kind)) throw new Error()
       return createPreview(join(values.private, 'site'))
@@ -72,7 +78,7 @@ if (import.meta.main) {
 
   const server = preview()
   server.listen(Number(values.port), values.host, () => {
-    const label = values.private === undefined ? 'Sample preview' : 'Private preview'
+    const label = values.private !== undefined ? 'Private preview' : values.sample ? 'Sample preview' : 'Book preview'
     console.log(`${label} at http://${values.host}:${server.address().port}/`)
   })
 }

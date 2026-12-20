@@ -1,6 +1,10 @@
 import { spawnSync } from 'node:child_process'
+import { createHash } from 'node:crypto'
 import { existsSync, realpathSync } from 'node:fs'
 import { resolve } from 'node:path'
+import { isDeepStrictEqual } from 'node:util'
+import { inventoryDigest } from './rendered-edition.mjs'
+import { verifySite } from './static-edition.mjs'
 
 export const repository = 'davidjbclark/peter-conridge'
 const origin = 'https://github.com/' + repository + '.git'
@@ -124,6 +128,17 @@ export function requireCompleteHistory(root) {
       read('for-each-ref', 'refs/replace')) throw new Error('Shallow or incomplete history')
 }
 
+// Compare Git bytes too. A clean checkout can still have filters or line
+// ending conversions. Hash each distinct blob once, retaining every name.
+function inspectSite(root, site) {
+  const approved = verifySite(resolve(root, 'site'))
+  const blobs = new Map(Array.from(site.values(), (id) => [id, 'blob']))
+  const hashes = new Map()
+  inspectObjects(root, blobs, (bytes, _, id) => hashes.set(id, createHash('sha256').update(bytes).digest('hex')))
+  const files = Array.from(site, ([path, id]) => [path, hashes.get(id)])
+  if (inventoryDigest(files) !== approved) refuse()
+}
+
 export function inspectOutgoing(root, { base, head, branch }) {
   const read = (...args) => plainText(git(root, args)).trim()
   if (!oid.test(base) || !oid.test(head) || !isTopic(branch) ||
@@ -143,21 +158,48 @@ export function inspectOutgoing(root, { base, head, branch }) {
     throw new Error('Review requires a clean current tree')
   }
 
-  const commits = read('rev-list', head, '--not', base).split('\n')
+  const commits = read('rev-list', '--parents', '--topo-order', '--reverse', head, '--not', base).split('\n')
   const publicTree = tree(root, base)
+  const published = new Map()
+  function hasSite(parent) {
+    // A topic can fork from an ancestor of base. That parent is excluded
+    // from rev-list, so look up its own tree once at the boundary.
+    if (!published.has(parent)) {
+      const files = parent === base ? publicTree : tree(root, parent)
+      published.set(parent, [...files.keys()].some((path) => path.startsWith('site/')))
+    }
+    return published.get(parent)
+  }
+  let site
   const objects = new Map()
-  for (const commit of commits) {
+  for (const line of commits) {
+    const [commit, ...parents] = line.split(' ')
+    const snapshot = new Map()
     objects.set(commit, 'commit')
     for (const [path, blob] of tree(root, commit)) {
       checkName(path)
+      if (path.startsWith('site/')) {
+        snapshot.set(path.slice(5), blob)
+        continue
+      }
+      if (/^site(?:\/|$)/i.test(path.normalize('NFKC'))) refuse()
       // Earlier snapshots can still contain pre-migration public photos.
       // Only the identical path AND object on the verified base qualify.
       if (commit !== head && publicTree.get(path) === blob) continue
       const kind = /^public\/fonts\/[^/]+\.woff2$/.test(path) ? 'font' : 'text'
+      if (kind === 'font' && publicTree.get(path) !== blob) refuse()
       if (objects.has(blob) && objects.get(blob) !== kind) refuse()
       objects.set(blob, kind)
     }
+    // Pre-import ancestors can lack site/. Once a branch has the edition,
+    // neither a temporary deletion nor a substitution may enter its history.
+    if (snapshot.size) {
+      site ??= snapshot
+      if (!isDeepStrictEqual(snapshot, site)) refuse()
+    } else if (parents.some(hasSite)) refuse()
+    published.set(commit, snapshot.size > 0)
   }
+  if (site) inspectSite(root, site)
   inspectObjects(root, objects)
   return { remote: origin, refspec: head + ':refs/heads/' + branch, commits: commits.length }
 }

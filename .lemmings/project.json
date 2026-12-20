@@ -130,6 +130,20 @@
       "block": "^BLOCKED\\b",
       "timeoutMs": 600000
     },
+    "static-edition": {
+      "argv": ["node", "scripts/check.mjs", "static-edition"],
+      "pass": "^PASS static-edition$",
+      "fail": "^ASSERT static-edition$",
+      "block": "^BLOCKED\\b",
+      "timeoutMs": 600000
+    },
+    "cloudflare-publish": {
+      "argv": ["node", "scripts/check.mjs", "cloudflare-publish"],
+      "pass": "^PASS cloudflare-publish$",
+      "fail": "^ASSERT cloudflare-publish$",
+      "block": "^BLOCKED\\b",
+      "timeoutMs": 600000
+    },
     "sample-verification": {
       "argv": ["node", "scripts/check.mjs", "all"],
       "pass": "^PASS sample-verification$",
