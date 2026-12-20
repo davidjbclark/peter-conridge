@@ -955,6 +955,100 @@
           }
         ]
       }
+    },
+    {
+      "task": "T11",
+      "baseline": "11f23a46ba34318686ce27e2fa46a94203a764c00e305cb2b7f9d9154d568778",
+      "beforeRed": "11f23a46ba34318686ce27e2fa46a94203a764c00e305cb2b7f9d9154d568778",
+      "checks": "2dd6c86849f11569b98551c9777cb99c2cbfc251a4531f291f677230e5f7ded9",
+      "revision": "4969c10b126492a14ed060fe8df9902e644157b1",
+      "batch": true,
+      "preflight": "T11. Independent proof of 305 chapter placements, seven homepage images and one overlapping crop. Matching counts would accept a swapped pair, detached mask or duplicate front photo. Check association, geometry and reading order.",
+      "lessons": [],
+      "reviews": {
+        "iris": {
+          "fingerprint": "2bf63a3c68ceb1a0d4bf6e38751893a6febcdbb2d3c988788b3070c7624bdc24",
+          "reviewer": "iris",
+          "session": "/root/iris11",
+          "verdict": "PASS",
+          "observation": "T11 conversion checks pass. Actual visual reconciliation, backup, rights and release remain unverified.",
+          "evidence": {
+            "AC4": "PASS. Private draft verification succeeded. Reviewed mode refused incomplete evidence. Exclusive creation prevents overwriting interrupted work.",
+            "AC5": "PASS. Both source lists remained identical. Repeating synthetic illustration preserved order and emphasis. Missing and reversed occurrences failed.",
+            "AC6": "PASS. Synthetic probes confirmed black matte correction, EXIF rotation and metadata removal. Chapter 12 page 34 retained intervening prose. Reversing alternatives invalidated the review digest.",
+            "AC10": "PASS. Original credits remain in unchanged lists. No caption inferred from numbering. Review records grant no publication permission."
+          }
+        },
+        "tess": {
+          "fingerprint": "2bf63a3c68ceb1a0d4bf6e38751893a6febcdbb2d3c988788b3070c7624bdc24",
+          "reviewer": "tess",
+          "session": "/root/tess11",
+          "verdict": "PASS",
+          "observation": "T11 conversion checks pass. I independently reread the private draft and probed synthetic images. Runner reports green. Visual fidelity, rights and all 316 picture decisions remain unverified.",
+          "evidence": {
+            "AC4": "Checked private output restrictions and reread master hashes. Missing approvals blocked reviewed mode.",
+            "AC5": "Rejoined interrupted passages matched source text across 500 pages. References and Illustrations remained identical.",
+            "AC6": "Verified 305 placements, 295 masks, seven homepage masters and one overlap. Chapter 12 page 34 retains figure, paragraph, figure. Reversing placements, omitting one or swapping alternatives failed. Synthetic EXIF-8 and black matte probes passed.",
+            "AC10": "Credits remained in the unchanged lists. Synthetic metadata was removed. Draft verification grants no release permission."
+          }
+        }
+      },
+      "red": {
+        "id": "image-placements",
+        "argv": [
+          "node",
+          "scripts/check.mjs",
+          "image-placements"
+        ],
+        "exit": 1,
+        "match": "ASSERT image-placements",
+        "outputDigest": "256614e9cb38f0a8f1971ef8c20e30b7048409c9f1b15a8e933670ebca0336fb",
+        "fingerprint": "f4dea902be68d64f81402b841928ea1a410d46d142ad8217308b15722d3c3051",
+        "expected": "Independent image baseline ignored swapped and unreviewed descriptions while retaining counts. Both must be refused.",
+        "tests": "a4ebf4157188709e962f5424119d7e7566b8c57b2707d1223db636bc3d964953"
+      },
+      "green": {
+        "id": "image-placements",
+        "argv": [
+          "node",
+          "scripts/check.mjs",
+          "image-placements"
+        ],
+        "exit": 0,
+        "match": "PASS image-placements",
+        "outputDigest": "31c46664f13ca21c4a93e44027a9713d2189e9a09a5132e3866613245e31e930",
+        "fingerprint": "2bf63a3c68ceb1a0d4bf6e38751893a6febcdbb2d3c988788b3070c7624bdc24"
+      },
+      "verified": {
+        "fingerprint": "2bf63a3c68ceb1a0d4bf6e38751893a6febcdbb2d3c988788b3070c7624bdc24",
+        "results": [
+          {
+            "id": "private-sources",
+            "argv": [
+              "node",
+              "--input-type=module",
+              "-e",
+              "import { git } from './.lemmings/engine/files.mjs'; const paths = git('ls-files', '--cached', '--others', '--exclude-standard', '-z').split('\\0'); if (paths.some(p => /\\.(pdf|docx)$|^book-private\\//i.test(p))) { console.error('Private book source in Git'); process.exit(1) } console.log('Book source check passed')"
+            ],
+            "exit": 0,
+            "match": "Book source check passed",
+            "outputDigest": "421daef1160b0ddee94b47ef31a40a5131cf80477c2803afb021e0efebe3d994",
+            "fingerprint": "2bf63a3c68ceb1a0d4bf6e38751893a6febcdbb2d3c988788b3070c7624bdc24"
+          },
+          {
+            "id": "sample-verification",
+            "argv": [
+              "node",
+              "scripts/check.mjs",
+              "all"
+            ],
+            "exit": 0,
+            "match": "PASS sample-verification",
+            "outputDigest": "e851eb4e82183d338ca5c63be1c0feec91f47a7a47f8d6ba608ed6a4970c3aaf",
+            "fingerprint": "2bf63a3c68ceb1a0d4bf6e38751893a6febcdbb2d3c988788b3070c7624bdc24"
+          }
+        ]
+      }
     }
   ],
   "history": [
@@ -2335,10 +2429,105 @@
       "command": "finish",
       "task": "T10",
       "fingerprint": "11f23a46ba34318686ce27e2fa46a94203a764c00e305cb2b7f9d9154d568778"
+    },
+    {
+      "at": "2026-12-20T00:29:43.051Z",
+      "command": "start",
+      "task": "T11",
+      "batch": true,
+      "lessons": []
+    },
+    {
+      "at": "2026-12-20T00:31:17.083Z",
+      "command": "red",
+      "task": "T11",
+      "red": {
+        "id": "image-placements",
+        "argv": [
+          "node",
+          "scripts/check.mjs",
+          "image-placements"
+        ],
+        "exit": 1,
+        "match": "ASSERT image-placements",
+        "outputDigest": "256614e9cb38f0a8f1971ef8c20e30b7048409c9f1b15a8e933670ebca0336fb",
+        "fingerprint": "f4dea902be68d64f81402b841928ea1a410d46d142ad8217308b15722d3c3051",
+        "expected": "Independent image baseline ignored swapped and unreviewed descriptions while retaining counts. Both must be refused.",
+        "tests": "a4ebf4157188709e962f5424119d7e7566b8c57b2707d1223db636bc3d964953"
+      }
+    },
+    {
+      "at": "2026-12-20T00:34:32.370Z",
+      "command": "note",
+      "note": "T11 private observations. Independently compared all 305 rendered picture crops by page with extracted masters. All agreed on position, orientation and aspect within 0.4 percent. Confirmed 295 alpha channels, no EXIF retained. Checked the panorama, house, weir and stained glass side by side. All seven homepage masters matched oriented source pixels at comparison size. A cropped front picture overlaps Chapter 9. Maya inspected the four discrepant chapters, including 96 placements mapped to 90 list entries. Keep all entries independently. No standalone image found for 121. Additional doorway in 11 and gate in 12. Associations at 201, 222, 227 and 229 are uncertain. Use visual descriptions without assigning unverified credits. No release approval."
+    },
+    {
+      "at": "2026-12-20T00:37:29.328Z",
+      "command": "green",
+      "task": "T11",
+      "green": {
+        "id": "image-placements",
+        "argv": [
+          "node",
+          "scripts/check.mjs",
+          "image-placements"
+        ],
+        "exit": 0,
+        "match": "PASS image-placements",
+        "outputDigest": "31c46664f13ca21c4a93e44027a9713d2189e9a09a5132e3866613245e31e930",
+        "fingerprint": "2bf63a3c68ceb1a0d4bf6e38751893a6febcdbb2d3c988788b3070c7624bdc24"
+      }
+    },
+    {
+      "at": "2026-12-20T00:39:13.175Z",
+      "command": "review",
+      "task": "T11",
+      "report": {
+        "fingerprint": "2bf63a3c68ceb1a0d4bf6e38751893a6febcdbb2d3c988788b3070c7624bdc24",
+        "reviewer": "iris",
+        "session": "/root/iris11",
+        "verdict": "PASS",
+        "observation": "T11 conversion checks pass. Actual visual reconciliation, backup, rights and release remain unverified.",
+        "evidence": {
+          "AC4": "PASS. Private draft verification succeeded. Reviewed mode refused incomplete evidence. Exclusive creation prevents overwriting interrupted work.",
+          "AC5": "PASS. Both source lists remained identical. Repeating synthetic illustration preserved order and emphasis. Missing and reversed occurrences failed.",
+          "AC6": "PASS. Synthetic probes confirmed black matte correction, EXIF rotation and metadata removal. Chapter 12 page 34 retained intervening prose. Reversing alternatives invalidated the review digest.",
+          "AC10": "PASS. Original credits remain in unchanged lists. No caption inferred from numbering. Review records grant no publication permission."
+        }
+      }
+    },
+    {
+      "at": "2026-12-20T00:39:13.452Z",
+      "command": "review",
+      "task": "T11",
+      "report": {
+        "fingerprint": "2bf63a3c68ceb1a0d4bf6e38751893a6febcdbb2d3c988788b3070c7624bdc24",
+        "reviewer": "tess",
+        "session": "/root/tess11",
+        "verdict": "PASS",
+        "observation": "T11 conversion checks pass. I independently reread the private draft and probed synthetic images. Runner reports green. Visual fidelity, rights and all 316 picture decisions remain unverified.",
+        "evidence": {
+          "AC4": "Checked private output restrictions and reread master hashes. Missing approvals blocked reviewed mode.",
+          "AC5": "Rejoined interrupted passages matched source text across 500 pages. References and Illustrations remained identical.",
+          "AC6": "Verified 305 placements, 295 masks, seven homepage masters and one overlap. Chapter 12 page 34 retains figure, paragraph, figure. Reversing placements, omitting one or swapping alternatives failed. Synthetic EXIF-8 and black matte probes passed.",
+          "AC10": "Credits remained in the unchanged lists. Synthetic metadata was removed. Draft verification grants no release permission."
+        }
+      }
+    },
+    {
+      "at": "2026-12-20T00:39:15.953Z",
+      "command": "finish",
+      "task": "T11",
+      "fingerprint": "2bf63a3c68ceb1a0d4bf6e38751893a6febcdbb2d3c988788b3070c7624bdc24"
+    },
+    {
+      "at": "2026-12-20T00:40:14.249Z",
+      "command": "note",
+      "note": "Local text and pictures committed in separate private history. Two private commits, 316 paths including 312 PNGs. Full local bundle restored into clean directory and verified separately with all digests and history. Illustrated draft checks passed against restored data. No off-device copy. Pending 12609 text and 316 picture decisions. No private push and no release. T11 cumulative 90 checks passed, no skips."
     }
   ],
   "lessons": [],
-  "budget": 7,
+  "budget": 6,
   "rounds": {
     "T4": 1,
     "T8": 1,

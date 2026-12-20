@@ -244,3 +244,45 @@ all the text decisions. This checks the review record only. Keep the
 converted data and reconciliation in the separate private checkout.
 Image verification, access checks, rights and publication approval remain
 separate.
+
+## Reconcile the private pictures
+
+Use the same local tools and restricted parent directory. TEXT is the
+previous WORK. Choose a new sibling PICTURES for the illustrated draft.
+Keep a separate private OBSERVATIONS file from visual inspection of the
+source pages. Its `chapters` object maps each chapter number to an array
+of image descriptions in physical order. Its `front` object has the seven
+homepage descriptions keyed by filename stem. Its `overlap` object maps
+`ladder` to the chapter, PDF page and occurrence as an array of three
+one-based numbers. Do not derive these associations from illustration
+list numbers.
+
+```sh
+python -B -X utf8 scripts/extract_images.py ORIGINALS INVENTORY TEXT PICTURES
+node scripts/image-placements.mjs compose PICTURES INVENTORY OBSERVATIONS TEXT
+node scripts/image-placements.mjs draft PICTURES INVENTORY OBSERVATIONS
+```
+
+The extractor saves pixel-only PNG masters with the PDF orientation and
+soft masks applied. It restores the homepage photographs to their displayed
+orientation before removing metadata. The seven homepage originals include
+the upstream frontispiece. The full ladder photograph in Chapter 9 also
+accounts for the homepage crop. Both sources retain separate master records.
+
+The draft uses the position of each picture among the source lines to
+place it between reading blocks. A sentence may continue after a figure.
+The first part keeps the original paragraph ID and each continuation
+points back to it with `continuedFrom`. Review the text on both sides,
+captions, credits, image edges and alternative descriptions against the
+originals. Keep the illustration list as printed. Check the different
+list and picture totals in Chapters 8, 11, 12 and 13 individually.
+
+Only `converted/`, `image-masters/` and `reconciliation.json` belong in
+the private checkout. Preserve the independent text record, the picture
+inventory, the reader data in `converted/book.json` and the source
+observations. For each confirmed entry in `pictures.reviews`, record its
+`id`, the `reviewer` and the reviewed `pictures.bookDigest` as `bookDigest`
+in `pictureApprovals`. Leave unresolved entries pending. Run
+`node scripts/image-placements.mjs reviewed PICTURES INVENTORY OBSERVATIONS`
+to require both sets of review records. Neither check grants publication
+permission.

@@ -92,6 +92,12 @@ export const required = {
       'retains short styled prose across interruptions and ordinary wraps beside verse',
     ],
   },
+  'image-placements': {
+    'tests/image-placements.test.ts': [
+      'refuses swapped alternatives, picture identities and changed captions at unchanged counts',
+      'keeps repeated masked photos in a split passage and orients the ladder without metadata',
+    ],
+  },
 }
 
 const suites = Object.values(required).flatMap(Object.entries)
