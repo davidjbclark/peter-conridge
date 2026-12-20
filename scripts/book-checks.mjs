@@ -136,6 +136,12 @@ export const required = {
       'issues a private receipt only for reviewed unchanged bytes and complete fresh real reader evidence',
     ],
   },
+  'release-control': {
+    'tests/release-control.test.ts': [
+      'keeps private verification separate from permission to switch these exact files',
+      'rehearses restricted HTTPS, anonymous reading, rollback and repeat on a disposable host',
+    ],
+  },
 }
 
 const suites = Object.values(required).flatMap(Object.entries)

@@ -1,6 +1,6 @@
 {
   "id": "river-exe",
-  "stage": "planning",
+  "stage": "convergence",
   "approvals": {
     "requirements": {
       "at": "2026-12-19T21:34:41.688Z",
@@ -1523,6 +1523,107 @@
             "match": "PASS sample-verification",
             "outputDigest": "65c59239d357853f94678ca6edfa90ff4e0ea79b063831d871432cb79a3dfef2",
             "fingerprint": "f0e1fb115a933e807c25873a854698c1bef8396a7ea73d4b9b7b58c58240d033"
+          }
+        ]
+      }
+    },
+    {
+      "task": "T17",
+      "batch": true,
+      "baseline": "9a9db4553443d8e3c7d049f5dd4b67e3b0d94794ca85c1ca12d73f72c3144c69",
+      "beforeRed": "ae417fc60631f96f471ee53354edf40b61f56bad57a1ff26653f5056017e52b3",
+      "revision": "445e82b1cc2953b311bc5491647ca2d46a5b1aad",
+      "checks": "2dd6c86849f11569b98551c9777cb99c2cbfc251a4531f291f677230e5f7ded9",
+      "lessons": [],
+      "reviews": {
+        "tess": {
+          "reviewer": "tess",
+          "session": "/root/tess17b",
+          "verdict": "PASS",
+          "fingerprint": "76a7d68e74e975c2cb15b1b63ec2572f69adcdd9ea2e40499c8b5a4ecaa4d3c6",
+          "observation": "Independently reran both disposable tests successfully. After successful switches, a Chapter 10 failure restored and reread the earlier edition for both the original and byte-identical copy. Real approvals and host verification remain outstanding.",
+          "evidence": {
+            "AC3": "Both tests are required in CI. The switch needs explicit matching approval and has no deployment adapter.",
+            "AC4": "Anonymous staging image leak blocked switching. Public HTTPS checks used no credentials. Recovery reread the prior edition.",
+            "AC5": "Changed cover bytes and switching editions with stale approval failed. All 21 section routes are required.",
+            "AC6": "Incorrect JPEG type and exposed WebP both prevented switching.",
+            "AC7": "Checked ordered contents, next links, eight legacy redirects and 404s. Wrong redirect and missing-page status failed.",
+            "AC8": "Receipt replay requires visual review and three browsers’ layout, accessibility and zoom results. Independently confirmed incomplete evidence fails.",
+            "AC9": "Independent receipt probes accepted both exact transfer limits and one byte below, rejected one byte above either.",
+            "AC10": "Private receipt succeeded independently. Missing, withheld and mismatched publication or rights decisions failed."
+          }
+        },
+        "iris": {
+          "reviewer": "iris",
+          "session": "/root/iris17b",
+          "verdict": "PASS",
+          "fingerprint": "76a7d68e74e975c2cb15b1b63ec2572f69adcdd9ea2e40499c8b5a4ecaa4d3c6",
+          "observation": "Four forced Chapter 10 failures after successful repeats on original and identical copied files restored the distinct predecessor and rechecked through Illustrations. Concurrent rehearsal was refused. This assumes the prior verified copy remains available. No live host or real approval was tested.",
+          "evidence": {
+            "AC3": "No deployment adapter or merge trigger. Missing owner approval prevented access.",
+            "AC4": "Disposable HTTPS served anonymous reads after switching. Prior edition recovered on each failure.",
+            "AC5": "Receipt replay binds all output bytes to reviewed revisions. Earlier edition refused with later approval.",
+            "AC6": "Missing picture review refused. Host inspection compares image bytes and media types.",
+            "AC7": "Anonymous recovery traversed Chapter 10 and Illustrations. Inspection requires ordered contents, next links, eight redirects and 404s.",
+            "AC8": "Receipt replay requires visual sign-off and all three browsers’ layout and zoom results.",
+            "AC9": "Chapter 12 phone without scripts accepted 1,000,000 bytes and refused 1,000,001.",
+            "AC10": "Private verification succeeded independently. Withheld third-party permission and missing owner approval both blocked switching."
+          }
+        }
+      },
+      "red": {
+        "id": "release-control",
+        "argv": [
+          "node",
+          "scripts/check.mjs",
+          "release-control"
+        ],
+        "exit": 1,
+        "match": "ASSERT release-control",
+        "outputDigest": "24666ee944b0c4d2674857bd6ac8cf4b67ba3e72c0e7ef0025727dd920b2e7d2",
+        "fingerprint": "b0e8ba7ac47b31038ff7e71152c146da276d324fae827c6eeb91a4b53a312e1c",
+        "expected": "After success, a failed repeat of the same edition or its duplicate leaves it active without an anonymous read of the old edition.",
+        "tests": "27988b075ae7a92bf848286078bf68b9a0a72c76fd4d4f3250d3cf12cece5513"
+      },
+      "green": {
+        "id": "release-control",
+        "argv": [
+          "node",
+          "scripts/check.mjs",
+          "release-control"
+        ],
+        "exit": 0,
+        "match": "PASS release-control",
+        "outputDigest": "d756c5663e5a600a442aa59214385b7c3eaa1cdd5d69d2af60a1427a78bbd2fd",
+        "fingerprint": "76a7d68e74e975c2cb15b1b63ec2572f69adcdd9ea2e40499c8b5a4ecaa4d3c6"
+      },
+      "verified": {
+        "fingerprint": "76a7d68e74e975c2cb15b1b63ec2572f69adcdd9ea2e40499c8b5a4ecaa4d3c6",
+        "results": [
+          {
+            "id": "private-sources",
+            "argv": [
+              "node",
+              "--input-type=module",
+              "-e",
+              "import { git } from './.lemmings/engine/files.mjs'; const paths = git('ls-files', '--cached', '--others', '--exclude-standard', '-z').split('\\0'); if (paths.some(p => /\\.(pdf|docx)$|^book-private\\//i.test(p))) { console.error('Private book source in Git'); process.exit(1) } console.log('Book source check passed')"
+            ],
+            "exit": 0,
+            "match": "Book source check passed",
+            "outputDigest": "421daef1160b0ddee94b47ef31a40a5131cf80477c2803afb021e0efebe3d994",
+            "fingerprint": "76a7d68e74e975c2cb15b1b63ec2572f69adcdd9ea2e40499c8b5a4ecaa4d3c6"
+          },
+          {
+            "id": "sample-verification",
+            "argv": [
+              "node",
+              "scripts/check.mjs",
+              "all"
+            ],
+            "exit": 0,
+            "match": "PASS sample-verification",
+            "outputDigest": "ef821e90e069b2f959864faafbf0798d67650e8fd30c142716628754b59fa83a",
+            "fingerprint": "76a7d68e74e975c2cb15b1b63ec2572f69adcdd9ea2e40499c8b5a4ecaa4d3c6"
           }
         ]
       }
@@ -3880,10 +3981,225 @@
       "at": "2026-12-20T01:59:36.981Z",
       "command": "note",
       "note": "T16 dry run against the actual T15 proof. All 42 browser cases passed including zoom, touch, contrast, JPEG fallback and 24 cold transfers. Both script modes covered 311 pictures at five viewport widths in each of three engines with no overflow. The independent comparator accepts the real edition and rejects hidden or added words and numbering errors. Rebuild and verify from a clean revision for integrated proof before convergence. Editorial, permission and remote checks remain open."
+    },
+    {
+      "at": "2026-12-20T01:59:46.362Z",
+      "command": "start",
+      "task": "T17",
+      "batch": true,
+      "lessons": []
+    },
+    {
+      "at": "2026-12-20T02:02:01.074Z",
+      "command": "red",
+      "task": "T17",
+      "red": {
+        "id": "release-control",
+        "argv": [
+          "node",
+          "scripts/check.mjs",
+          "release-control"
+        ],
+        "exit": 1,
+        "match": "ASSERT release-control",
+        "outputDigest": "356abc6afba531e4e9d73292978bc417705b0c380d123c5b1b02e68b746001aa",
+        "fingerprint": "601efa58581dd790a3d9142f88ee0fa7d9f16f35d25613b4d80178f6b87b016d",
+        "expected": "A private verification receipt still accepts missing personal reading rights or owner release decision as expected for verification. It cannot alone qualify a switch. Release use must be refused.",
+        "tests": "8b9634b5e503919e6bd2df3bd85893966d3b9b534801212a3ff0c6ef711f3eb3"
+      }
+    },
+    {
+      "at": "2026-12-20T02:04:46.474Z",
+      "command": "green",
+      "task": "T17",
+      "green": {
+        "id": "release-control",
+        "argv": [
+          "node",
+          "scripts/check.mjs",
+          "release-control"
+        ],
+        "exit": 0,
+        "match": "PASS release-control",
+        "outputDigest": "d756c5663e5a600a442aa59214385b7c3eaa1cdd5d69d2af60a1427a78bbd2fd",
+        "fingerprint": "9a9db4553443d8e3c7d049f5dd4b67e3b0d94794ca85c1ca12d73f72c3144c69"
+      }
+    },
+    {
+      "at": "2026-12-20T02:06:43.910Z",
+      "command": "review",
+      "task": "T17",
+      "report": {
+        "reviewer": "tess",
+        "session": "/root/tess17",
+        "verdict": "PASS",
+        "fingerprint": "9a9db4553443d8e3c7d049f5dd4b67e3b0d94794ca85c1ca12d73f72c3144c69",
+        "observation": "Independently ran both T17 tests with zero skips and probed checkRelease using disposable editions. The rehearsal assumes a verified prior edition and recorded human decisions. It does not authenticate people, model an offline first launch or contact a real host. Live release remains unverified.",
+        "evidence": {
+          "AC3": "Private proof refused even with matching synthetic decisions. Missing approval caused no host requests. No merge or publication adapter was added.",
+          "AC4": "Loopback HTTPS denied anonymous staging access, rejected a leaked picture and restored and rechecked the earlier edition after a Chapter 10 failure.",
+          "AC5": "A changed cover and a different verified edition with the earlier decision were refused. Publication relies on prior source reconciliation.",
+          "AC6": "The rehearsal rejected a wrong JPEG response type. My independent probe rejected a missing WebKit photos result.",
+          "AC7": "Both legacy route variants, section links and unknown pages were checked. The rehearsal rejected a wrong redirect and a false 200, then successfully repeated the same switch.",
+          "AC8": "Independently removed WebKit layout, accessibility and zoom results one at a time. Each incomplete receipt failed.",
+          "AC9": "Chapter 12 at 390px with scripts off accepted 999999 and 1000000 total bytes and 49999 and 50000 script bytes. One byte above either limit failed.",
+          "AC10": "Private receipt creation preceded both decisions. Missing rights or owner approval failed. Independent probes also refused numeric thirdParty and string publish values."
+        }
+      }
+    },
+    {
+      "at": "2026-12-20T02:06:54.058Z",
+      "command": "review",
+      "task": "T17",
+      "report": {
+        "reviewer": "iris",
+        "session": "/root/iris17",
+        "verdict": "FAIL",
+        "fingerprint": "9a9db4553443d8e3c7d049f5dd4b67e3b0d94794ca85c1ca12d73f72c3144c69",
+        "observation": "The first failed switch restored and rechecked all 41 prior routes. A failed repeat after a successful switch left the broken candidate active. Only disposable loopback fixtures were used.",
+        "evidence": {
+          "AC3": "PASS. A private receipt alone cannot switch the host. Missing permissions caused zero requests. No merge or deployment adapter was introduced.",
+          "AC4": "FAIL. In tests/release-control.test.ts run await run(), clear events, set breakAt('switch'), then await run() again. scripts/release-control.mjs lines 126 and 139–141 use the active candidate as its own fallback. Two anonymous requests to /chapter/10/ returned 503, zero requests reached the earlier edition and host.current remained later. Retain the distinct verified predecessor across retries per design step 7.",
+          "AC5": "PASS. Skipped reading evidence and changed chapter bytes both stopped the rehearsal before switching.",
+          "AC6": "PASS. Skipped photo evidence, an anonymously accessible staged WebP and a JPEG with the wrong content type each stopped the switch.",
+          "AC7": "FAIL. A wrong staged redirect was rejected, but the failed repeat left Chapter 10 returning 503 as described under AC4.",
+          "AC8": "PASS. Setting visual.chapters to false stopped the rehearsal before a host request.",
+          "AC9": "PASS. A cold transfer of 1,000,001 bytes stopped the rehearsal before a host request.",
+          "AC10": "PASS. Missing rights decisions and false disclosure evidence stopped the rehearsal. Private verification remains independent of publication decisions."
+        }
+      }
+    },
+    {
+      "at": "2026-12-20T02:06:54.820Z",
+      "command": "retry",
+      "previous": {
+        "task": "T17",
+        "baseline": "f0e1fb115a933e807c25873a854698c1bef8396a7ea73d4b9b7b58c58240d033",
+        "beforeRed": "f0e1fb115a933e807c25873a854698c1bef8396a7ea73d4b9b7b58c58240d033",
+        "checks": "2dd6c86849f11569b98551c9777cb99c2cbfc251a4531f291f677230e5f7ded9",
+        "revision": "445e82b1cc2953b311bc5491647ca2d46a5b1aad",
+        "batch": true,
+        "preflight": "T17. A book receipt alone cannot prove release permission. Require exact revision and file identity, rights and owner decision. Rehearse access, switching and recovery against a disposable local host with invented files only. No lessons. No publish or external changes.",
+        "lessons": [],
+        "reviews": {},
+        "red": {
+          "id": "release-control",
+          "argv": [
+            "node",
+            "scripts/check.mjs",
+            "release-control"
+          ],
+          "exit": 1,
+          "match": "ASSERT release-control",
+          "outputDigest": "356abc6afba531e4e9d73292978bc417705b0c380d123c5b1b02e68b746001aa",
+          "fingerprint": "601efa58581dd790a3d9142f88ee0fa7d9f16f35d25613b4d80178f6b87b016d",
+          "expected": "A private verification receipt still accepts missing personal reading rights or owner release decision as expected for verification. It cannot alone qualify a switch. Release use must be refused.",
+          "tests": "8b9634b5e503919e6bd2df3bd85893966d3b9b534801212a3ff0c6ef711f3eb3"
+        },
+        "green": {
+          "id": "release-control",
+          "argv": [
+            "node",
+            "scripts/check.mjs",
+            "release-control"
+          ],
+          "exit": 0,
+          "match": "PASS release-control",
+          "outputDigest": "d756c5663e5a600a442aa59214385b7c3eaa1cdd5d69d2af60a1427a78bbd2fd",
+          "fingerprint": "9a9db4553443d8e3c7d049f5dd4b67e3b0d94794ca85c1ca12d73f72c3144c69"
+        }
+      },
+      "reason": "The successful repeat replaces its distinct fallback with itself. Prove recovery after a failed repeat and retain the verified predecessor until a different candidate succeeds."
+    },
+    {
+      "at": "2026-12-20T02:07:50.671Z",
+      "command": "red",
+      "task": "T17",
+      "red": {
+        "id": "release-control",
+        "argv": [
+          "node",
+          "scripts/check.mjs",
+          "release-control"
+        ],
+        "exit": 1,
+        "match": "ASSERT release-control",
+        "outputDigest": "24666ee944b0c4d2674857bd6ac8cf4b67ba3e72c0e7ef0025727dd920b2e7d2",
+        "fingerprint": "b0e8ba7ac47b31038ff7e71152c146da276d324fae827c6eeb91a4b53a312e1c",
+        "expected": "After success, a failed repeat of the same edition or its duplicate leaves it active without an anonymous read of the old edition.",
+        "tests": "27988b075ae7a92bf848286078bf68b9a0a72c76fd4d4f3250d3cf12cece5513"
+      }
+    },
+    {
+      "at": "2026-12-20T02:08:57.552Z",
+      "command": "green",
+      "task": "T17",
+      "green": {
+        "id": "release-control",
+        "argv": [
+          "node",
+          "scripts/check.mjs",
+          "release-control"
+        ],
+        "exit": 0,
+        "match": "PASS release-control",
+        "outputDigest": "d756c5663e5a600a442aa59214385b7c3eaa1cdd5d69d2af60a1427a78bbd2fd",
+        "fingerprint": "76a7d68e74e975c2cb15b1b63ec2572f69adcdd9ea2e40499c8b5a4ecaa4d3c6"
+      }
+    },
+    {
+      "at": "2026-12-20T02:10:44.032Z",
+      "command": "review",
+      "task": "T17",
+      "report": {
+        "reviewer": "tess",
+        "session": "/root/tess17b",
+        "verdict": "PASS",
+        "fingerprint": "76a7d68e74e975c2cb15b1b63ec2572f69adcdd9ea2e40499c8b5a4ecaa4d3c6",
+        "observation": "Independently reran both disposable tests successfully. After successful switches, a Chapter 10 failure restored and reread the earlier edition for both the original and byte-identical copy. Real approvals and host verification remain outstanding.",
+        "evidence": {
+          "AC3": "Both tests are required in CI. The switch needs explicit matching approval and has no deployment adapter.",
+          "AC4": "Anonymous staging image leak blocked switching. Public HTTPS checks used no credentials. Recovery reread the prior edition.",
+          "AC5": "Changed cover bytes and switching editions with stale approval failed. All 21 section routes are required.",
+          "AC6": "Incorrect JPEG type and exposed WebP both prevented switching.",
+          "AC7": "Checked ordered contents, next links, eight legacy redirects and 404s. Wrong redirect and missing-page status failed.",
+          "AC8": "Receipt replay requires visual review and three browsers’ layout, accessibility and zoom results. Independently confirmed incomplete evidence fails.",
+          "AC9": "Independent receipt probes accepted both exact transfer limits and one byte below, rejected one byte above either.",
+          "AC10": "Private receipt succeeded independently. Missing, withheld and mismatched publication or rights decisions failed."
+        }
+      }
+    },
+    {
+      "at": "2026-12-20T02:10:52.372Z",
+      "command": "review",
+      "task": "T17",
+      "report": {
+        "reviewer": "iris",
+        "session": "/root/iris17b",
+        "verdict": "PASS",
+        "fingerprint": "76a7d68e74e975c2cb15b1b63ec2572f69adcdd9ea2e40499c8b5a4ecaa4d3c6",
+        "observation": "Four forced Chapter 10 failures after successful repeats on original and identical copied files restored the distinct predecessor and rechecked through Illustrations. Concurrent rehearsal was refused. This assumes the prior verified copy remains available. No live host or real approval was tested.",
+        "evidence": {
+          "AC3": "No deployment adapter or merge trigger. Missing owner approval prevented access.",
+          "AC4": "Disposable HTTPS served anonymous reads after switching. Prior edition recovered on each failure.",
+          "AC5": "Receipt replay binds all output bytes to reviewed revisions. Earlier edition refused with later approval.",
+          "AC6": "Missing picture review refused. Host inspection compares image bytes and media types.",
+          "AC7": "Anonymous recovery traversed Chapter 10 and Illustrations. Inspection requires ordered contents, next links, eight redirects and 404s.",
+          "AC8": "Receipt replay requires visual sign-off and all three browsers’ layout and zoom results.",
+          "AC9": "Chapter 12 phone without scripts accepted 1,000,000 bytes and refused 1,000,001.",
+          "AC10": "Private verification succeeded independently. Withheld third-party permission and missing owner approval both blocked switching."
+        }
+      }
+    },
+    {
+      "at": "2026-12-20T02:10:54.970Z",
+      "command": "finish",
+      "task": "T17",
+      "fingerprint": "76a7d68e74e975c2cb15b1b63ec2572f69adcdd9ea2e40499c8b5a4ecaa4d3c6"
     }
   ],
   "lessons": [],
-  "budget": 1,
+  "budget": 0,
   "rounds": {
     "T4": 1,
     "T8": 1,
@@ -3891,7 +4207,8 @@
     "T10": 1,
     "T12": 1,
     "T14": 1,
-    "T16": 2
+    "T16": 2,
+    "T17": 1
   },
   "contract": "1f9b30af058be02606cf846a80c6f6730743ef467dfb4be645db018a5930ee0e",
   "active": null

@@ -392,3 +392,37 @@ Run verification again. It performs new checks on the same bytes. For a
 successful release request, the new directory contains a static `site/`
 and a private `receipt.json`. Keep the receipt separate from host files.
 These commands never publish. Rights and owner approval remain separate.
+
+## Rehearse a release and recovery
+
+Run `node scripts/check.mjs release-control` for a local rehearsal.
+This uses OpenSSL on PATH on Linux, or Git for Windows at
+`C:/Program Files/Git/usr/bin/openssl.exe`. A short-lived test certificate,
+two loopback HTTPS servers and two invented editions live only for the test.
+The rehearsal changes an in-memory pointer. It has no remote host adapter.
+
+Private verification can continue while publication is on hold. A switch
+requires two separate decisions for the exact `code`, `content` and `digest`
+in the private receipt.
+
+* A named rights reviewer confirms permission for the text, photographs
+  and third-party material. Record `reviewer`, `text`, `pictures` and
+  `thirdParty` with those three identifiers.
+* The owner explicitly authorises publication of those same files.
+  Record the owner's account as `owner` and the decision as `publish`
+  against all three identifiers.
+
+Keep the original decisions privately. The rehearsal checks the recorded
+values and cannot authenticate the people who made them. A missing or
+withheld decision, changed file or different revision stops the switch.
+Neither a merge nor a receipt authorises publication.
+
+The real host remains on hold. After separate permission to test a host,
+check restricted HTTPS staging with and without access, including the
+photographs and both forms of every legacy link. Compare response bytes,
+content types, redirect destinations and 404s with the verified site.
+Keep the previous edition available. Only after owner approval, recheck
+the switched site without credentials from the cover to the last page.
+If a check fails, restore the previous edition and verify it again. Keep
+private records off the host. The rehearsal makes no changes to AWS,
+DNS, the domain or existing links.
