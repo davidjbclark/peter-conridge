@@ -11,7 +11,7 @@ const run = {
   GH_TOKEN: 'example-github', CLOUDFLARE_ACCOUNT_ID: 'b'.repeat(32), CLOUDFLARE_API_TOKEN: 'example-worker',
 }
 const chapter = '/chapter/12/'
-const photo = '/plates/home-upstream-large.jpg'
+const photos = ['/plates/home-cover-626.webp', '/plates/home-avatar-690.webp']
 const missing = '/chapter/19/'
 const { files, redirects } = readRoutes('site')
 const json = (path: string) => JSON.parse(readFileSync(path, 'utf8'))
@@ -111,11 +111,11 @@ test('verifies both live names, web bytes, redirects and real missing pages afte
   await publish(run, services)
   expect(state.log.slice(0, 3)).toEqual(['checkout', 'main', 'upload'])
   for (const host of hosts) {
-    for (const path of ['/', chapter, photo, ...redirects.keys(), missing]) {
+    for (const path of ['/', '/introduction/', chapter, '/reader.js', ...photos, ...redirects.keys(), missing]) {
       expect(state.log).toContain('https://' + host + path)
     }
   }
-  for (const path of [chapter, photo, '/books', missing]) {
+  for (const path of [chapter, ...photos, '/reader.js', '/books', missing]) {
     state.log = []
     state.broken = 'https://www.peterconridge.co.uk' + path
     await expect(publish(run, services)).rejects.toThrow()
