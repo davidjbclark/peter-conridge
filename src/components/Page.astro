@@ -47,10 +47,12 @@ const book = 'The Meeting of the Waters'
           <button type="button" aria-label="Next page"><span>Next</span> ›</button>
         </nav>
       )}
-      <footer>
-        Free to read here for personal use. The respective rights holders reserve all other rights,
-        including commercial use and redistribution, except where permitted by law.
-      </footer>
+      {!title && (
+        <footer>
+          Free to read here for personal use. The respective rights holders reserve all other rights,
+          including commercial use and redistribution, except where permitted by law.
+        </footer>
+      )}
     </div>
   </body>
 </html>

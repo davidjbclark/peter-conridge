@@ -95,7 +95,7 @@ export function checkReadingRights(root, privateDetails) {
       inspect($.root().text())
       $('[aria-hidden="true"]').remove()
       inspect($.root().text())
-      if (pending.delete(path)) {
+      if (pending.delete(path) && path === 'index.html') {
         try { checkFooter($) } catch { throw incomplete }
       }
     }

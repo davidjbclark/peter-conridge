@@ -12,7 +12,7 @@ import { inspectOutgoing } from '../scripts/outgoing-history.mjs'
 import { siteDigest } from '../scripts/rendered-edition.mjs'
 import { readRoutes } from '../scripts/routes.mjs'
 
-const approved = '9cdf7b4d934379ed5fc7d38a7452ccf2f9ef0a1af58ebf4ecb826ee5a9808f90'
+const approved = 'bc55f7a0dd8a45a9d38a32244221f5efce07c5d64bd7ffc6e405f9972d2c0bf4'
 
 test('previews the paginated edition and eight legacy redirects by default', async () => {
   const socket = createServer().listen(0, '127.0.0.1')
@@ -57,6 +57,10 @@ test('previews the paginated edition and eight legacy redirects by default', asy
       if (!file.endsWith('.html') && path !== photo) continue
       const response = await get(path)
       expect(response.status).toBe(path === '/404.html' ? 404 : 200)
+      if (file.endsWith('.html')) {
+        const document = readFileSync(file, 'utf8')
+        expect(document.includes('Free to read here for personal use.'), path).toBe(path === '/')
+      }
       expect(readFileSync(file).equals(Buffer.from(await response.arrayBuffer())), path).toBe(true)
     }
     expect((await get('/_redirects')).status).toBe(404)
