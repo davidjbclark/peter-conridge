@@ -4403,6 +4403,16 @@
       "command": "finish",
       "task": "T4",
       "fingerprint": "0d0bb6e660c3841532369843851d7522e371d65c00348aa0efaea965582bd875"
+    },
+    {
+      "at": "2026-12-20T02:33:28.009Z",
+      "command": "note",
+      "note": "Whole feature review at 8dee3a0. All 17 local tasks passed with independent reviews and 131 cases without skips. The private proof matched the independent reconstruction of 2205 files. All 42 browser cases passed. Tess /root/tess_closure rechecked navigation, marker pixels and 24 cold transfers, peak 749252 bytes and zero script bytes. Maya /root/maya_final traced all ten criteria. The second review confirmed the T4 defect fixed. No physical device claim. BLOCKED for full convergence. T7 and T8 still need verified deployment safety before any public push, protected main and actual Actions and merge evidence. T9 private upload awaits integration checks. Recovery copies are on one computer. T10 and T11 still require 12609 text and 316 picture decisions. T14 and T17 await the private disclosure list, editorial and visual review, rights, owner approval and real restricted staging. Keep the local reader only. No release. Next distinguish which external integrations can publish and recheck both repositories before any push. Re-run convergence when outstanding evidence exists."
+    },
+    {
+      "at": "2026-12-20T02:33:28.062Z",
+      "command": "note",
+      "note": "Team retrospective conducted while convergence remains blocked. Maya found native lazy loading fetched all 41 photos with scripts off. Keep both cold modes. Iris and Ben verified recovery after identical repeated switches by reading the failed route from a distinct prior edition. Do not roll back a refused attempt before switching. Tess and Ben found that outside list markers can clip while page and item widths pass. At 320px with doubled type, three digits began 19px outside. They now start 20.8px inside on both end pages across all three engines. Guard tests/accessible-reading.spec.ts and scripts/edition-browser.mjs now measure marker space. Apply to numbered lists at the largest expected digit count, excluding the unnumbered Contents. Formal lesson registration awaits a passing full convergence review."
     }
   ],
   "lessons": [],
