@@ -1,18 +1,28 @@
 ---
 import Page from '../components/Page.astro'
-import { sections } from '../book'
+import Engraving from '../components/Engraving.astro'
+import { frontispiece, sections } from '../book'
+import '../styles/cover.css'
 ---
 <Page>
   <header class="cover">
-    <svg aria-hidden="true" viewBox="0 0 120 50" fill="none" stroke="currentColor" stroke-width="1.4">
-      <path d="M27 20 52 26 66 5 73 24 94 17 80 35H42Z M52 26 73 24 M66 5 63 25" />
-      <path d="M10 35h25m50 0h24M26 40h37m6 0h25M48 45h27" />
-    </svg>
+    <Engraving />
     <h1>The Meeting <span><em>of the</em> Waters</span></h1>
     <p>Peter Conridge</p>
   </header>
+  <figure class="frontispiece">
+    <img src={frontispiece.src} alt={frontispiece.alt} width="960" height="720" />
+    <figcaption>Frontispiece</figcaption>
+  </figure>
   <nav class="opening" aria-label="Open the book">
-    <a href={sections[0].href} tabindex="0">Begin reading <span aria-hidden="true">›</span></a>
+    <a href={sections[0].href} tabindex="0">
+      Begin reading
+      <svg aria-hidden="true" viewBox="0 0 10 16" fill="none" stroke="currentColor" stroke-width="1.6"
+        stroke-linecap="round" stroke-linejoin="round">
+        <path d="m2 2 6 6-6 6" />
+      </svg>
+    </a>
     <a href="/contents/" tabindex="0">Contents</a>
   </nav>
+  <div class="ribbon" aria-hidden="true"></div>
 </Page>

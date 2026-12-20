@@ -57,6 +57,15 @@ of the ordered contents, rendered sections and validation failures.
 Astro creates any pages. Keep illustration files in `public/sample/` and use
 distinct block IDs for each placement, including repeated pictures.
 
+Run `node scripts/check.mjs book-layout` to check the facing pages, phone
+cover, first chapter and typesetting. The sample uses its own river illustration.
+The Latin WOFF2 subsets in [public/fonts](public/fonts) come from Fontsource
+5.3.1 and ship with their SIL Open Font License notices for
+[Cormorant Garamond](public/fonts/cormorant-garamond-OFL.txt),
+[EB Garamond](public/fonts/eb-garamond-OFL.txt) and
+[Literata](public/fonts/literata-OFL.txt). The reader loads them locally and
+uses a serif fallback while they load or if a request fails.
+
 For a new [planned check](specs/river-exe/tasks.md), run
 `node scripts/check.mjs <check-name>` after adding its declared tests.
 Add the expected cases to cumulative verification when the check passes.

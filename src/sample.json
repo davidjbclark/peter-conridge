@@ -1,11 +1,13 @@
 {
+  "frontispiece": "river",
   "images": [
     { "id": "landing", "src": "/sample/landing.svg", "alt": "An empty timber landing runs out into a green bend of the river." },
     { "id": "willow", "src": "/sample/willow.svg", "alt": "Long willow branches trail in the shallows beside a small white paper boat." },
     { "id": "bridge", "src": "/sample/bridge.svg", "alt": "Two stone arches and their reflections make circles on the still water." },
     { "id": "reeds", "src": "/sample/reeds.svg", "alt": "Dark reed heads lean across a pale channel between two banks." },
     { "id": "cottage", "src": "/sample/cottage.svg", "alt": "A white cottage with a red roof stands above a flight of steps to the water." },
-    { "id": "ferry", "src": "/sample/ferry.svg", "alt": "A dark rowing boat crosses a copper path of sunlight on the river." }
+    { "id": "ferry", "src": "/sample/ferry.svg", "alt": "A dark rowing boat crosses a copper path of sunlight on the river." },
+    { "id": "river", "src": "/sample/river.svg", "alt": "A winding river reflects the evening sun between wooded banks and distant hills." }
   ],
   "sections": [
     {

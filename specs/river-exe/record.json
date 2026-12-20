@@ -1049,6 +1049,97 @@
           }
         ]
       }
+    },
+    {
+      "task": "T12",
+      "batch": true,
+      "baseline": "9947e381c4fddb4c74c7ee7c2d449004be2ed50235e2cea775064fce7a723370",
+      "beforeRed": "fe1be821cbdf6f0c44838c4eeca8ebb6a6720f59185eb949612239910bc90d78",
+      "revision": "24a32981852172711611e3d946bd7d4b8aa37deb",
+      "checks": "2dd6c86849f11569b98551c9777cb99c2cbfc251a4531f291f677230e5f7ded9",
+      "lessons": [],
+      "reviews": {
+        "iris": {
+          "fingerprint": "d01a0cd14b4bc8f96e7664064085cdba0b897b509152ef595803a07249bb57bc",
+          "reviewer": "iris",
+          "session": "/root/iris12b",
+          "verdict": "PASS",
+          "observation": "T12 sample only. Every section includes text. Private visual proof remains separate.",
+          "evidence": {
+            "AC6": "PASS. Restored landing then willow validated. Swapping them or selecting willow as frontispiece failed. River retained 4:3 on phone and desktop.",
+            "AC7": "PASS. Without scripts, Contents led to Chapter 1 with panorama above title after reload. Begin reading worked despite blocked artwork and fonts.",
+            "AC8": "PASS. Chromium, Firefox and WebKit reflowed without horizontal overflow through rotation and 320px with doubled text. Inspected spread, phone, drop capital and long caption. Six fonts and three notices matched Fontsource."
+          }
+        },
+        "tess": {
+          "fingerprint": "d01a0cd14b4bc8f96e7664064085cdba0b897b509152ef595803a07249bb57bc",
+          "reviewer": "tess",
+          "session": "/root/tess12b",
+          "verdict": "PASS",
+          "observation": "Independently inspected frozen sample, study CSS, font notices and Chromium screenshots. Runner recorded green. Private edition proof remains separate.",
+          "evidence": {
+            "AC6": "River image retained 4:3 proportions. Validator refused willow, swapped Chapter 12 pictures and changed caption. Restoring landing then willow passed.",
+            "AC7": "With scripts disabled, touch navigation reached Introduction, Contents and Chapter 1 in Chromium, Firefox and WebKit. Panorama preceded heading.",
+            "AC8": "Desktop spread and phone cover showed engraving, ribbon, chevron and warm pages. Drop cap and long caption remained readable. All three engines retained Chapter 12 on rotation and reached Contents without sideways overflow at 320px with blocked fonts and 200% cover type."
+          }
+        }
+      },
+      "red": {
+        "id": "book-layout",
+        "argv": [
+          "node",
+          "scripts/check.mjs",
+          "book-layout"
+        ],
+        "exit": 1,
+        "match": "ASSERT book-layout",
+        "outputDigest": "7e23ca48277b9663eadeaa274042def45b6d88083e0aaeb3403e5fe89aa3e14a",
+        "fingerprint": "446c2da76ccd1dead89fe8df080b427d7a05e0faa4e8f798e51b2d5c561c7755",
+        "expected": "With matching image and section lists the sample accepts a different known picture as the frontispiece. Its identity must be preserved.",
+        "tests": "0ae658307363ebfeb3d583fbfeead1468dac5c3a3ac8233d0a62dd4b091337bd"
+      },
+      "green": {
+        "id": "book-layout",
+        "argv": [
+          "node",
+          "scripts/check.mjs",
+          "book-layout"
+        ],
+        "exit": 0,
+        "match": "PASS book-layout",
+        "outputDigest": "97849c5d73eb1763b8003e8e9bb25d05629af81f2f875ba22e376f88e7c8d866",
+        "fingerprint": "d01a0cd14b4bc8f96e7664064085cdba0b897b509152ef595803a07249bb57bc"
+      },
+      "verified": {
+        "fingerprint": "d01a0cd14b4bc8f96e7664064085cdba0b897b509152ef595803a07249bb57bc",
+        "results": [
+          {
+            "id": "private-sources",
+            "argv": [
+              "node",
+              "--input-type=module",
+              "-e",
+              "import { git } from './.lemmings/engine/files.mjs'; const paths = git('ls-files', '--cached', '--others', '--exclude-standard', '-z').split('\\0'); if (paths.some(p => /\\.(pdf|docx)$|^book-private\\//i.test(p))) { console.error('Private book source in Git'); process.exit(1) } console.log('Book source check passed')"
+            ],
+            "exit": 0,
+            "match": "Book source check passed",
+            "outputDigest": "421daef1160b0ddee94b47ef31a40a5131cf80477c2803afb021e0efebe3d994",
+            "fingerprint": "d01a0cd14b4bc8f96e7664064085cdba0b897b509152ef595803a07249bb57bc"
+          },
+          {
+            "id": "sample-verification",
+            "argv": [
+              "node",
+              "scripts/check.mjs",
+              "all"
+            ],
+            "exit": 0,
+            "match": "PASS sample-verification",
+            "outputDigest": "7b40f519eace0777497bd8acb831af363923e4ae393066a12137f2daec0788d8",
+            "fingerprint": "d01a0cd14b4bc8f96e7664064085cdba0b897b509152ef595803a07249bb57bc"
+          }
+        ]
+      }
     }
   ],
   "history": [
@@ -2524,15 +2615,204 @@
       "at": "2026-12-20T00:40:14.249Z",
       "command": "note",
       "note": "Local text and pictures committed in separate private history. Two private commits, 316 paths including 312 PNGs. Full local bundle restored into clean directory and verified separately with all digests and history. Illustrated draft checks passed against restored data. No off-device copy. Pending 12609 text and 316 picture decisions. No private push and no release. T11 cumulative 90 checks passed, no skips."
+    },
+    {
+      "at": "2026-12-20T00:40:25.226Z",
+      "command": "start",
+      "task": "T12",
+      "batch": true,
+      "lessons": []
+    },
+    {
+      "at": "2026-12-20T00:42:03.221Z",
+      "command": "red",
+      "task": "T12",
+      "red": {
+        "id": "book-layout",
+        "argv": [
+          "node",
+          "scripts/check.mjs",
+          "book-layout"
+        ],
+        "exit": 1,
+        "match": "ASSERT book-layout",
+        "outputDigest": "034a7e73a5d882c2dcca31749099a9efd7b01c132d0f484e55e9e08825c50b01",
+        "fingerprint": "a5ab626b31d56162c75a82385175d93b38e4e9bd1a562abff7943f11cbf3050f",
+        "expected": "The sample lacks a facing frontispiece at 1440px and an inline one at 390px. Its first chapter picture appears below the heading, contrary to the approved design.",
+        "tests": "793d06794f7532bea574916e5314b4585355e25cf32c971c80b4efc9c69b9bc8"
+      }
+    },
+    {
+      "at": "2026-12-20T00:49:57.538Z",
+      "command": "green",
+      "task": "T12",
+      "green": {
+        "id": "book-layout",
+        "argv": [
+          "node",
+          "scripts/check.mjs",
+          "book-layout"
+        ],
+        "exit": 0,
+        "match": "PASS book-layout",
+        "outputDigest": "975501ef19fddadf6dcca9008e428c2583d7eb1cee4e406dd951db3990682ab2",
+        "fingerprint": "9947e381c4fddb4c74c7ee7c2d449004be2ed50235e2cea775064fce7a723370"
+      }
+    },
+    {
+      "at": "2026-12-20T00:52:43.628Z",
+      "command": "review",
+      "task": "T12",
+      "report": {
+        "fingerprint": "9947e381c4fddb4c74c7ee7c2d449004be2ed50235e2cea775064fce7a723370",
+        "reviewer": "iris",
+        "session": "/root/iris12",
+        "verdict": "FAIL",
+        "observation": "The sample matches the approved composition. Two image identity checks need repair. Private edition review remains separate.",
+        "evidence": {
+          "AC6": "FAIL. Prepending river in src/sample.json makes tests/image-placements.test.ts restore landing twice, failing Chapter 12 comparison. Also src/book.ts accepts validateBook({...sample,frontispiece:'willow'},sample.sections,sample.images) despite the required river.",
+          "AC7": "PASS. With scripting disabled, all three engines reached Introduction then Chapter 1 and retained the correct heading after reload, even with fonts and images blocked.",
+          "AC8": "PASS. No sideways overflow at six widths from 320 to 1440, including 800/801. Visual checks confirmed the spread, phone cover, panorama, drop cap and long caption. All six fonts and three notices match Fontsource 5.3.1."
+        }
+      }
+    },
+    {
+      "at": "2026-12-20T00:52:44.229Z",
+      "command": "note",
+      "note": "Tess independently also reported FAIL in T12-tess.json on same sample ordering issue as Iris. Reproduced T11 assertion at line 30 in the earlier suite, preserving its inputs."
+    },
+    {
+      "at": "2026-12-20T00:52:44.283Z",
+      "command": "retry",
+      "previous": {
+        "task": "T12",
+        "baseline": "2bf63a3c68ceb1a0d4bf6e38751893a6febcdbb2d3c988788b3070c7624bdc24",
+        "beforeRed": "2bf63a3c68ceb1a0d4bf6e38751893a6febcdbb2d3c988788b3070c7624bdc24",
+        "checks": "2dd6c86849f11569b98551c9777cb99c2cbfc251a4531f291f677230e5f7ded9",
+        "revision": "24a32981852172711611e3d946bd7d4b8aa37deb",
+        "batch": true,
+        "preflight": "T12. Approved studies and local typefaces available. Existing sample can pass link checks with no framed river scene or panorama before the chapter heading. Assert rendered position, loaded type and usable spread and phone controls.",
+        "lessons": [],
+        "reviews": {},
+        "red": {
+          "id": "book-layout",
+          "argv": [
+            "node",
+            "scripts/check.mjs",
+            "book-layout"
+          ],
+          "exit": 1,
+          "match": "ASSERT book-layout",
+          "outputDigest": "034a7e73a5d882c2dcca31749099a9efd7b01c132d0f484e55e9e08825c50b01",
+          "fingerprint": "a5ab626b31d56162c75a82385175d93b38e4e9bd1a562abff7943f11cbf3050f",
+          "expected": "The sample lacks a facing frontispiece at 1440px and an inline one at 390px. Its first chapter picture appears below the heading, contrary to the approved design.",
+          "tests": "793d06794f7532bea574916e5314b4585355e25cf32c971c80b4efc9c69b9bc8"
+        },
+        "green": {
+          "id": "book-layout",
+          "argv": [
+            "node",
+            "scripts/check.mjs",
+            "book-layout"
+          ],
+          "exit": 0,
+          "match": "PASS book-layout",
+          "outputDigest": "975501ef19fddadf6dcca9008e428c2583d7eb1cee4e406dd951db3990682ab2",
+          "fingerprint": "9947e381c4fddb4c74c7ee7c2d449004be2ed50235e2cea775064fce7a723370"
+        }
+      },
+      "reason": "Restore sample image order and refuse rebinding the frontispiece to the wrong valid photo."
+    },
+    {
+      "at": "2026-12-20T00:53:38.690Z",
+      "command": "red",
+      "task": "T12",
+      "red": {
+        "id": "book-layout",
+        "argv": [
+          "node",
+          "scripts/check.mjs",
+          "book-layout"
+        ],
+        "exit": 1,
+        "match": "ASSERT book-layout",
+        "outputDigest": "7e23ca48277b9663eadeaa274042def45b6d88083e0aaeb3403e5fe89aa3e14a",
+        "fingerprint": "446c2da76ccd1dead89fe8df080b427d7a05e0faa4e8f798e51b2d5c561c7755",
+        "expected": "With matching image and section lists the sample accepts a different known picture as the frontispiece. Its identity must be preserved.",
+        "tests": "0ae658307363ebfeb3d583fbfeead1468dac5c3a3ac8233d0a62dd4b091337bd"
+      }
+    },
+    {
+      "at": "2026-12-20T00:54:26.604Z",
+      "command": "green",
+      "task": "T12",
+      "green": {
+        "id": "book-layout",
+        "argv": [
+          "node",
+          "scripts/check.mjs",
+          "book-layout"
+        ],
+        "exit": 0,
+        "match": "PASS book-layout",
+        "outputDigest": "97849c5d73eb1763b8003e8e9bb25d05629af81f2f875ba22e376f88e7c8d866",
+        "fingerprint": "d01a0cd14b4bc8f96e7664064085cdba0b897b509152ef595803a07249bb57bc"
+      }
+    },
+    {
+      "at": "2026-12-20T00:56:30.346Z",
+      "command": "review",
+      "task": "T12",
+      "report": {
+        "fingerprint": "d01a0cd14b4bc8f96e7664064085cdba0b897b509152ef595803a07249bb57bc",
+        "reviewer": "iris",
+        "session": "/root/iris12b",
+        "verdict": "PASS",
+        "observation": "T12 sample only. Every section includes text. Private visual proof remains separate.",
+        "evidence": {
+          "AC6": "PASS. Restored landing then willow validated. Swapping them or selecting willow as frontispiece failed. River retained 4:3 on phone and desktop.",
+          "AC7": "PASS. Without scripts, Contents led to Chapter 1 with panorama above title after reload. Begin reading worked despite blocked artwork and fonts.",
+          "AC8": "PASS. Chromium, Firefox and WebKit reflowed without horizontal overflow through rotation and 320px with doubled text. Inspected spread, phone, drop capital and long caption. Six fonts and three notices matched Fontsource."
+        }
+      }
+    },
+    {
+      "at": "2026-12-20T00:56:39.760Z",
+      "command": "review",
+      "task": "T12",
+      "report": {
+        "fingerprint": "d01a0cd14b4bc8f96e7664064085cdba0b897b509152ef595803a07249bb57bc",
+        "reviewer": "tess",
+        "session": "/root/tess12b",
+        "verdict": "PASS",
+        "observation": "Independently inspected frozen sample, study CSS, font notices and Chromium screenshots. Runner recorded green. Private edition proof remains separate.",
+        "evidence": {
+          "AC6": "River image retained 4:3 proportions. Validator refused willow, swapped Chapter 12 pictures and changed caption. Restoring landing then willow passed.",
+          "AC7": "With scripts disabled, touch navigation reached Introduction, Contents and Chapter 1 in Chromium, Firefox and WebKit. Panorama preceded heading.",
+          "AC8": "Desktop spread and phone cover showed engraving, ribbon, chevron and warm pages. Drop cap and long caption remained readable. All three engines retained Chapter 12 on rotation and reached Contents without sideways overflow at 320px with blocked fonts and 200% cover type."
+        }
+      }
+    },
+    {
+      "at": "2026-12-20T00:56:42.762Z",
+      "command": "finish",
+      "task": "T12",
+      "fingerprint": "d01a0cd14b4bc8f96e7664064085cdba0b897b509152ef595803a07249bb57bc"
+    },
+    {
+      "at": "2026-12-20T00:57:51.181Z",
+      "command": "note",
+      "note": "T12 local full illustrated proof served on loopback port 4323. Confirmed 1113 rendered blocks in order, 437 list entries, 311 displayed pictures, 138 browser page probes across three engines at 320, 390 and 1440px with no overflow or external requests. Private visual snapshots inspected. Cover 321417 bytes. T13 needs script-free image budget correction. Chapter 12 with scripting disabled fetched all 41 images, 5824911 bytes in all engines, despite native lazy loading. Scripting media query distinguished on and off in all three. Keep this draft private and distinguish from trusted build. No approval or remote changes. Next task T13."
     }
   ],
   "lessons": [],
-  "budget": 6,
+  "budget": 5,
   "rounds": {
     "T4": 1,
     "T8": 1,
     "T9": 1,
-    "T10": 1
+    "T10": 1,
+    "T12": 1
   },
   "contract": "1f9b30af058be02606cf846a80c6f6730743ef467dfb4be645db018a5930ee0e",
   "active": null

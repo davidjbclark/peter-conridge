@@ -13,11 +13,15 @@ const { index } = Astro.props
 const section = sections[index]
 const previous = sections[index - 1]
 const next = sections[index + 1]
+// Keep any opening plates before the title in both reading and visual order.
+const opening = section.blocks.findIndex((block) => block.type !== 'figure')
+const title = { type: 'title' as const, text: section.title }
+const blocks = [...section.blocks.slice(0, opening), title, ...section.blocks.slice(opening)]
 ---
 <Page title={section.title}>
   <article id={section.id}>
-    <h1>{section.title}</h1>
-    {section.blocks.map((block) => {
+    {blocks.map((block) => {
+      if (block.type === 'title') return <h1>{block.text}</h1>
       const { id } = block
       switch (block.type) {
         case 'heading':

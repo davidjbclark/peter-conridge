@@ -17,14 +17,21 @@ const book = 'The Meeting of the Waters'
     <title>{[title, book, 'Peter Conridge', 'Sample edition'].filter(Boolean).join(' · ')}</title>
   </head>
   <body>
-    <div class="page">
+    <div class:list={['page', { spread: !title }]}>
       <!-- Explicit tab stops keep links reachable in WebKit with link tabbing off. -->
       <a class="skip" href="#Reading" tabindex="0">Skip to content</a>
       <p class="edition">Sample edition</p>
       {title && (
         <nav class="running" aria-label="Book">
           <a href="/" tabindex="0">{book}</a>
-          {title !== 'Contents' && <a href="/contents/" tabindex="0">Contents</a>}
+          {title !== 'Contents' && (
+            <a href="/contents/" tabindex="0">
+              <svg aria-hidden="true" viewBox="0 0 20 16" stroke="currentColor" fill="none">
+                <path d="M0 2h2m3 0h15M0 8h2m3 0h15M0 14h2m3 0h15" />
+              </svg>
+              Contents
+            </a>
+          )}
         </nav>
       )}
       <main id="Reading" tabindex="-1">

@@ -1,24 +1,47 @@
-body {
-  display: grid;
+@import "./fonts.css";
+
+:root {
+  --ink: #173e35;
+  --paper: #fbf5e8;
+  --rule: #b39a6d;
+  --rust: #863d24;
+  --title: "Cormorant Garamond", Georgia, serif;
+  --book: "EB Garamond", Georgia, serif;
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='a'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.63' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23a)' opacity='.10'/%3E%3C/svg%3E");
+}
+
+*, *::before, *::after {
   box-sizing: border-box;
-  min-height: 100svh;
+}
+
+body {
   margin: 0;
-  padding: clamp(0.75rem, 4vw, 3rem);
-  background: #173e35;
+  min-height: 100svh;
   color: #302f26;
-  font: clamp(1.125rem, 2.5vw, 1.25rem)/1.7 Georgia, 'Times New Roman', serif;
+  font: clamp(1.1rem, 2.5vw, 1.25rem)/1.75 Literata, Georgia, serif;
+  background:
+    var(--grain),
+    radial-gradient(ellipse at 44% 14%, #55766652, transparent 62%),
+    repeating-linear-gradient(75deg, #fff1, transparent 1px 3px),
+    repeating-linear-gradient(165deg, #0002, transparent 1px 3px),
+    #1c3731;
 }
 
 .page {
-  box-sizing: border-box;
-  width: min(100%, 46rem);
-  min-width: 0;
-  margin: auto;
-  padding: clamp(1.25rem, 7vw, 4.5rem);
-  padding-top: 0;
+  position: relative;
+  min-height: 100svh;
+  width: min(60rem, 90vw);
+  margin-inline: auto;
+  padding: 0 min(10vw, 7.5rem) 5rem;
   overflow-wrap: anywhere;
-  background: #fbf5e8;
-  box-shadow: 0 0.75rem 2rem #091b1870;
+  background:
+    var(--grain),
+    linear-gradient(90deg, #e6d5b6, #f0e5cf 1%, transparent 5% 95%, #f0e5cf 99%, #e6d5b6),
+    var(--paper);
+  box-shadow:
+    inset 0 0 18px #7b441220, 0 1px #856c4c, 0 3px #efe4c9,
+    0 4px #927657, 0 6px #ece1c6, 0 7px #ae9269, 0 10px #e1d0ab,
+    0 12px 0 5px #0c251e, 0 23px 31px #030f0b99, 0 5px 26px #05160aaa;
 }
 
 h1, h2, .edition, .cover, footer {
@@ -26,65 +49,33 @@ h1, h2, .edition, .cover, footer {
   text-wrap: balance;
 }
 
-h1, h2 {
-  color: #173e35;
-  line-height: 1.15;
-  font-weight: normal;
-}
-
 h1 {
-  font-size: clamp(2rem, 6vw, 3rem);
+  color: var(--ink);
+  font: 500 clamp(2.5rem, 6vw, 4.25rem)/1.06 var(--title);
+  margin: 0.52em 0 0.44em;
+  letter-spacing: -0.028em;
 }
 
 h2 {
   color: #734027;
-  font-size: 1.25em;
-  font-style: italic;
-}
-
-.edition, .cover p {
-  text-transform: uppercase;
-  letter-spacing: 0.18em;
+  font: italic 1.4em/1.25 var(--book);
 }
 
 .edition {
   margin: 0;
-  padding-bottom: 1em;
-  border-bottom: 1px solid #a3814a;
+  padding-top: 0.65em;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
   font: bold 0.8rem/1.5 system-ui, sans-serif;
-  color: #863d24;
-}
-
-.cover svg {
-  display: block;
-  width: 7rem;
-  margin: 2.25rem auto 1rem;
-  color: #855d28;
-}
-
-.cover h1 {
-  margin: 0.4em 0;
-  font-size: clamp(2rem, 8vw, 4.25rem);
-  line-height: 1.08;
-}
-
-.cover span {
-  display: block;
-}
-
-.cover em {
-  font-size: 0.76em;
-}
-
-.cover p {
-  font-size: 1rem;
+  color: var(--rust);
 }
 
 nav {
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
-  gap: 0 1em;
+  gap: 0 0.75em;
+  font: 1.25rem/1.35 var(--book);
 }
 
 a {
@@ -92,18 +83,18 @@ a {
   align-items: center;
   min-width: 44px;
   min-height: 44px;
-  color: #173e35;
+  color: var(--ink);
   text-underline-offset: 0.22em;
-  text-decoration-color: #a3814a;
+  text-decoration-color: #997443;
 }
 
 a:hover, a:focus-visible {
-  color: #863d24;
+  color: var(--rust);
   text-decoration-color: currentColor;
 }
 
 :focus-visible {
-  outline: 3px solid #863d24;
+  outline: 3px solid var(--rust);
   outline-offset: 3px;
 }
 
@@ -111,17 +102,17 @@ main {
   scroll-margin-block-start: 1em;
 }
 
-/* Keep the skip link in the top margin even on focus. Changing the page
-   height during fragment navigation can scroll past the heading. */
+/* Focusing the skip link must not move the heading during navigation. */
 .skip {
-  display: flex;
+  position: absolute;
+  z-index: 1;
+  inset: 0 0 auto;
   margin-inline: auto;
-  scroll-margin-block-start: 4em;
   width: fit-content;
   max-width: 100%;
-  box-sizing: border-box;
   font-size: 1rem;
   padding-inline: 0.5em;
+  background: var(--paper);
   outline-offset: -3px;
 }
 
@@ -129,23 +120,28 @@ main {
   clip-path: inset(50%);
 }
 
-.opening, .neighbours {
-  border-top: 1px solid #a3814a;
+.running {
+  padding-bottom: 0.5em;
+  border-bottom: 1px solid var(--rule);
+}
+
+.running a {
+  text-decoration: none;
+  gap: 0.45em;
+}
+
+.running a:first-child {
+  font-style: italic;
+}
+
+.running svg {
+  width: 0.9em;
+}
+
+.neighbours {
+  border-top: 1px solid var(--rule);
   margin-top: 2rem;
   padding-top: 1rem;
-}
-
-.opening {
-  justify-content: center;
-  gap: 0 2em;
-}
-
-.opening span {
-  margin-left: 0.35em;
-}
-
-.running, .neighbours {
-  font-size: 1rem;
 }
 
 .contents {
@@ -158,15 +154,62 @@ main {
   break-inside: avoid;
 }
 
-pre, blockquote {
+article > p {
+  margin: 0 0 1.1em;
+}
+
+@media (min-width: 23em) {
+  /* A floated initial can swallow the space after a one-letter word. */
+  article > p:first-of-type {
+    white-space: pre-wrap;
+  }
+
+  article > p:first-of-type::first-letter {
+    float: left;
+    font: 500 4em/0.82 var(--title);
+    color: #214a3b;
+    margin: 0.1em 0.08em 0 0;
+  }
+}
+
+pre {
   margin: 1.5em 1em;
   font: inherit;
   font-style: italic;
   white-space: pre-wrap;
 }
 
+blockquote {
+  max-width: 33.5rem;
+  text-align: center;
+  font: italic 1.15em/1.34 var(--book);
+  margin: 0 auto;
+  color: #4a5138;
+}
+
 blockquote p {
-  margin-bottom: 0;
+  margin: 0;
+}
+
+cite {
+  display: block;
+  font: 1rem var(--book);
+  color: #795331;
+  margin-top: 0.75em;
+}
+
+/* A small brass diamond between two fine rules. */
+blockquote::after, .cover::after {
+  content: "";
+  display: block;
+  width: min(8em, 100%);
+  height: 0.5em;
+  margin: 1.25em auto;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath fill='%2389643b' d='M0 5L5 0 10 5 5 10Z'/%3E%3C/svg%3E")
+      center / 0.5em 100% no-repeat,
+    linear-gradient(90deg, transparent, var(--rule) 40%, transparent 40% 60%, var(--rule) 60%, transparent)
+      center / 100% 1px no-repeat;
 }
 
 figure {
@@ -177,11 +220,12 @@ img {
   display: block;
   width: 100%;
   height: auto;
+  margin-inline: auto;
 }
 
-figcaption, cite, footer {
-  font-size: 1rem;
-  color: #734027;
+figcaption, footer {
+  font: italic 1.125rem/1.4 var(--book);
+  color: #6b5739;
 }
 
 figcaption {
@@ -189,7 +233,26 @@ figcaption {
 }
 
 footer {
-  font-size: 0.95rem;
-  font-style: italic;
   margin-top: 2rem;
+  font-size: 1rem;
+}
+
+@media (max-width: 50em) {
+  .page {
+    width: 100%;
+    padding-inline: 6.5vw;
+  }
+
+  .running {
+    padding-bottom: 0.2em;
+    font-size: 1rem;
+  }
+
+  h1 {
+    font-size: clamp(2.5rem, 11.5vw, 3.6rem);
+  }
+
+  figure {
+    margin-block: 1.5em;
+  }
 }

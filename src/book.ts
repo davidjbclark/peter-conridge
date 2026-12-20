@@ -20,6 +20,7 @@ const block = z.discriminatedUnion('type', [
   z.strictObject({ id, type: z.literal('list'), start: z.int().positive(), items: z.array(text).min(1) }),
 ])
 const book = z.strictObject({
+  frontispiece: z.literal('river'),
   images: z.array(z.strictObject({ id, src: text, alt: text })).min(1),
   sections: z.array(z.strictObject({ id, title: text, blocks: z.array(block).min(1) })).length(21),
 })
@@ -38,6 +39,7 @@ export function validateBook(input: unknown, baseline?: unknown, imageBaseline?:
     }
     images.add(image.id)
   }
+  if (!images.has(data.frontispiece)) throw new Error('Missing frontispiece')
 
   const ids = new Set(data.sections.map((section) => section.id))
   for (const [i, section] of data.sections.entries()) {
@@ -67,6 +69,7 @@ export function validateBook(input: unknown, baseline?: unknown, imageBaseline?:
 
 export const sample = validateBook(source)
 export const images = new Map(sample.images.map((image) => [image.id, image]))
+export const frontispiece = images.get(sample.frontispiece)!
 export const sections = sample.sections.map((section) => ({
   ...section,
   href: `/${section.id.replace('chapter-', 'chapter/')}/`,

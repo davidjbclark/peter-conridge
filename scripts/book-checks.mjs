@@ -98,6 +98,14 @@ export const required = {
       'keeps repeated masked photos in a split passage and orients the ladder without metadata',
     ],
   },
+  'book-layout': {
+    'tests/book-layout.spec.ts': browserProjects.flatMap((project) => [
+      `${project} / rejects a different known picture as the sample frontispiece`,
+      `${project} / places the full frontispiece and reading links at 1440px`,
+      `${project} / places the full frontispiece and reading links at 390px`,
+      `${project} / opens Chapter 1 with the panorama above the heading and readable prose`,
+    ]),
+  },
 }
 
 const suites = Object.values(required).flatMap(Object.entries)
