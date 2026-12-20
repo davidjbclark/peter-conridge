@@ -85,6 +85,31 @@ test('requires strict GitHub Actions Book checks on main with no direct or admin
   }
   const state = { repository, defaultBranch: 'main', branch: 'main', protection }
   expect(() => verifyProtection(state)).not.toThrow()
+  // GitHub can omit the bypass list from REST even when GraphQL reports it.
+  const rest = { ...protection, required_pull_request_reviews: { required_approving_review_count: 0 } }
+  const allowances = { totalCount: 0, nodes: [], pageInfo: { hasNextPage: false } }
+  const rule = { pattern: 'main', bypassPullRequestAllowances: allowances }
+  const ref = { name: 'main', branchProtectionRule: rule }
+  const graph = { nameWithOwner: repository, defaultBranchRef: ref }
+  const combined = { ...state, protection: rest, graph }
+  expect(() => verifyProtection(combined)).not.toThrow()
+  expect(() => verifyProtection({ ...state, protection: rest })).toThrow()
+  for (const invalid of [
+    { ...graph, nameWithOwner: 'other/project' },
+    { ...graph, defaultBranchRef: { ...ref, name: 'master' } },
+    { ...graph, defaultBranchRef: { ...ref, branchProtectionRule: { ...rule, pattern: 'other' } } },
+    ...[undefined, {}, { ...allowances, totalCount: 1 }, { ...allowances, nodes: [{}] },
+      { ...allowances, pageInfo: { hasNextPage: true } }].map((value) => ({
+      ...graph, defaultBranchRef: { ...ref, branchProtectionRule: { ...rule, bypassPullRequestAllowances: value } },
+    })),
+  ]) {
+    expect(() => verifyProtection({ ...combined, graph: invalid })).toThrow()
+    expect(() => verifyProtection({ ...state, graph: invalid })).toThrow()
+  }
+  for (const value of [null, {}, { ...bypass, apps: [{}] }]) {
+    const conflict = { ...reviews, bypass_pull_request_allowances: value }
+    expect(() => verifyProtection({ ...combined, protection: { ...protection, required_pull_request_reviews: conflict } })).toThrow()
+  }
   for (const patch of [{ defaultBranch: 'master' }, { branch: 'master' }, { protection: null }]) {
     expect(() => verifyProtection({ ...state, ...patch })).toThrow()
   }
