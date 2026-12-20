@@ -35,7 +35,97 @@
       "by": "Tess /root/tess_static_plan PASS after correction. T1 separate explicit fixture server. T2 real static-reader Playwright tests, negative Firefox gate and stale main checks."
     }
   },
-  "done": [],
+  "done": [
+    {
+      "task": "T1",
+      "batch": true,
+      "baseline": "09a2ac7e2e32c5313c687100cd036518e50f4e1f0c426bc5bf28586168f57465",
+      "beforeRed": "65217c7d7e30984f8e3c806fc8a7521102e1b0a5328429801e685beb213d6fed",
+      "revision": "c7ed7300c2011db2c4ba16e2b8d2d94b0e1b67c0",
+      "checks": "7365132e6644202058c74f335989c05290a8d56bf8a8d2472edce79b0dc1c3b5",
+      "lessons": [],
+      "reviews": {
+        "iris": {
+          "fingerprint": "0bba219b7b104b5ca8947aeb6df1517cdb54b75bacf3a6d1ff54f0fda4f15ef7",
+          "reviewer": "iris",
+          "session": "/root/iris_static2",
+          "verdict": "PASS",
+          "observation": "T1 keeps the static edition separate from the sample and checks both the checkout and outgoing Git bytes. The corrected parent lookup covers forks from older published ancestors. Preview verification runs at startup. Deployment and final revalidation remain T2.",
+          "evidence": {
+            "AC1": "PASS. Independently computed the owner-confirmed digest across 2,205 files. The default loopback preview matched all 2,204 served files, eight redirects and two missing-path checks. Verified 24 HTML pages, 311 images, intact links and no sample or proof markers.",
+            "AC2": "PASS. Traced the real Git regression and independently exercised inspectOutgoing with in-memory Git responses. Unchanged and pre-import histories passed. Deletion from an excluded published parent, restored substitutions, Git bytes differing from disk, extra files, links, an outside binary and a private path were refused. Alex separately confirmed the regression against disposable Git history."
+          }
+        },
+        "tess": {
+          "fingerprint": "0bba219b7b104b5ca8947aeb6df1517cdb54b75bacf3a6d1ff54f0fda4f15ef7",
+          "reviewer": "tess",
+          "session": "/root/tess_static2",
+          "verdict": "PASS",
+          "observation": "The default preview verifies site/ at startup. Playwright explicitly selects the sample. I checked the working tree and fresh loopback servers independently. Alex supplied the live comparison and real Git regression result. I did not publish or test production.",
+          "evidence": {
+            "AC1": "Recomputed the approved digest over 2,205 files and 169,604,709 bytes. All 2,204 downloadable responses matched disk, and all eight redirects passed GET and HEAD. Chromium at 320px with scripts disabled showed no broken images, overflow or remote requests on seven routes. The separate sample retained its marker.",
+            "AC2": "In-memory filesystem probes rejected missing, substituted, extra, hard-linked and symbolic-linked files. Simulated Git responses with real site blobs accepted the intact merge and rejected a deletion from an older published ancestor, a picture substitution, an extra file, a case alias, an unrelated binary and a private path even when the merge restored the approved tree. The runner recorded PASS for both required cases and the fingerprint remained current."
+          }
+        }
+      },
+      "red": {
+        "id": "static-edition",
+        "argv": [
+          "node",
+          "scripts/check.mjs",
+          "static-edition"
+        ],
+        "exit": 1,
+        "match": "ASSERT static-edition",
+        "outputDigest": "5e0fd4978dc8c389f376958f93b635dcace2bb178ad1428925b5aabcbfb42fb2",
+        "fingerprint": "23539f43d14a81940139f47af115f6d4ec0e9c6c5dd4d649b78d9e6fc49a4857",
+        "expected": "The merged topic restores all 2205 paths, but an earlier full-site deletion from an excluded published ancestor is wrongly accepted. The focused regression must refuse it.",
+        "tests": "56c5b74b3de3edc962b65e6bbe48a7f745be6fe31a4f2a9f4afe8241bb56b09c"
+      },
+      "green": {
+        "id": "static-edition",
+        "argv": [
+          "node",
+          "scripts/check.mjs",
+          "static-edition"
+        ],
+        "exit": 0,
+        "match": "PASS static-edition",
+        "outputDigest": "4907d00eca447a5b5a0b9a5268431cdb1462b781002c9da9fc37f03319682409",
+        "fingerprint": "0bba219b7b104b5ca8947aeb6df1517cdb54b75bacf3a6d1ff54f0fda4f15ef7"
+      },
+      "verified": {
+        "fingerprint": "0bba219b7b104b5ca8947aeb6df1517cdb54b75bacf3a6d1ff54f0fda4f15ef7",
+        "results": [
+          {
+            "id": "private-sources",
+            "argv": [
+              "node",
+              "--input-type=module",
+              "-e",
+              "import { git } from './.lemmings/engine/files.mjs'; const paths = git('ls-files', '--cached', '--others', '--exclude-standard', '-z').split('\\0'); if (paths.some(p => /\\.(pdf|docx)$|^book-private\\//i.test(p))) { console.error('Private book source in Git'); process.exit(1) } console.log('Book source check passed')"
+            ],
+            "exit": 0,
+            "match": "Book source check passed",
+            "outputDigest": "421daef1160b0ddee94b47ef31a40a5131cf80477c2803afb021e0efebe3d994",
+            "fingerprint": "0bba219b7b104b5ca8947aeb6df1517cdb54b75bacf3a6d1ff54f0fda4f15ef7"
+          },
+          {
+            "id": "sample-verification",
+            "argv": [
+              "node",
+              "scripts/check.mjs",
+              "all"
+            ],
+            "exit": 0,
+            "match": "PASS sample-verification",
+            "outputDigest": "9ec08dd5a79e7e8fa03c3a3f1e75ada5dd8a74ee8eb99bb5afcf35c76e59b705",
+            "fingerprint": "0bba219b7b104b5ca8947aeb6df1517cdb54b75bacf3a6d1ff54f0fda4f15ef7"
+          }
+        ]
+      }
+    }
+  ],
   "history": [
     {
       "at": "2026-12-20T16:39:49.494Z",
@@ -82,10 +172,204 @@
       "at": "2026-12-20T16:44:03.500Z",
       "command": "note",
       "note": "Hosting verified on 20 December 2026. Both names passed 2222 cases. Begin T1 by registering static-edition and cloudflare-publish in project checks before start. Both tasks explicitly approved through PR and protected merge."
+    },
+    {
+      "at": "2026-12-20T16:45:49.326Z",
+      "command": "start",
+      "task": "T1",
+      "batch": true,
+      "lessons": []
+    },
+    {
+      "at": "2026-12-20T16:47:51.039Z",
+      "command": "red",
+      "task": "T1",
+      "red": {
+        "id": "static-edition",
+        "argv": [
+          "node",
+          "scripts/check.mjs",
+          "static-edition"
+        ],
+        "exit": 1,
+        "match": "ASSERT static-edition",
+        "outputDigest": "6ddf1783c628ee1a8aa1ae3100cbedb1a17c8f5c90a30da26bc15ab0b2c8854c",
+        "fingerprint": "fdc30fdc1205f03e96dd4763d5ce58cf1d063b1962e2e31cc842811997dfb9ea",
+        "expected": "Both focused cases failed. The served cover is a sample and a removed unreviewed site/notes.txt was accepted from history.",
+        "tests": "eabb5f94f87db1adc05a996b0ea0c8a4c2892bd2ee21ae732ed1fa060622ea9f"
+      }
+    },
+    {
+      "at": "2026-12-20T16:52:32.343Z",
+      "command": "green",
+      "task": "T1",
+      "green": {
+        "id": "static-edition",
+        "argv": [
+          "node",
+          "scripts/check.mjs",
+          "static-edition"
+        ],
+        "exit": 0,
+        "match": "PASS static-edition",
+        "outputDigest": "4907d00eca447a5b5a0b9a5268431cdb1462b781002c9da9fc37f03319682409",
+        "fingerprint": "09a2ac7e2e32c5313c687100cd036518e50f4e1f0c426bc5bf28586168f57465"
+      }
+    },
+    {
+      "at": "2026-12-20T16:56:37.305Z",
+      "command": "review",
+      "task": "T1",
+      "report": {
+        "fingerprint": "09a2ac7e2e32c5313c687100cd036518e50f4e1f0c426bc5bf28586168f57465",
+        "reviewer": "tess",
+        "session": "/root/tess_static",
+        "verdict": "PASS",
+        "observation": "The default preview verifies site/ before listening and uses only Node built-ins. Playwright explicitly requests the sample. The outgoing check compares each imported snapshot with its predecessors and verifies Git blob bytes against the approved inventory. No applicable lessons were recorded. I reviewed the working tree before commit. Alex supplied the independent release identity. I did not access the live site or publish anything.",
+        "evidence": {
+          "AC1": "I started scripts/preview.mjs on a fresh loopback port and compared every downloadable response with a fresh file read. All 2,204 matched across 169,604,331 bytes. All eight redirects returned 301 and reached working destinations. Missing URLs and /_redirects returned 404. The independent digest of all 2,205 files including _redirects was bbbc621facbd51ab84886e305ad4934757d8e0eec2a2756472bddbebd8621964, matching the approved value supplied by Alex. checkLinks('site') passed and Git reported text conversion disabled for representative site files.",
+          "AC2": "I simulated a missing photo, a different valid WebP, changed redirect bytes, hard and symbolic links, and an extra file in memory. verifySite refused all six and a fresh read of the unchanged edition passed. I traced the prior private-source checks, Git mode rejection, imported snapshot comparison, deletion checks and independent Git blob digest. The runner recorded both focused cases passing, including reverted changes in disposable Git histories. I did not independently recreate those repositories."
+        }
+      }
+    },
+    {
+      "at": "2026-12-20T16:57:56.488Z",
+      "command": "review",
+      "task": "T1",
+      "report": {
+        "fingerprint": "09a2ac7e2e32c5313c687100cd036518e50f4e1f0c426bc5bf28586168f57465",
+        "reviewer": "iris",
+        "session": "/root/iris_static",
+        "verdict": "FAIL",
+        "observation": "The default preview matched the approved edition. The outgoing history guard overlooks a complete deletion of site/ when a branch starts from an older published main commit and restores the edition before merging the latest main.",
+        "evidence": {
+          "AC1": "PASS. Node 26.13.0 verified the approved digest bbbc621facbd51ab84886e305ad4934757d8e0eec2a2756472bddbebd8621964. I started the default preview on loopback and compared all 2,204 downloadable responses byte for byte with disk, totaling 169,604,331 bytes. All eight redirects returned the expected 301 and location. The remaining file, _redirects, returned 404 as intended. Link checks passed and verifySite rejected the sample.",
+          "AC2": "FAIL. In scripts/outgoing-history.mjs, inspectOutgoing seeds published with only base. Reproduce with published main A, newer main B retaining site/, branch D from A deleting site/, E restoring it, then F merging B into E. Set origin/main to B and inspect F. The outgoing parent list is D A, E D, F E B. A is excluded from traversal and absent from published, so the empty snapshot at D passes. An in-memory Git response fixture using the real 2,205 files returned three accepted commits. Changing D's parent to B correctly refused the deletion. Check the site presence of excluded boundary parents when a snapshot is empty, caching results to preserve legitimate pre-import history. Other probes refused substituted images, extra paths, linked files, unapproved fonts, private paths and deletions directly after the base."
+        }
+      }
+    },
+    {
+      "at": "2026-12-20T16:58:10.387Z",
+      "command": "retry",
+      "previous": {
+        "task": "T1",
+        "baseline": "89997f3663ae5c66f742be2e74e8b3dd4fb376c42e3ff64c7f35771c63ca880b",
+        "beforeRed": "89997f3663ae5c66f742be2e74e8b3dd4fb376c42e3ff64c7f35771c63ca880b",
+        "checks": "7365132e6644202058c74f335989c05290a8d56bf8a8d2472edce79b0dc1c3b5",
+        "revision": "c7ed7300c2011db2c4ba16e2b8d2d94b0e1b67c0",
+        "batch": true,
+        "preflight": "T1. Current preview runs the sample and outgoing shape refuses approved web photos. Require exact release proof even if a photo and inventory are replaced together. Runner checks registered, authenticated upstream matches local base and main protection is active.",
+        "lessons": [],
+        "reviews": {},
+        "red": {
+          "id": "static-edition",
+          "argv": [
+            "node",
+            "scripts/check.mjs",
+            "static-edition"
+          ],
+          "exit": 1,
+          "match": "ASSERT static-edition",
+          "outputDigest": "6ddf1783c628ee1a8aa1ae3100cbedb1a17c8f5c90a30da26bc15ab0b2c8854c",
+          "fingerprint": "fdc30fdc1205f03e96dd4763d5ce58cf1d063b1962e2e31cc842811997dfb9ea",
+          "expected": "Both focused cases failed. The served cover is a sample and a removed unreviewed site/notes.txt was accepted from history.",
+          "tests": "eabb5f94f87db1adc05a996b0ea0c8a4c2892bd2ee21ae732ed1fa060622ea9f"
+        },
+        "green": {
+          "id": "static-edition",
+          "argv": [
+            "node",
+            "scripts/check.mjs",
+            "static-edition"
+          ],
+          "exit": 0,
+          "match": "PASS static-edition",
+          "outputDigest": "4907d00eca447a5b5a0b9a5268431cdb1462b781002c9da9fc37f03319682409",
+          "fingerprint": "09a2ac7e2e32c5313c687100cd036518e50f4e1f0c426bc5bf28586168f57465"
+        }
+      },
+      "reason": "Iris AC2 reproduced by Alex with a disposable real Git fixture. The side branch from an excluded older published ancestor hid complete removal of site before restoring it in the merge."
+    },
+    {
+      "at": "2026-12-20T16:58:42.628Z",
+      "command": "red",
+      "task": "T1",
+      "red": {
+        "id": "static-edition",
+        "argv": [
+          "node",
+          "scripts/check.mjs",
+          "static-edition"
+        ],
+        "exit": 1,
+        "match": "ASSERT static-edition",
+        "outputDigest": "5e0fd4978dc8c389f376958f93b635dcace2bb178ad1428925b5aabcbfb42fb2",
+        "fingerprint": "23539f43d14a81940139f47af115f6d4ec0e9c6c5dd4d649b78d9e6fc49a4857",
+        "expected": "The merged topic restores all 2205 paths, but an earlier full-site deletion from an excluded published ancestor is wrongly accepted. The focused regression must refuse it.",
+        "tests": "56c5b74b3de3edc962b65e6bbe48a7f745be6fe31a4f2a9f4afe8241bb56b09c"
+      }
+    },
+    {
+      "at": "2026-12-20T16:59:52.577Z",
+      "command": "green",
+      "task": "T1",
+      "green": {
+        "id": "static-edition",
+        "argv": [
+          "node",
+          "scripts/check.mjs",
+          "static-edition"
+        ],
+        "exit": 0,
+        "match": "PASS static-edition",
+        "outputDigest": "4907d00eca447a5b5a0b9a5268431cdb1462b781002c9da9fc37f03319682409",
+        "fingerprint": "0bba219b7b104b5ca8947aeb6df1517cdb54b75bacf3a6d1ff54f0fda4f15ef7"
+      }
+    },
+    {
+      "at": "2026-12-20T17:02:40.850Z",
+      "command": "review",
+      "task": "T1",
+      "report": {
+        "fingerprint": "0bba219b7b104b5ca8947aeb6df1517cdb54b75bacf3a6d1ff54f0fda4f15ef7",
+        "reviewer": "iris",
+        "session": "/root/iris_static2",
+        "verdict": "PASS",
+        "observation": "T1 keeps the static edition separate from the sample and checks both the checkout and outgoing Git bytes. The corrected parent lookup covers forks from older published ancestors. Preview verification runs at startup. Deployment and final revalidation remain T2.",
+        "evidence": {
+          "AC1": "PASS. Independently computed the owner-confirmed digest across 2,205 files. The default loopback preview matched all 2,204 served files, eight redirects and two missing-path checks. Verified 24 HTML pages, 311 images, intact links and no sample or proof markers.",
+          "AC2": "PASS. Traced the real Git regression and independently exercised inspectOutgoing with in-memory Git responses. Unchanged and pre-import histories passed. Deletion from an excluded published parent, restored substitutions, Git bytes differing from disk, extra files, links, an outside binary and a private path were refused. Alex separately confirmed the regression against disposable Git history."
+        }
+      }
+    },
+    {
+      "at": "2026-12-20T17:03:01.392Z",
+      "command": "review",
+      "task": "T1",
+      "report": {
+        "fingerprint": "0bba219b7b104b5ca8947aeb6df1517cdb54b75bacf3a6d1ff54f0fda4f15ef7",
+        "reviewer": "tess",
+        "session": "/root/tess_static2",
+        "verdict": "PASS",
+        "observation": "The default preview verifies site/ at startup. Playwright explicitly selects the sample. I checked the working tree and fresh loopback servers independently. Alex supplied the live comparison and real Git regression result. I did not publish or test production.",
+        "evidence": {
+          "AC1": "Recomputed the approved digest over 2,205 files and 169,604,709 bytes. All 2,204 downloadable responses matched disk, and all eight redirects passed GET and HEAD. Chromium at 320px with scripts disabled showed no broken images, overflow or remote requests on seven routes. The separate sample retained its marker.",
+          "AC2": "In-memory filesystem probes rejected missing, substituted, extra, hard-linked and symbolic-linked files. Simulated Git responses with real site blobs accepted the intact merge and rejected a deletion from an older published ancestor, a picture substitution, an extra file, a case alias, an unrelated binary and a private path even when the merge restored the approved tree. The runner recorded PASS for both required cases and the fingerprint remained current."
+        }
+      }
+    },
+    {
+      "at": "2026-12-20T17:03:08.151Z",
+      "command": "finish",
+      "task": "T1",
+      "fingerprint": "0bba219b7b104b5ca8947aeb6df1517cdb54b75bacf3a6d1ff54f0fda4f15ef7"
     }
   ],
   "lessons": [],
-  "budget": 2,
-  "rounds": {},
-  "contract": "cf47b03ee198b35eabf74739ab8661a8836f78268635aedb9aa186a7ceff7030"
+  "budget": 1,
+  "rounds": {
+    "T1": 1
+  },
+  "contract": "cf47b03ee198b35eabf74739ab8661a8836f78268635aedb9aa186a7ceff7030",
+  "active": null
 }

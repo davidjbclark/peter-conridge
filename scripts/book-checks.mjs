@@ -23,6 +23,12 @@ const coldViews = ['/', '/chapter/12/'].flatMap((path) =>
   ['390x844', '1440x900'].flatMap((size) =>
     ['on', 'off'].map((mode) => `measures ${path} at ${size} with scripts ${mode}`)))
 export const required = {
+  'static-edition': {
+    'tests/static-edition.test.ts': [
+      'previews the exact 2205 reviewed files and eight legacy redirects by default',
+      'accepts shared reviewed fonts and rejects extra or replaced pictures even after a revert',
+    ],
+  },
   'section-data': {
     'tests/section-data.test.ts': [
       'renders 21 ordered sections with stable blocks and rejects invalid book data',

@@ -154,6 +154,11 @@ export function compareSection($, section, images) {
 const page = /^(?:404\.html|(?:(?:introduction|contents|chapter\/(?:[1-9]|1[0-8])|references|illustrations)\/)?index\.html)$/
 const asset = /^(?:_redirects|_astro\/[\w.-]+\.css|fonts\/[\w-]+\.(?:woff2|txt)|plates\/[a-z0-9-]+\.(?:jpg|webp))$/
 
+// The filesystem and Git checks use the same [relative path, SHA-256] pairs.
+export function inventoryDigest(files) {
+  return createHash('sha256').update(JSON.stringify(files.sort())).digest('hex')
+}
+
 // Bind names and bytes, independently of mtimes and platform enumeration.
 // Compare with a fresh reconstruction to catch substitutions of valid files.
 export function siteDigest(root) {
@@ -177,5 +182,5 @@ export function siteDigest(root) {
     }
   }
   visit('')
-  return createHash('sha256').update(JSON.stringify(files.sort())).digest('hex')
+  return inventoryDigest(files)
 }

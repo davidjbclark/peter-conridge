@@ -1,0 +1,2 @@
+# The reviewed edition must keep its exact bytes on every checkout.
+site/** -text
