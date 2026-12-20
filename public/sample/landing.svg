@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 360" width="720" height="360">
+  <defs>
+    <mask id="edge">
+      <path fill="white" d="M8 15 645 6 707 12 714 327 706 349 32 354 6 343Z"/>
+      <path d="M0 27 111 13 0 20M720 295 694 350 720 339M310 360 604 346 670 360"/>
+    </mask>
+  </defs>
+  <g mask="url(#edge)">
+    <path fill="#ecd6a9" d="M0 0h720v360H0z"/>
+    <circle fill="#fbf2db" cx="456" cy="95" r="51"/>
+    <path fill="#8c9d7a" d="M0 88Q135 42 277 128T545 96Q639 38 720 81V245H0Z"/>
+    <path fill="#395f4b" d="M0 63Q190 72 322 177Q480 200 613 128T720 97V220H0Z"/>
+    <path fill="#729e91" d="M267 157Q590 171 720 238V360H0V257Q492 181 267 157"/>
+    <path fill="none" stroke="#dbd8ab" stroke-width="4" d="M375 184h85m-61 12h130m-92 21h111m-158 9h81m-23 16h132m-178 23h110m9 28h161M43 272h99"/>
+    <path fill="#213f37" d="M0 170q74 1 158 45L0 302M0 54l39 93-25-2 55 66L0 202Z"/>
+    <path fill="#b58859" stroke="#513b2c" stroke-width="5" d="M84 360 286 218 391 213 414 360Z"/>
+    <path fill="none" stroke="#513b2c" stroke-width="5" d="m260 236 134-7m-165 28 169-9m-205 33 209-11m-253 42 257-13m-298 43 303-14"/>
+    <path fill="#513b2c" d="m270 167 17-1 2 73-18 2zm114-12 18 1 2 81-19 1z"/>
+  </g>
+</svg>

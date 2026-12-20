@@ -6,12 +6,17 @@
 # testing
 /coverage
 
-# next.js
+# Astro and legacy build caches
+/.astro/
 /.next/
 /out/
 
-# production
-/build
+# Generated samples and local reports
+/build/
+/.vitest/
+/test-results/
+/playwright-report/
+/blob-report/
 
 # misc
 .DS_Store
@@ -29,3 +34,13 @@ yarn-error.log*
 
 # Local Netlify folder
 .netlify
+
+# Keep original book files out of the public repository.
+*.[pP][dD][fF]
+*.[dD][oO][cC][xX]
+/book-private/
+
+# Lemmings local files
+.lemmings/local/
+.lemmings/*.lock
+**/*.lemmings-tmp

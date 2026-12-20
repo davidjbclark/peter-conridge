@@ -1,0 +1,47 @@
+---
+import '../styles/book.css'
+import { edition } from '../book'
+
+interface Props {
+  title?: string
+}
+
+const { title } = Astro.props
+const book = 'The Meeting of the Waters'
+---
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    {edition.label && <meta name="robots" content="noindex,nofollow" />}
+    <title>{[title, book, 'Peter Conridge', edition.label].filter(Boolean).join(' · ')}</title>
+  </head>
+  <body>
+    <div class:list={['page', { spread: !title }]}>
+      <!-- Explicit tab stops keep links reachable in WebKit with link tabbing off. -->
+      <a class="skip" href="#Reading" tabindex="0">Skip to content</a>
+      {edition.label && <p class="edition">{edition.label} {edition.sample && <span>Invented text and pictures</span>}</p>}
+      {title && (
+        <nav class="running" aria-label="Book">
+          <a href="/" tabindex="0">{book}</a>
+          {title !== 'Contents' && (
+            <a href="/contents/" tabindex="0">
+              <svg aria-hidden="true" viewBox="0 0 20 16" stroke="currentColor" fill="none">
+                <path d="M0 2h2m3 0h15M0 8h2m3 0h15M0 14h2m3 0h15" />
+              </svg>
+              Contents
+            </a>
+          )}
+        </nav>
+      )}
+      <main id="Reading" tabindex="-1">
+        <slot />
+      </main>
+      <footer>
+        Free to read here for personal use. The respective rights holders reserve all other rights,
+        including commercial use and redistribution, except where permitted by law.
+      </footer>
+    </div>
+  </body>
+</html>

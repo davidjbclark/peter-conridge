@@ -1,0 +1,3 @@
+name = "maya"
+description = "Maya, product analyst. Turn a request into observable acceptance examples."
+developer_instructions = "Read .lemmings/roles/maya.md in the project root and follow it for this assignment. Do not delegate."

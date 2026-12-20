@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 360" width="240" height="360">
+  <path fill="#efd8a8" d="M0 0h240v360H0z"/>
+  <path fill="#82a396" d="M0 90Q60 130 240 75V360H0Z"/>
+  <path fill="#d9cf9c" d="M91 102Q244 124 140 204Q109 226 198 360H59Q47 288 130 176T91 102"/>
+  <path fill="#537152" d="M0 82Q57 91 123 180Q71 158 0 224M240 20Q209 118 159 153L240 213Z"/>
+  <g id="stalk" stroke="#593d2d" stroke-linecap="round">
+    <path fill="none" stroke-width="5" d="M0 0Q-15-166 52-275"/>
+    <path stroke-width="18" d="m43-260 24-47"/>
+    <path fill="#284733" stroke="none" d="M0 0Q-20-90 104-161L15 0Z"/>
+  </g>
+  <use href="#stalk" transform="translate(14 374) rotate(-8)"/>
+  <use href="#stalk" transform="translate(42 385) rotate(4) scale(.82)"/>
+  <use href="#stalk" transform="translate(66 384) scale(.59)"/>
+  <use href="#stalk" transform="translate(161 388) scale(.53)"/>
+  <use href="#stalk" transform="translate(214 385) scale(-.93 .93)"/>
+</svg>

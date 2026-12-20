@@ -1,0 +1,32 @@
+---
+interface Props {
+  image: {
+    alt: string
+    width: number
+    height: number
+    src: string
+    srcset: string
+    small: string
+    smallWidth: number
+    smallFallback?: string
+  }
+  opening?: boolean
+  cover?: boolean
+}
+
+const { image, cover, opening = cover } = Astro.props
+const { width, height, smallWidth } = image
+const sizes = cover
+  ? '(max-width: 50em) min(77vw, 30rem), (max-aspect-ratio: 1/1) min(77vw, 30rem), min(38vw, 31rem)'
+  : '(max-width: 50em) 87vw, min(70vw, 45rem)'
+const fallback = !opening && image.smallFallback
+---
+<picture class:list={{ detail: !opening }} style={`--full:${width}px;--small:${smallWidth}px;aspect-ratio:${width}/${height}`}>
+  <source type="image/webp" media={opening ? undefined : '(scripting: enabled)'} srcset={image.srcset} sizes={sizes} />
+  {!opening && <source type="image/webp" srcset={image.small} />}
+  {fallback && <source type="image/jpeg" media="(scripting: enabled)" srcset={image.src} />}
+  <img src={fallback || image.src} alt={image.alt} width={width} height={height}
+    loading={opening ? 'eager' : 'lazy'} />
+</picture>
+{fallback && smallWidth < width &&
+  <a class="larger" href={image.src} tabindex="0" aria-label={`View larger picture · ${image.alt}`}>View larger picture</a>}

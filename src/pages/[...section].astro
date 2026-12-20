@@ -1,0 +1,65 @@
+---
+import Page from '../components/Page.astro'
+import Photo from '../components/Photo.astro'
+import { edition, images, sections } from '../book'
+
+export function getStaticPaths() {
+  return sections.map(({ href }, index) => ({
+    params: { section: href.slice(1, -1) },
+    props: { index },
+  }))
+}
+
+const { index } = Astro.props
+const section = sections[index]
+const previous = sections[index - 1]
+const next = sections[index + 1]
+// Keep any opening plates before the title in both reading and visual order.
+const opening = section.blocks.findIndex((block) => block.type !== 'figure')
+const title = { type: 'title' as const, text: section.title }
+const blocks = edition.sample
+  ? [...section.blocks.slice(0, opening), title, ...section.blocks.slice(opening)]
+  : section.blocks
+---
+<Page title={section.title}>
+  <article id={section.id}>
+    {blocks.map((block, position) => {
+      if (block.type === 'title') return <h1>{block.text}</h1>
+      const { id } = block
+      switch (block.type) {
+        case 'heading':
+          if (position === opening) return <h1 id={id}>{block.text}</h1>
+          return <h2 id={id}>{block.text}</h2>
+        case 'paragraph':
+          return <p id={id}>{block.runs.map((run) => typeof run === 'string' ? run : <em>{run.em}</em>)}</p>
+        case 'verse':
+          return <pre id={id}>{block.lines.join('\n')}</pre>
+        case 'quote':
+          return <blockquote id={id}>
+            <p>{block.text}</p>
+            <cite>{block.cite}</cite>
+          </blockquote>
+        case 'list':
+          return <ol id={id} start={block.start}>
+            {block.items.map((item) => <li>{item}</li>)}
+          </ol>
+        case 'figure': {
+          const image = images.get(block.image)!
+          return <figure id={id}>
+            <Photo image={image} opening={position < opening} />
+            {(block.caption || block.credit) && <figcaption>
+              {block.caption}
+              {block.credit && <span class="credit">{block.credit}</span>}
+            </figcaption>}
+          </figure>
+        }
+      }
+    })}
+  </article>
+  <nav class="neighbours" aria-label="Reading order">
+    {previous && <a rel="prev" href={previous.href} tabindex="0">Previous · {previous.title}</a>}
+    {next
+      ? <a rel="next" href={next.href} tabindex="0">Next · {next.title}</a>
+      : <><a href="/contents/" tabindex="0">Contents</a><a href="/" tabindex="0">Cover</a></>}
+  </nav>
+</Page>

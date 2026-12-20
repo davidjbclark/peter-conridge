@@ -1,0 +1,27 @@
+# Runner reference
+
+Run from a trusted Git root with Node.js 22.13+ and Git. Prefix each command with `node lemmings.mjs`. Use forward slashes for paths. The runner records evidence, while Alex coordinates the actual people. Use explicit human decisions only. The CLI records references to decisions and sessions. It does not authenticate who made them.
+
+## Setup
+
+After installation edit .lemmings/project.json to use your own named checks. See [the sample registry](../templates/project.json). A check has argv (executable and arguments), pass (positive result regex), fail (assertion failure regex), block (missing tests, skips or errors regex) and optional timeoutMs. Regexes use JS case-insensitive multiline matching. Run scripts explicitly through node, dotnet or your chosen interpreter. Use portable executables and trusted code only. Checks run without a shell. The required list is never optional. The boundaries list can forbid matching source text by glob with a remedy. Use analysers for semantic rules.
+
+Use doctor for configuration validation and check for actual execution. For example, a booking bug's task can be {"id":"T1","summary":"Refuse without saving","criteria":["AC1"],"check":"booking","tests":["test.mjs"]}. The check names a project registry entry. Only files in tests may change before red. The whole-feature review needs a fresh session reference different from the task reviews.
+
+Keep reports in the ignored .lemmings/local/ directory. Templates are under .lemmings/templates/. Argument text containing spaces needs quotes. Run help for the full command list.
+
+## From an idea to a finished task
+
+1. `new ID feature label,label high` or `issue "owner/repo#123" ID bug label ordinary` creates specs/ID/spec.json and record.json. Issue import reads an open issue via authenticated gh. Review and redact before sharing. Use a unique slug, stable area labels and light, ordinary or high risk. Options are positional. Edit spec.json. The runner owns record.json. Keep the original source and the review base revision in the contract or a note.
+2. For features record `approve ID requirements "decision reference"` only after explicit human approval. Use `plan-review ID design "Tess evidence"` after a clean review, then `approve ID design "decision reference"`. Repeat that pair for tasks. Changes invalidate dependent approvals. Bug, refactor and docs cases use the shorter path. Use `amend ID "why"` after changing an active contract. Recheck impacted work. Prior evidence stays in history.
+3. Inspect `brief ID`. If requested, `batch ID 2 "authorisation reference"` defers the failing-test pause for up to two upcoming feature tasks. Alex stops at that limit. Otherwise take one task. Use `start ID "counterexample and preflight result"` before product edits. Check the active task and relevant lessons.
+4. After adding tests run `red ID "expected vs actual"`. This executes the focused command. For refactoring give the baseline observation. In the release stage wait, then record `release ID "human decision"`. Proceed to implementation. Run `green ID` with the same test inputs. Documentation goes directly from start to `green ID "manual check"`.
+5. Have each required reviewer produce a report using the fingerprint from green or brief. Save the returned JSON and run `review ID .lemmings/local/review.json` separately for each. A failed review opens rework. If inputs changed, use `green ID` to rerun the check and invalidate all verdicts. For a new failing example run `retry ID "reason"`, then repeat red. At the cap only `extend ID "human decision"` releases one more correction. A BLOCKED report needs a fresh check and review.
+6. `finish ID` requires current review evidence and runs all required checks. Continue only within the authorised limit. The last task enters convergence. Record `converge ID .lemmings/local/final.json`, then `retro ID .lemmings/local/retro.json`. A failed convergence names the existing task to reopen. If files changed after finish, submit the gap, reopen the affected task and repeat verification. A case is complete only after retro.
+7. Use `lessons`, `lessons label,label`, `retire SOURCE_ID KEY "evidence"`, `note ID "next check"`, `queue` or `brief ID` across sessions. Create specs/ID/STOP or .lemmings/STOP to halt further steps. Allow in-flight commands to finish. Remove the file only on the user's instruction. A crash can leave .lemmings/team.lock. Confirm the process named there is gone before removing a stale lock.
+
+## Local worker handoff
+
+For an explicitly approved batch, `drive ID 8 -- executable args` supplies the current brief on stdin to a trusted, user-selected worker for up to eight calls. The worker invokes normal actions itself. Each invocation has a 15 minute timeout. Exit on no recorded progress, stop file, workflow pause, failure or budget. Each new call is a clean process. Use a dedicated checkout per active case. A driver is optional. There is no background service or automatic publication.
+
+The fingerprint covers tracked and non-ignored working files by content, path and mode, excluding case receipts and local scratch. Keep reports, tool caches and build outputs ignored. Avoid parallel edits. Submodules need a separate verification strategy. Hashes detect ordinary changes on disk. They do not protect against a hostile writer or validate the truth of a reviewer’s statement. Reuse reviewed CI checks and repository access controls.

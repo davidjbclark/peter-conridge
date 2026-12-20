@@ -1,0 +1,218 @@
+body:has(.spread) {
+  display: grid;
+  place-items: center;
+  padding: 4.2vw 0 6vw;
+}
+
+.page.spread {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  width: min(35.625rem, 92vw);
+  min-height: calc(100svh - 10.2vw);
+  padding: 0;
+  container-type: inline-size;
+  text-align: center;
+  color: var(--ink);
+  border-radius: 5px 7px 7px 5px;
+  background: var(--grain), radial-gradient(ellipse at center, #fffcf3, var(--paper) 55%, #f3e9d4 90%, #eadab9),
+    var(--paper);
+}
+
+.spread main {
+  display: grid;
+  align-content: center;
+  padding-block: 5cqw;
+}
+
+.spread .edition, .spread footer {
+  margin: 0;
+  padding: 0.75rem 8cqw;
+}
+
+.ribbon {
+  position: absolute;
+  top: -4px;
+  right: 8cqw;
+  width: 7cqw;
+  height: 16cqw;
+  filter: drop-shadow(1px 3px 2px #31230b50);
+}
+
+.ribbon::before {
+  content: "";
+  display: block;
+  height: 100%;
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 83%, 0 100%);
+  background:
+    repeating-linear-gradient(0deg, #6d221a20, #fba08010 1px, #73241420 2px),
+    linear-gradient(90deg, #6d2419, #ae4d32 6%, #91351e 11%, #a5452b 20%, #93341e 88%, #b35131 94%, #652513);
+}
+
+.cover {
+  padding-inline: 5cqw;
+  align-self: end;
+}
+
+.etch {
+  display: block;
+  width: 26cqw;
+  margin: 0 auto 5cqw;
+  color: #856339;
+}
+
+.cover h1 {
+  margin: 0;
+  font-size: max(2.1rem, 14.3cqw);
+  line-height: 1;
+  letter-spacing: -0.043em;
+}
+
+.cover span {
+  display: block;
+}
+
+.cover em {
+  font-size: 0.95em;
+}
+
+.cover p {
+  font: max(1rem, 4.55cqw) var(--book);
+  text-transform: uppercase;
+  letter-spacing: 0.21em;
+  margin: 6.1cqw 0 0 0.21em;
+}
+
+.frontispiece {
+  margin: 0;
+  padding: 10cqw 8.2cqw;
+  align-self: center;
+}
+
+.frontispiece img {
+  outline: 1px solid #ae9061;
+  outline-offset: 1.35cqw;
+  box-shadow: 0 1px 4px #3f2d1550;
+}
+
+.opening {
+  justify-content: center;
+  align-items: center;
+  align-self: start;
+  padding-inline: 5cqw;
+  gap: 0.5em 6.5cqw;
+  font-size: max(1.125rem, 5.3cqw);
+}
+
+.opening a {
+  text-decoration: none;
+}
+
+.opening a:first-child {
+  padding: 3.4cqw 5.4cqw;
+  gap: 2cqw;
+  background: #1f493e;
+  color: #fff9e8;
+  border-radius: 3px;
+  box-shadow: 0 2px 4px #3c281827;
+}
+
+.opening a:first-child:hover, .opening a:first-child:focus-visible {
+  background: var(--ink);
+}
+
+.opening svg {
+  width: 0.45em;
+  height: 0.7em;
+  flex: none;
+}
+
+.opening a:last-child {
+  border-bottom: 1px solid #8f9e89;
+}
+
+@media (max-width: 50em), (max-aspect-ratio: 1/1) {
+  .cover::after, .frontispiece figcaption {
+    display: none;
+  }
+}
+
+@media (width > 50em) and (aspect-ratio > 1/1) {
+  body:has(.spread) {
+    padding: 5svh 0;
+  }
+
+  .page.spread {
+    width: min(74.375rem, 90vw, max(50.625rem, 145svh));
+    min-height: auto;
+    aspect-ratio: 1.6;
+  }
+
+  .spread::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(90deg, transparent 42%, #a6926a07 45%, #81663d1f 48.5%, #67492545 49.8%,
+      #513a2066 50%, #bc976640 50.2%, #cdbb912a 52.5%, transparent 59%);
+  }
+
+  .spread main {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding-block: 2cqw;
+  }
+
+  .spread .edition, .spread footer {
+    width: 50%;
+    padding: 1rem 3cqw;
+  }
+
+  .ribbon {
+    right: 5.7cqw;
+    width: 3.05cqw;
+    height: 7.25cqw;
+  }
+
+  .etch {
+    width: 11.5cqw;
+    margin-bottom: 3cqw;
+  }
+
+  .cover h1 {
+    font-size: max(2.5rem, 6.25cqw);
+    line-height: 0.98;
+  }
+
+  .cover p {
+    font-size: max(1rem, 1.66cqw);
+    margin-top: 3.2cqw;
+  }
+
+  .cover::after {
+    margin-block: 3cqw;
+  }
+
+  .frontispiece {
+    grid-area: 1 / 2 / 3;
+    padding: 1.3cqw 4.4cqw 0;
+  }
+
+  .frontispiece img {
+    outline-offset: 0.65cqw;
+  }
+
+  .frontispiece figcaption {
+    margin-top: 2.4cqw;
+    font-size: max(1rem, 1.66cqw);
+  }
+
+  .opening {
+    font-size: max(1.125rem, 1.77cqw);
+    column-gap: 2.3cqw;
+  }
+
+  .opening a:first-child {
+    padding: 1.15cqw 2.25cqw;
+    gap: 1cqw;
+  }
+}

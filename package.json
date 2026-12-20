@@ -1,42 +1,32 @@
 {
-  "name": "tailwindui-template",
-  "version": "0.1.0",
+  "name": "peter-conridge",
   "private": true,
-  "scripts": {
-    "dev": "next dev",
-    "build": "next build",
-    "start": "next start",
-    "lint": "next lint"
+  "type": "module",
+  "engines": {
+    "node": "26.13.0"
   },
-  "browserslist": "defaults, not ie <= 11",
-  "dependencies": {
-    "@headlessui/react": "^1.7.4",
-    "@headlessui/tailwindcss": "^0.1.1",
-    "@heroicons/react": "^2.0.13",
-    "@mapbox/rehype-prism": "^0.8.0",
-    "@mdx-js/loader": "^2.1.5",
-    "@mdx-js/react": "^2.1.5",
-    "@next/mdx": "^13.0.2",
-    "@react-pdf-viewer/core": "^3.8.0",
-    "@react-pdf-viewer/default-layout": "^3.8.0",
-    "@tailwindcss/forms": "^0.5.3",
-    "@tailwindcss/typography": "^0.5.4",
-    "autoprefixer": "^10.4.12",
-    "clsx": "^1.2.1",
-    "fast-glob": "^3.2.11",
-    "feed": "^4.2.2",
-    "focus-visible": "^5.2.0",
-    "next": "15.5.29",
-    "postcss-focus-visible": "^6.0.4",
-    "react": "18.2.0",
-    "react-dom": "18.2.0",
-    "remark-gfm": "^3.0.1",
-    "tailwindcss": "^3.2.1"
+  "packageManager": "npm@11.20.0",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build && node scripts/check-links.mjs",
+    "build:book": "node scripts/trusted-build.mjs book",
+    "build:proof": "node scripts/trusted-build.mjs proof",
+    "verify:book": "node scripts/edition-proof.mjs",
+    "preview": "node scripts/preview.mjs",
+    "preview:proof": "node scripts/preview.mjs --private",
+    "typecheck": "astro check",
+    "test": "vitest run",
+    "verify": "node scripts/check.mjs all"
   },
   "devDependencies": {
-    "eslint": "8.26.0",
-    "eslint-config-next": "13.0.2",
-    "prettier": "^2.7.1",
-    "prettier-plugin-tailwindcss": "^0.1.11"
+    "@astrojs/check": "0.9.12",
+    "@playwright/test": "1.66.1",
+    "@types/node": "26.6.12",
+    "astro": "7.5.2",
+    "cheerio": "1.2.0",
+    "sharp": "0.35.6",
+    "typescript": "6.0.3",
+    "vitest": "5.1.2",
+    "yaml": "2.9.1"
   }
 }

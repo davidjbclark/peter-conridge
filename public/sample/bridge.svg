@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 360" width="720" height="360">
+  <path fill="#ecd9af" d="M0 0h720v360H0z"/>
+  <path fill="#859571" d="M0 118Q119 44 245 113T566 80L720 52V248H0Z"/>
+  <path fill="#5c897e" d="M0 180h720v180H0z"/>
+  <path id="arches" fill="#976244" d="M0 99Q367 12 720 99V180H612a117 117 0 0 0-234 0h-36a117 117 0 0 0-234 0H0Z"/>
+  <use href="#arches" transform="translate(0 360) scale(1 -1)" opacity=".56"/>
+  <path fill="none" stroke="#624230" stroke-width="9" d="M0 99Q367 12 720 99M102 180a123 123 0 0 1 246 0m24 0a123 123 0 0 1 246 0"/>
+  <path fill="#24493d" d="M0 22 92 197 0 243M720 75l-48-50-46 142-44 41 138 29Z"/>
+  <path fill="none" stroke="#cad2b2" stroke-width="4" d="M139 194h130m116 10h143m-353 19h164m17 15h252m-158 26h88m-450 14h209m-7 44h326"/>
+</svg>
