@@ -56,7 +56,7 @@ const blocks = edition.sample
       }
     })}
   </article>
-  <nav class="neighbours" aria-label="Reading order">
+  <nav slot="neighbours" class="neighbours" aria-label="Reading order">
     {previous && <a rel="prev" href={previous.href} tabindex="0">Previous · {previous.title}</a>}
     {next
       ? <a rel="next" href={next.href} tabindex="0">Next · {next.title}</a>

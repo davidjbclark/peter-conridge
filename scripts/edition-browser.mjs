@@ -5,6 +5,7 @@ import { setTimeout as pause } from 'node:timers/promises'
 import { chromium, firefox, webkit } from '@playwright/test'
 import { load } from 'cheerio'
 import { createPreview } from './preview.mjs'
+import { pageBounds } from './page-bounds.mjs'
 import { checkTransfers, pagePictures } from './transfer-budget.mjs'
 
 const chapter = '/chapter/12/'
@@ -49,6 +50,7 @@ async function layout(page) {
   await fonts(page)
   await until(() => page.evaluate(() =>
     Array.from(document.images).every((image) => image.complete && image.naturalWidth > 0)))
+  check(!(await page.evaluate(pageBounds)).length, 'page bounds')
   const issue = await page.evaluate(() => {
     const width = document.documentElement.clientWidth
     if (document.documentElement.scrollWidth > width) return 'page width'
@@ -64,7 +66,6 @@ async function layout(page) {
     for (const node of document.querySelectorAll('a,h1,h2,li,p,pre,img,figcaption,footer')) {
       if (node.matches('a[href^="#"]:not(:focus)') || !node.getClientRects().length) continue
       const box = node.getBoundingClientRect()
-      if (box.left < -1 || box.right > width + 1) return 'clipping'
       if (node.matches('a') && (box.width < 44 || box.height < 44)) return 'touch target'
       if (node.matches('img') && (!node.complete || !node.naturalWidth || !node.alt.trim() ||
           box.width > Number(node.getAttribute('width')) + 1 ||
@@ -89,7 +90,10 @@ async function layout(page) {
         const item = probe.parentElement
         const style = getComputedStyle(item)
         const size = probe.getBoundingClientRect().width
-        const left = item.getBoundingClientRect().left - (style.listStylePosition === 'outside' ? size : 0)
+        const main = list.closest('main')
+        const step = main.getBoundingClientRect().width + parseFloat(getComputedStyle(main).columnGap)
+        const left = (item.getClientRects()[0].left + main.scrollLeft) % step -
+          (style.listStylePosition === 'outside' ? size : 0)
         return style.display !== 'list-item' || style.listStyleType !== 'decimal' ||
           !size || left < 0 || left + size > width
       })
@@ -140,6 +144,34 @@ async function journey(page) {
     await open(page, path, path, 404)
     await follow(page, 'Contents', '/contents/')
   }
+}
+
+async function pageTurns(page) {
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await open(page, '/')
+  for (const photo of ['home-cover-626', 'home-avatar-690']) {
+    check(await page.locator('img').count() === 1 &&
+      await page.locator('picture source').first().evaluate((node, file) =>
+        node.srcset.includes('/plates/' + file + '.webp'), photo), 'opening photograph')
+    if (photo === 'home-cover-626') {
+      await page.keyboard.press('ArrowRight')
+      await page.waitForURL(paths[0])
+    }
+  }
+  await open(page, chapter)
+  await fonts(page)
+  check(!(await page.evaluate(pageBounds)).length, 'paged layout')
+  const counter = page.getByRole('status')
+  check((await counter.innerText()).startsWith('1 of '), 'first page')
+  await page.getByRole('button', { name: 'Next page' }).tap()
+  await until(() => page.evaluate(() => {
+    const main = document.querySelector('main')
+    const stride = main.getBoundingClientRect().width + parseFloat(getComputedStyle(main).columnGap)
+    return !scrollY && !main.scrollTop && Math.abs(main.scrollLeft - stride) < 1
+  }))
+  check((await counter.innerText()).startsWith('2 of '), 'second page')
+  await page.keyboard.press('ArrowLeft')
+  await until(() => page.evaluate(() => !document.querySelector('main').scrollLeft))
 }
 
 async function appearance(page) {
@@ -321,6 +353,7 @@ async function runEngine(engine, baseURL, root, identity) {
   }
   try {
     await visit(desktop, 'off', journey)
+    await visit(phone, 'on', pageTurns)
     pass('reading')
     step = 'layout'
     await visit(phone, 'off', appearance)

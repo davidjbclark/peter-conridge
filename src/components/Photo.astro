@@ -21,7 +21,7 @@ const sizes = cover
   : '(max-width: 50em) 87vw, min(70vw, 45rem)'
 const fallback = !opening && image.smallFallback
 ---
-<picture class:list={{ detail: !opening }} style={`--full:${width}px;--small:${smallWidth}px;aspect-ratio:${width}/${height}`}>
+<picture class:list={{ detail: !opening }} style={`--full:${width}px;--small:${smallWidth}px;--ratio:${width}/${height};aspect-ratio:var(--ratio)`}>
   <source type="image/webp" media={opening ? undefined : '(scripting: enabled)'} srcset={image.srcset} sizes={sizes} />
   {!opening && <source type="image/webp" srcset={image.small} />}
   {fallback && <source type="image/jpeg" media="(scripting: enabled)" srcset={image.src} />}

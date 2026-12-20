@@ -10,6 +10,10 @@ references and illustrations. To read it locally, use the Node.js version in
 The preview checks the reviewed files before serving them. It needs no build
 or dependency installation.
 
+Swipe left to turn the page and right to go back. You can also use the
+arrow keys, the page buttons or a horizontal trackpad gesture. Each section
+has its own page count, which adjusts to the size of your screen.
+
 The Astro sample is a test fixture. `npm run build` regenerates that fixture
 in `build/preview/` and leaves the book untouched. Any change to the approved
 [edition digest](scripts/static-edition.mjs) needs a separate owner review.

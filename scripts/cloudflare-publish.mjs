@@ -69,7 +69,8 @@ async function matches(url, { files, redirects }, services) {
 
 async function checkLive(services) {
   const routes = readRoutes('site')
-  const paths = ['/', '/chapter/12/', '/plates/home-upstream-large.jpg', ...routes.redirects.keys(), '/chapter/19/']
+  const paths = ['/', '/introduction/', '/chapter/12/', '/reader.js',
+    '/plates/home-cover-626.webp', '/plates/home-avatar-690.webp', ...routes.redirects.keys(), '/chapter/19/']
   const urls = hosts.flatMap((host) => paths.map((path) => new URL(path, 'https://' + host)))
   // Retry only public reads while the new version propagates. Wait for every
   // probe to finish before releasing the production concurrency group.

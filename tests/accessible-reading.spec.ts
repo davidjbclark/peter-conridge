@@ -1,4 +1,5 @@
 import { expect, test, type Page } from '@playwright/test'
+import { pageBounds } from '../scripts/page-bounds.mjs'
 
 test.use({ javaScriptEnabled: false, serviceWorkers: 'block' })
 
@@ -12,22 +13,27 @@ async function checkLayout(page: Page) {
     document.body.getBoundingClientRect()
     return document.fonts.status
   })).toBe('loaded')
+  const bounds = await page.evaluate(pageBounds)
   const issues = await page.evaluate(() => {
     const issues = []
-    const root = document.documentElement
-    if (root.scrollWidth > root.clientWidth) issues.push('horizontal page scroll')
     for (const item of document.querySelectorAll<HTMLElement>('h1, h2, p, li, pre, figcaption, img, a')) {
       if (item.matches('a[href^="#"]:not(:focus)')) continue
       const box = item.getBoundingClientRect()
       const style = getComputedStyle(item)
-      if (box.left < -1 || box.right > root.clientWidth + 1 ||
-          (style.overflowX !== 'visible' && item.scrollWidth > item.clientWidth + 1) ||
+      if ((style.overflowX !== 'visible' && item.scrollWidth > item.clientWidth + 1) ||
           (style.overflowY !== 'visible' && item.scrollHeight > item.clientHeight + 1)) {
         issues.push('clipped ' + item.tagName)
       }
       if (item.matches('a')) {
         if (box.width < 44 || box.height < 44) issues.push('small target ' + item.innerText)
-        item.scrollIntoView({ block: 'center' })
+        const main = item.closest('main')
+        if (main && !main.closest('.spread')) {
+          // Align the whole column. WebKit can leave its first link offscreen
+          // when scrollIntoView targets the line at the column break.
+          const area = main.getBoundingClientRect()
+          const stride = area.width + parseFloat(getComputedStyle(main).columnGap)
+          main.scrollLeft = Math.floor((main.scrollLeft + box.left - area.left + 1) / stride) * stride
+        }
         const { left, top, width, height } = item.getBoundingClientRect()
         if (!item.contains(document.elementFromPoint(left + width / 2, top + height / 2))) {
           issues.push('obscured ' + item.innerText)
@@ -36,7 +42,7 @@ async function checkLayout(page: Page) {
     }
     return issues
   })
-  expect(issues.map((issue) => [page.url(), page.viewportSize()?.width, issue])).toEqual([])
+  expect([...bounds, ...issues].map((issue) => [page.url(), page.viewportSize()?.width, issue])).toEqual([])
 }
 
 async function checkContrast(page: Page) {
@@ -147,6 +153,7 @@ test('keeps three-digit reference and illustration numbers on the page at 320px 
     // Outside markers can fall off the left edge without increasing scrollWidth.
     const marker = await list.evaluate((element: HTMLOListElement) => {
       const item = element.querySelector('li')!
+      item.scrollIntoView({ inline: 'start' })
       const style = getComputedStyle(item)
       const number = getComputedStyle(item, '::marker')
       const probe = document.createElement('span')
