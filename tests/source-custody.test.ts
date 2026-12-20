@@ -110,7 +110,6 @@ test('accepts converted material only for the verified restricted private reposi
 }, 30000)
 
 test('matches all twenty independent original digests after archive recovery', async () => {
-  expect(readFileSync('README.md', 'utf8')).toContain('node scripts/source-custody.mjs originals')
   const { verifyOriginals } = await custody()
   const dir = mkdtempDisposableSync(join(tmpdir(), 'archive-example-'))
   try {
@@ -125,10 +124,16 @@ test('matches all twenty independent original digests after archive recovery', a
     const pages = JSON.parse(gunzipSync(archive).toString())
     inventory.forEach(({ name }, i) => put(restore, name, pages[i]))
     expect(verifyOriginals(restore, inventory)).toBe(20)
+    const file = join(dir.path, 'inventory.json')
+    writeFileSync(file, JSON.stringify(inventory))
+    const args = ['scripts/source-custody.mjs', 'originals', restore, file]
+    const check = () => execFileSync(process.execPath, args, { stdio: 'pipe' })
+    expect(check).not.toThrow()
     expect(() => verifyOriginals(restore, [...inventory.slice(1), inventory[1]])).toThrow()
     expect(() => verifyOriginals(restore, inventory.map((entry) => ({ ...entry, bytes: 1 })))).toThrow()
     put(restore, inventory[0].name, pages[1])
     expect(() => verifyOriginals(restore, inventory)).toThrow()
+    expect(check).toThrow()
     unlinkSync(join(restore, inventory[0].name))
     expect(() => verifyOriginals(restore, inventory.slice(1))).toThrow()
   } finally {
