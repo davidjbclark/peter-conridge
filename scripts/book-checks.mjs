@@ -29,8 +29,11 @@ export const required = {
       'checks current protected main just before uploading and refuses a stale queued revision',
       'verifies both live names, web bytes, redirects and real missing pages after upload',
     ],
-    'tests/static-reader.spec.ts': browserProjects.map(engine =>
-      engine + ' / reads the published edition and its photographs without scripts'),
+    'tests/static-reader.spec.ts': browserProjects.flatMap(engine => [
+      engine + ' / reads the published edition and its photographs without scripts',
+      engine + ' / resumes the last passage in a new reading session',
+      engine + ' / keeps the original reading links with unusable storage',
+    ]),
   },
   'static-edition': {
     'tests/static-edition.test.ts': [
@@ -140,7 +143,7 @@ export const required = {
   },
   'reading-rights': {
     'tests/reading-rights.test.ts': [
-      'shows free personal reading terms and legal exceptions on the cover and all 21 sample sections',
+      'shows free personal reading terms and legal exceptions only on the cover',
       'retains original credits with the right picture and separates software terms',
       'refuses disclosures in prose, metadata, alternatives, filenames and output bytes without echoing them',
     ],

@@ -99,10 +99,7 @@ async function verify(request) {
   }
   const disclosuresChecked = request.privateDetails !== undefined
   if (disclosuresChecked) checkReadingRights(site, readEvidence(request.privateDetails))
-  else {
-    const pages = ['', ...inputs.book.sections.map(({ id }) => id.replace('chapter-', 'chapter/'))]
-    for (const path of pages) checkNotice(load(readFileSync(join(site, path, 'index.html'), 'utf8')))
-  }
+  else checkNotice(load(readFileSync(join(site, 'index.html'), 'utf8')))
   const checks = await browserChecks(site, target)
   complete(target, checks)
   clean(project, target.code)

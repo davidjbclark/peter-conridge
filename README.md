@@ -14,6 +14,11 @@ Swipe left to turn the page and right to go back. You can also use the
 arrow keys, the page buttons or a horizontal trackpad gesture. Each section
 has its own page count, which adjusts to the size of your screen.
 
+The cover offers **Continue** to return to your last page. If the screen
+size changes, the reader finds the same passage. Your place is saved in
+this browser on this device. Choose a section from **Contents** to start
+it from the beginning.
+
 The Astro sample is a test fixture. `npm run build` regenerates that fixture
 in `build/preview/` and leaves the book untouched. Any change to the approved
 [edition digest](scripts/static-edition.mjs) needs a separate owner review.

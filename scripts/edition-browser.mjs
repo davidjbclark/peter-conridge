@@ -101,8 +101,10 @@ async function layout(page) {
       if (clipped) return 'list numbering'
     }
     const footer = document.querySelector('footer')
-    if (!footer?.checkVisibility({ checkOpacity: true, checkVisibilityCSS: true }) ||
-        !footer.innerText.includes('except where permitted by law')) return 'reading notice'
+    if (location.pathname === '/') {
+      if (!footer?.checkVisibility({ checkOpacity: true, checkVisibilityCSS: true }) ||
+          !footer.innerText.includes('except where permitted by law')) return 'reading notice'
+    } else if (footer) return 'repeated reading notice'
     return null
   })
   check(!issue, issue)

@@ -4,7 +4,7 @@ import { load } from 'cheerio'
 import { expect, test } from 'vitest'
 
 const preview = 'build/preview'
-const pages = ['', 'introduction', ...Array.from({ length: 18 }, (_, i) => 'chapter/' + (i + 1)),
+const pages = ['contents', 'introduction', ...Array.from({ length: 18 }, (_, i) => 'chapter/' + (i + 1)),
   'references', 'illustrations']
 
 function visible(path: string) {
@@ -13,19 +13,20 @@ function visible(path: string) {
   return $
 }
 
-test('shows free personal reading terms and legal exceptions on the cover and all 21 sample sections', () => {
+test('shows free personal reading terms and legal exceptions only on the cover', () => {
+  const notice = visible('')('main ~ footer').text().replace(/\s+/g, ' ')
+  expect(notice).toMatch(/free to read here for personal use/i)
+  expect(notice).toMatch(/all other rights/i)
+  expect(notice).toMatch(/respective rights holders/i)
+  expect(notice).toMatch(/redistribut/i)
+  expect(notice).toMatch(/commercial (re)?use/i)
+  expect(notice).toMatch(/except where permitted by law/i)
+  expect(notice).not.toMatch(/Creative Commons|software licen[cs]e/i)
   for (const path of pages) {
     const $ = visible(path)
     expect($('body').text(), path).toMatch(/Sample edition/i)
     expect($('body').text(), path).toMatch(/invented/i)
-    const notice = $('main ~ footer').text().replace(/\s+/g, ' ')
-    expect(notice, path).toMatch(/free to read here for personal use/i)
-    expect(notice, path).toMatch(/all other rights/i)
-    expect(notice, path).toMatch(/respective rights holders/i)
-    expect(notice, path).toMatch(/redistribut/i)
-    expect(notice, path).toMatch(/commercial (re)?use/i)
-    expect(notice, path).toMatch(/except where permitted by law/i)
-    expect(notice, path).not.toMatch(/Creative Commons|software licen[cs]e/i)
+    expect($('footer'), path).toHaveLength(0)
   }
 })
 
@@ -45,7 +46,6 @@ test('retains original credits with the right picture and separates software ter
 test('refuses disclosures in prose, metadata, alternatives, filenames and output bytes without echoing them', async () => {
   const detail = 'Residence at Candlewick Quay'
   const original = readFileSync(join(preview, 'chapter/12/index.html'), 'utf8')
-  expect(load(original)('footer').text()).toMatch(/personal use/i)
   const checker = '../scripts/reading-rights.mjs'
   const { checkReadingRights } = await import(/* @vite-ignore */ checker)
   const copy = mkdtempDisposableSync('build/reading-')
@@ -53,6 +53,11 @@ test('refuses disclosures in prose, metadata, alternatives, filenames and output
     cpSync(preview, copy.path, { recursive: true })
     const verify = () => checkReadingRights(copy.path, [detail])
     expect(verify).not.toThrow()
+    const cover = join(copy.path, 'index.html')
+    const html = readFileSync(cover, 'utf8')
+    writeFileSync(cover, html.replace('<footer>', '<footer hidden>'))
+    expect(verify).toThrow(/personal reading notice/)
+    writeFileSync(cover, html)
     const file = join(copy.path, 'chapter/12/index.html')
     const mutations = [
       original.replace('</article>', '<p>Residence at <em>Candlewick</em> Quay</p></article>'),

@@ -92,9 +92,13 @@ test('rejects an omitted real-reader Firefox result even when all sample checks 
   const { needs, verifyJobs } = await gate()
   const report = JSON.parse(needs.browsers.outputs.report)
   const actual = (report.cases as Case[]).filter(({ file }) => file === 'tests/static-reader.spec.ts')
-  expect(actual.map(({ title }) => title).sort()).toEqual(['chromium', 'firefox', 'webkit'].map((engine) =>
-    engine + ' / reads the published edition and its photographs without scripts'))
-  report.cases = report.cases.filter((row: Case) => !actual.includes(row) || !row.title.startsWith('firefox / '))
+  expect(actual.map(({ title }) => title).sort()).toEqual(['chromium', 'firefox', 'webkit'].flatMap(engine => [
+    engine + ' / keeps the original reading links with unusable storage',
+    engine + ' / reads the published edition and its photographs without scripts',
+    engine + ' / resumes the last passage in a new reading session',
+  ]))
+  report.cases = report.cases.filter((row: Case) => !actual.includes(row) || row.title !==
+    'firefox / resumes the last passage in a new reading session')
   needs.browsers.outputs.report = JSON.stringify(report)
   expect(() => verifyJobs(needs, run)).toThrow()
 })
